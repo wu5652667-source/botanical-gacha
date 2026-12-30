@@ -51,6 +51,34 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
+  // Multi-layer 3D shadowbox window with independent floating plant model + SSR/SR holo flash foil
+  function render3DPlantWindow(plant, opts = {}) {
+    if (!plant) return '';
+    const locked = !!opts.locked;
+    const syn = window.BOTANICAL_DATA && window.BOTANICAL_DATA.SYNERGIES[plant.habitat];
+    const isFlash = !locked && (plant.rarity === 'SSR' || plant.rarity === 'SR');
+    const isSSR = !locked && plant.rarity === 'SSR';
+    const showPills = opts.showPills !== false;
+    return `
+      <div class="depth-bg-layer">${renderPlantArt(plant, { locked })}</div>
+      <div class="depth-plant-layer">${renderPlantArt(plant, { locked })}</div>
+      <div class="depth-fg-layer">
+        <span class="tarot-corner-star tl">✦</span>
+        <span class="tarot-corner-star tr">✦</span>
+        ${showPills && syn ? `
+          <div class="art-overlay-pills">
+            <span class="art-mini-pill" style="color:${syn.color}">${icon(syn.icon)}${plant.habitat}</span>
+            <span class="art-mini-pill">${plant.role}</span>
+          </div>
+        ` : ''}
+      </div>
+      ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
+      ${isFlash ? `<div class="holo-foil"></div>` : ''}
+      ${isSSR ? `<div class="holo-sparkles"></div>` : ''}
+      <div class="card-glare"></div>
+    `;
+  }
+
   // Ornate Tarot Back SVG for card flip & shuffle animation
   function renderTarotBackSVG() {
     return `
@@ -113,6 +141,7 @@ window.BotanicalArt = (function () {
     brandMark,
     renderPlantArt,
     renderPlantSVG,
+    render3DPlantWindow,
     renderTarotBackSVG,
     renderMagicCircleSVG
   };

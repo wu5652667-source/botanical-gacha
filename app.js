@@ -173,6 +173,34 @@
     return Math.round(DATA.RARITY_CONFIG[plant.rarity].starCostBase * (currentStars * 0.85));
   }
 
+  // Interactive 3D parallax depth + holographic foil pointer tracking
+  function bind3DTilt(el, maxTilt = 14) {
+    if (!el || el.dataset.tiltBound) return;
+    el.dataset.tiltBound = '1';
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = (e.clientX - r.left) / r.width;  // 0..1
+      const ny = (e.clientY - r.top) / r.height;  // 0..1
+      const dx = nx - 0.5;
+      const dy = ny - 0.5;
+      el.style.setProperty('--rx', `${(-dy * maxTilt).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${(dx * maxTilt).toFixed(2)}deg`);
+      el.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+      el.style.setProperty('--px', `${(dx * 12).toFixed(2)}px`);
+      el.style.setProperty('--py', `${(dy * 12).toFixed(2)}px`);
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--mx', '50%');
+      el.style.setProperty('--my', '50%');
+      el.style.setProperty('--px', '0px');
+      el.style.setProperty('--py', '0px');
+    });
+  }
+
   function hydrateIcons() {
     document.getElementById('brandMarkMount').innerHTML = ART.brandMark();
     document.querySelectorAll('[data-ico]').forEach((el) => {
@@ -316,10 +344,10 @@
         <div class="celestial-ring ring-b"></div>
         <span class="float-tag float-tag-1">✦ 羁绊 · ${displayPlant.habitat}</span>
         <span class="float-tag float-tag-2">技能 · ${displayPlant.skillName}</span>
-        <div class="hero-arch" id="heroArchCard" title="点击赏鉴塔罗详情">
+        <div class="hero-arch rarity-${displayPlant.rarity}" id="heroArchCard" title="点击赏鉴 3D 塔罗卡面与技能">
           <div class="hero-arch-inner">
-            ${ART.renderPlantArt(displayPlant)}
-            <div class="hero-arch-overlay">
+            ${ART.render3DPlantWindow(displayPlant, { showPills: false })}
+            <div class="hero-arch-overlay" style="z-index:7;">
               <div class="hero-arch-roman">ARCANA ${displayPlant.roman}</div>
               <div class="hero-arch-name">${displayPlant.name}</div>
             </div>
@@ -359,7 +387,9 @@
     document.getElementById('pullTenBtn').addEventListener('click', () => executePull(10));
     document.getElementById('openRatesBtn').addEventListener('click', () => openRatesModal(banner));
     document.getElementById('openHistoryBtn').addEventListener('click', openHistoryModal);
-    document.getElementById('heroArchCard').addEventListener('click', () => openDetailModal(displayPlant.id));
+    const heroArch = document.getElementById('heroArchCard');
+    bind3DTilt(heroArch, 12);
+    heroArch.addEventListener('click', () => openDetailModal(displayPlant.id));
     document.querySelectorAll('[data-inspect]').forEach((el) => el.addEventListener('click', () => openDetailModal(el.dataset.inspect)));
     document.querySelectorAll('[data-jump]').forEach((el) => el.addEventListener('click', () => switchTab(el.dataset.jump)));
   }
@@ -572,18 +602,11 @@
                 ${res.isNew ? `<span class="new-tag">NEW</span>` : `<span class="dupe-tag">+${res.pollenGained}花粉</span>`}
               </div>
               <div class="draw-front-art">
-                <span class="tarot-corner-star tl">✦</span>
-                <span class="tarot-corner-star tr">✦</span>
-                ${ART.renderPlantArt(p)}
-                <div class="art-overlay-pills">
-                  <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
-                  <span class="art-mini-pill">${p.role}</span>
-                </div>
+                ${ART.render3DPlantWindow(p)}
               </div>
               <div class="draw-front-foot">
                 <div class="draw-front-name">${p.name}</div>
-                <div class="draw-front-sub">${p.rarity} · ✦ ${p.skillName}${res.isUpHit ? ' · UP' : ''}</div>
-                <div class="draw-front-skill">${DATA.getSkillDesc(p)}</div>
+                <div class="draw-front-sub">${p.rarity} · ✦ ${p.skillName}${res.isUpHit ? ' · UP' : ''} · 点击看技能</div>
               </div>
             </div>
           </div>
@@ -593,6 +616,8 @@
 
     grid.querySelectorAll('.draw-card').forEach((card) => {
       card.addEventListener('click', () => flipRevealCard(Number(card.dataset.idx), card, true));
+      const front = card.querySelector('.draw-front');
+      if (front) bind3DTilt(front, 12);
     });
 
     if (lastPullResults.length === 1) {
@@ -787,11 +812,14 @@
           if (e) {
             const p = DATA.getPlantById(e.plantId);
             const stats = DATA.getUnitStats(p, e.stars, e.hpScale, e.atkScale);
-            tile.appendChild(createUnitDOM({
+            const uNode = createUnitDOM({
               id: `e_${col}_${row}`, side: 'enemy', plant: p,
               name: e.displayName || p.name, stars: e.stars, isBoss: !!e.isBoss,
               hp: stats.maxHp, maxHp: stats.maxHp, shield: 0, mp: 0
-            }));
+            });
+            uNode.style.cursor = 'pointer';
+            uNode.addEventListener('click', () => renderChessSkillPreview(p, e.stars, true, e.displayName));
+            tile.appendChild(uNode);
           }
         } else {
           const f = state.chessFormation.find((x) => x.col === col && x.row === row);
@@ -873,10 +901,33 @@
         const pid = card.dataset.bench;
         AUDIO.playClick();
         selectedBenchPlantId = selectedBenchPlantId === pid ? null : pid;
+        if (selectedBenchPlantId) {
+          const p = DATA.getPlantById(pid);
+          renderChessSkillPreview(p, state.owned[pid].stars, false);
+        } else {
+          document.getElementById('chessSkillPreview').classList.add('hidden');
+        }
         renderChessBench();
         renderChessBoard();
       });
     });
+  }
+
+  function renderChessSkillPreview(plant, stars, isEnemy, customName) {
+    const box = document.getElementById('chessSkillPreview');
+    if (!box || !plant) return;
+    const st = DATA.getUnitStats(plant, stars);
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div>
+        <strong>${isEnemy ? '[敌方] ' : ''}${customName || plant.name}</strong>
+        <span style="color:var(--gold);margin:0 6px;">${plant.habitat} · ${plant.role} · ${'★'.repeat(stars)}</span>
+        <span class="chess-skill-preview-desc">血 ${st.maxHp} · 攻 ${st.atk} ｜ <strong>✦ ${plant.skillName}</strong>：${DATA.getSkillDesc(plant)}</span>
+      </div>
+      <button class="btn-ghost btn-sm" id="previewDetailBtn">查看 3D 卡面</button>
+    `;
+    const btn = document.getElementById('previewDetailBtn');
+    if (btn) btn.addEventListener('click', () => openDetailModal(plant.id));
   }
 
   function handlePlayerTileClick(col, row) {
@@ -1484,7 +1535,6 @@
     const grid = document.getElementById('almanacGrid');
     grid.innerHTML = list.map((p) => {
       const o = state.owned[p.id];
-      const syn = DATA.SYNERGIES[p.habitat];
       const st = DATA.getUnitStats(p, o ? o.stars : 1);
       const dew = o ? DATA.getDewRateForOwned(p, o) : p.dewRate;
       return `
@@ -1494,14 +1544,7 @@
             <span class="rarity-pill ${p.rarity}">${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}</span>
           </div>
           <div class="codex-art-frame">
-            <span class="tarot-corner-star tl">✦</span>
-            <span class="tarot-corner-star tr">✦</span>
-            ${ART.renderPlantArt(p, { locked: !o })}
-            ${!o ? `<div class="lock-overlay"><div class="lock-badge">${ART.icon('lock')}</div></div>` : ''}
-            <div class="art-overlay-pills">
-              <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
-              <span class="art-mini-pill">${p.role}</span>
-            </div>
+            ${ART.render3DPlantWindow(p, { locked: !o })}
           </div>
           <div class="tarot-divider">✦</div>
           <div class="codex-foot">
@@ -1516,15 +1559,15 @@
               <span>攻 <strong>${st.atk}</strong></span>
               <span><strong>${dew}</strong> 露/分</span>
             </div>
-            <div class="codex-skill-box">
-              <div class="codex-skill-title">✦ 技能 · ${p.skillName}</div>
-              <div class="codex-skill-desc">${DATA.getSkillDesc(p)}</div>
-            </div>
+            <div class="codex-tap-hint">点击牌面查看秘仪技能</div>
           </div>
         </div>
       `;
     }).join('');
-    grid.querySelectorAll('[data-detail]').forEach((card) => card.addEventListener('click', () => openDetailModal(card.dataset.detail)));
+    grid.querySelectorAll('[data-detail]').forEach((card) => {
+      bind3DTilt(card, 13);
+      card.addEventListener('click', () => openDetailModal(card.dataset.detail));
+    });
   }
 
   // --- Plant Detail Modal (3D Tarot Tilt + Upgrade) ---
@@ -1540,8 +1583,8 @@
 
     document.getElementById('detailContent').innerHTML = `
       <div class="tilt-stage">
-        <div class="tilt-tarot" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
-          <div class="tilt-tarot-art">${ART.renderPlantArt(p, { locked: !o })}</div>
+        <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
+          <div class="tilt-tarot-art">${ART.render3DPlantWindow(p, { locked: !o })}</div>
         </div>
       </div>
       <div>
@@ -1575,15 +1618,7 @@
     `;
 
     const tilt = document.getElementById('tiltCardEl');
-    if (tilt) {
-      tilt.addEventListener('mousemove', (e) => {
-        const r = tilt.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        tilt.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 14}deg)`;
-      });
-      tilt.addEventListener('mouseleave', () => { tilt.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
-    }
+    if (tilt) bind3DTilt(tilt, 18);
 
     if (o) {
       const sBtn = document.getElementById('starUpBtn');
