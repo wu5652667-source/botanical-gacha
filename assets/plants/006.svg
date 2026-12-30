@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="liBgAtlas006" x1="0.1" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#e5f2ef" stop-opacity="1"/><stop offset="0.42" stop-color="#b3d5d6" stop-opacity="1"/><stop offset="0.78" stop-color="#6fa2aa" stop-opacity="1"/><stop offset="1" stop-color="#456f7e" stop-opacity="1"/></linearGradient><radialGradient id="liMoonAtlas006" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffef2" stop-opacity="0.95"/><stop offset="0.45" stop-color="#f5fbf2" stop-opacity="0.45"/><stop offset="1" stop-color="#f5fbf2" stop-opacity="0"/></radialGradient><linearGradient id="liLeafAtlas006" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#2d6d64" stop-opacity="1"/><stop offset="0.55" stop-color="#4f9181" stop-opacity="1"/><stop offset="1" stop-color="#96c7ad" stop-opacity="1"/></linearGradient><linearGradient id="liLeaf2Atlas006" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#1f5658" stop-opacity="1"/><stop offset="1" stop-color="#68a795" stop-opacity="1"/></linearGradient><linearGradient id="liBellAtlas006" x1="0.2" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#fffef6" stop-opacity="1"/><stop offset="0.55" stop-color="#eef7ea" stop-opacity="1"/><stop offset="1" stop-color="#b7d7d0" stop-opacity="1"/></linearGradient></defs>
+      <rect width="360" height="480" fill="url(#liBgAtlas006)"/>
+      <circle cx="82" cy="86" r="136" fill="url(#liMoonAtlas006)"/>
+      <circle cx="82" cy="86" r="51" fill="#fffdf0" opacity=".72"/>
+      <circle cx="268" cy="250" r="152" fill="url(#liMoonAtlas006)" opacity=".35"/>
+      <g opacity=".22">
+        <g transform="translate(14 488) rotate(-8)"><path d="M0 0 C -70 -75.60000000000001, -64.4 -194.4, 0 -270 C 64.4 -194.4, 70 -75.60000000000001, 0 0Z" fill="#234f5a"/><path d="M0 -2 Q 6.3 -135 0 -251.10000000000002" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="4.2" stroke-linecap="round"/></g>
+        <g transform="translate(352 494) rotate(170)"><path d="M0 0 C -78 -78.4, -71.76 -201.6, 0 -280 C 71.76 -201.6, 78 -78.4, 0 0Z" fill="#1c4656"/><path d="M0 -2 Q 7.02 -140 0 -260.40000000000003" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="4.68" stroke-linecap="round"/></g>
+        <g transform="translate(350 240) rotate(130)"><path d="M0 0 C -48 -44.800000000000004, -44.160000000000004 -115.19999999999999, 0 -160 C 44.160000000000004 -115.19999999999999, 48 -44.800000000000004, 0 0Z" fill="#2a6366"/><path d="M0 -2 Q 4.32 -80 0 -148.8" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2.88" stroke-linecap="round"/></g>
+        <g transform="translate(24 280) rotate(-42)"><path d="M0 0 C -46 -42.00000000000001, -42.32 -108, 0 -150 C 42.32 -108, 46 -42.00000000000001, 0 0Z" fill="#2d6a68"/><path d="M0 -2 Q 4.14 -75 0 -139.5" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2.76" stroke-linecap="round"/></g>
+      </g>
+      <ellipse cx="180" cy="470" rx="180" ry="26" fill="#143d4b" opacity=".4"/>
+      <path d="M174 480 C 140 390 84 310 72 238" fill="none" stroke="#4a7e7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <path d="M196 480 C 232 390 276 310 292 234" fill="none" stroke="#4a7e7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <path d="M184 476 C 202 360 214 250 186 104" fill="none" stroke="#3f7772" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <!-- 宽叶 -->
+      <g transform="translate(86 476) rotate(-24)"><path d="M0 0 C -52 -71.68, -47.84 -184.32, 0 -256 C 47.84 -184.32, 52 -71.68, 0 0Z" fill="url(#liLeaf2Atlas006)"/><path d="M0 -2 Q 4.68 -128 0 -238.08" fill="none" stroke="#d7f2dc" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/></g>
+      <g transform="translate(294 478) rotate(22)"><path d="M0 0 C -50 -68.32000000000001, -46 -175.68, 0 -244 C 46 -175.68, 50 -68.32000000000001, 0 0Z" fill="url(#liLeaf2Atlas006)"/><path d="M0 -2 Q 4.5 -122 0 -226.92000000000002" fill="none" stroke="#d7f2dc" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/></g>
+      <g transform="translate(138 480) rotate(-13)"><path d="M0 0 C -58 -81.76, -53.36 -210.23999999999998, 0 -292 C 53.36 -210.23999999999998, 58 -81.76, 0 0Z" fill="url(#liLeafAtlas006)"/><path d="M0 -2 Q 5.22 -146 0 -271.56" fill="none" stroke="#e9fbe2" stroke-opacity="0.5" stroke-width="3.4" stroke-linecap="round"/></g>
+      <g transform="translate(232 484) rotate(12)"><path d="M0 0 C -55 -77.84, -50.6 -200.16, 0 -278 C 50.6 -200.16, 55 -77.84, 0 0Z" fill="url(#liLeafAtlas006)"/><path d="M0 -2 Q 4.95 -139 0 -258.54" fill="none" stroke="#e9fbe2" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/></g>
+      <g fill="none" stroke="#e9fbe2" stroke-opacity=".25" stroke-width="1.4">
+        <path d="M129 446 C 84 400 60 330 42 266"/>
+        <path d="M135 426 C 110 364 101 300 96 248"/>
+        <path d="M225 438 C 256 378 274 318 282 258"/>
+        <path d="M221 408 C 238 352 245 304 246 264"/>
+      </g>
+      <!-- 花茎 -->
+      <path d="M186 470 C 188 374 236 272 294 326" fill="none" stroke="#4b8b7e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <path d="M182 470 C 172 374 124 286 76 332" fill="none" stroke="#4b8b7e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <path d="M188 450 C 200 362 198 298 172 242" fill="none" stroke="#513f4a" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <path d="M194 392 C 218 362 244 346 268 342" fill="none" stroke="#4b8b7e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <path d="M156 394 C 132 370 108 352 90 348" fill="none" stroke="#4b8b7e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+      <!-- 铃兰 -->
+      <g transform="translate(218 322) rotate(-8) scale(0.68)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(243 330) rotate(2) scale(0.74)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(267 342) rotate(6) scale(0.72)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(288 358) rotate(12) scale(0.58)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(126 320) rotate(-4) scale(0.64)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(102 330) rotate(5) scale(0.7)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(82 352) rotate(10) scale(0.58)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(180 264) rotate(-6) scale(0.68)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(162 306) rotate(7) scale(0.6)" opacity="1">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <g transform="translate(199 228) rotate(-14) scale(0.5)" opacity="0.96">
+      <path d="M0 0 L0 9" stroke="#86a99c" stroke-width="1.6" fill="none"/>
+      <path d="M-10 8 C -17 25 -21 43 -27 56 C -22 51 -17 52 -14 61 C -9 52 -5 51 0 60 C 5 51 9 52 14 61 C 17 52 22 51 27 56 C 21 43 17 25 10 8 Z" fill="url(#liBellAtlas006)"/>
+      <path d="M-7 10 C -12 28 -16 42 -20 54" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 18 C 10 32 14 44 18 54" stroke="#98bdb9" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="59" r="2" fill="#ead585"/>
+    </g>
+      <!-- 花蕾 -->
+      <g fill="#f5f8e4">
+        <ellipse cx="208" cy="202" rx="4.5" ry="8" transform="rotate(30 208 202)"/>
+        <ellipse cx="142" cy="300" rx="4" ry="7" transform="rotate(-28 142 300)"/>
+        <ellipse cx="232" cy="260" rx="4.5" ry="8" transform="rotate(42 232 260)"/>
+      </g>
+      <!-- 光点 -->
+      <circle cx="84" cy="192" r="2.4" fill="#fffbe8" opacity=".8"/>
+      <circle cx="116" cy="140" r="1.6" fill="#fffbe8" opacity=".7"/>
+      <circle cx="294" cy="198" r="2" fill="#fffbe8" opacity=".75"/>
+      <circle cx="314" cy="300" r="1.8" fill="#fffbe8" opacity=".65"/>
+      <circle cx="50" cy="254" r="1.8" fill="#fffbe8" opacity=".65"/>
+      <path d="M0 -8 C 0.96 -0.96, 0.96 -0.96, 8 0 C 0.96 0.96, 0.96 0.96, 0 8 C -0.96 0.96, -0.96 0.96, -8 0 C -0.96 -0.96, -0.96 -0.96, 0 -8Z" transform="translate(252 110)" fill="#fffdf0" opacity="0.8"/><path d="M0 -5 C 0.6 -0.6, 0.6 -0.6, 5 0 C 0.6 0.6, 0.6 0.6, 0 5 C -0.6 0.6, -0.6 0.6, -5 0 C -0.6 -0.6, -0.6 -0.6, 0 -5Z" transform="translate(318 162)" fill="#fffdf0" opacity="0.65"/><path d="M0 -5 C 0.6 -0.6, 0.6 -0.6, 5 0 C 0.6 0.6, 0.6 0.6, 0 5 C -0.6 0.6, -0.6 0.6, -5 0 C -0.6 -0.6, -0.6 -0.6, 0 -5Z" transform="translate(42 210)" fill="#fffdf0" opacity="0.55"/>
+      <ellipse cx="300" cy="392" rx="7" ry="9" fill="#fffdf4" opacity=".5"/>
+      <path d="M296 388 C 300 392 302 394 305 389" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/></svg>

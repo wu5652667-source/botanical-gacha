@@ -1,7 +1,7 @@
-// 植遇手账 · Botanical Gacha Core Engine & UI Controller
+// 森屿花契 · 塔罗占卜 + 植物羁绊自走棋 + 月下花房 核心引擎
 
 (function () {
-  const SAVE_KEY = 'botanical_gacha_save_v1';
+  const SAVE_KEY = 'senyu_tarot_save_v2';
   const DATA = window.BOTANICAL_DATA;
   const ART = window.BotanicalArt;
   const AUDIO = window.BotanicalAudio;
@@ -10,30 +10,35 @@
   function createDefaultState() {
     return {
       dewdrops: 1200,
-      pollen: 30,
-      sunTickets: 2,
+      pollen: 40,
+      sunTickets: 3,
       activeBannerId: 'limited_moon',
       featuredPlantId: 'moon_epiphyllum',
       owned: {
-        daisy: { count: 1, stars: 1, obtainedAt: Date.now() }
+        mint: { count: 1, stars: 1, obtainedAt: Date.now() },
+        clover: { count: 1, stars: 1, obtainedAt: Date.now() },
+        peach_succulent: { count: 1, stars: 1, obtainedAt: Date.now() }
       },
-      planted: ['daisy', null, null, null, null, null],
-      pendingDew: [4, 0, 0, 0, 0, 0],
+      planted: ['mint', 'clover', null, null, null, null],
+      pendingDew: [6, 4, 0, 0, 0, 0],
       waterCooldownUntil: 0,
       pity: {
-        limited_moon: { ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false },
-        standard_seasons: { ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false },
-        sprout_pollen: { ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false }
+        limited_moon: { sr: 0, ssr: 0, guaranteedSSR: false, guaranteedSR: false },
+        standard_seasons: { sr: 0, ssr: 0, guaranteedSSR: false, guaranteedSR: false },
+        sprout_pollen: { sr: 0, ssr: 0, guaranteedSSR: false, guaranteedSR: false }
       },
+      // Auto-chess progression & saved board placement
+      selectedStageId: 1,
+      clearedStages: [],
+      chessFormation: [
+        { plantId: 'peach_succulent', col: 1, row: 2 },
+        { plantId: 'mint', col: 0, row: 3 },
+        { plantId: 'clover', col: 2, row: 3 }
+      ],
+      chessSpeed: 1,
       history: [],
-      stats: {
-        totalPulls: 0,
-        gardenDewCollected: 0
-      },
-      checkin: {
-        streakDay: 0, // 0..6 index completed
-        lastDate: ''
-      },
+      stats: { totalPulls: 0, gardenDewCollected: 0, battlesWon: 0 },
+      checkin: { streakDay: 0, lastDate: '' },
       claimedAchievements: [],
       muted: false,
       lastTickTs: Date.now()
@@ -45,44 +50,51 @@
   let almanacRarityFilter = 'ALL';
   let pickerSlotIndex = null;
 
-  // Reveal session state
+  // Gacha reveal session
   let lastPullResults = [];
   let lastPullCount = 1;
   let lastBannerId = 'limited_moon';
-  let seedOpening = false;
+  let ritualOpening = false;
   let revealSplashQueue = [];
   let revealedSet = new Set();
+
+  // Auto-chess runtime state
+  let selectedBenchPlantId = null;
+  let battleRunning = false;
+  let battleTimer = null;
+  let battleState = null;
 
   // --- Persistence ---
   function loadState() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
+      const p = JSON.parse(raw);
       const base = createDefaultState();
       const merged = {
-        ...base,
-        ...parsed,
-        owned: parsed.owned || base.owned,
-        planted: Array.isArray(parsed.planted) && parsed.planted.length === 6 ? parsed.planted : base.planted,
-        pendingDew: Array.isArray(parsed.pendingDew) && parsed.pendingDew.length === 6 ? parsed.pendingDew : base.pendingDew,
-        pity: { ...base.pity, ...(parsed.pity || {}) },
-        stats: { ...base.stats, ...(parsed.stats || {}) },
-        checkin: { ...base.checkin, ...(parsed.checkin || {}) },
-        history: Array.isArray(parsed.history) ? parsed.history : [],
-        claimedAchievements: Array.isArray(parsed.claimedAchievements) ? parsed.claimedAchievements : []
+        ...base, ...p,
+        owned: p.owned || base.owned,
+        planted: Array.isArray(p.planted) && p.planted.length === 6 ? p.planted : base.planted,
+        pendingDew: Array.isArray(p.pendingDew) && p.pendingDew.length === 6 ? p.pendingDew : base.pendingDew,
+        pity: { ...base.pity, ...(p.pity || {}) },
+        stats: { ...base.stats, ...(p.stats || {}) },
+        checkin: { ...base.checkin, ...(p.checkin || {}) },
+        clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages : [],
+        chessFormation: Array.isArray(p.chessFormation) ? p.chessFormation : base.chessFormation,
+        history: Array.isArray(p.history) ? p.history : [],
+        claimedAchievements: Array.isArray(p.claimedAchievements) ? p.claimedAchievements : []
       };
-      // Apply offline garden growth (capped at 4 hours)
+      // Offline greenhouse growth (up to 4h)
       const now = Date.now();
       const elapsedSec = Math.min(4 * 3600, Math.max(0, (now - (merged.lastTickTs || now)) / 1000));
       if (elapsedSec > 5) {
         merged.planted.forEach((pid, idx) => {
           if (!pid || !merged.owned[pid]) return;
-          const plant = DATA.getPlantById(pid);
-          if (!plant) return;
-          const perSec = DATA.getDewRateForOwned(plant, merged.owned[pid]) / 60;
-          const maxCap = Math.max(60, Math.round(DATA.getDewRateForOwned(plant, merged.owned[pid]) * 20));
-          merged.pendingDew[idx] = Math.min(maxCap, (merged.pendingDew[idx] || 0) + perSec * elapsedSec);
+          const pl = DATA.getPlantById(pid);
+          if (!pl) return;
+          const rate = DATA.getDewRateForOwned(pl, merged.owned[pid]);
+          const cap = Math.max(60, rate * 20);
+          merged.pendingDew[idx] = Math.min(cap, (merged.pendingDew[idx] || 0) + (rate / 60) * elapsedSec);
         });
       }
       merged.lastTickTs = now;
@@ -95,20 +107,13 @@
 
   function saveState() {
     state.lastTickTs = Date.now();
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore storage errors
-    }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
   }
 
   // --- Helpers ---
   function todayKey() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
   function showToast(msg) {
@@ -118,11 +123,11 @@
     el.textContent = msg;
     box.appendChild(el);
     setTimeout(() => {
-      el.style.transition = 'opacity 0.3s, transform 0.3s';
+      el.style.transition = 'opacity 0.28s, transform 0.28s';
       el.style.opacity = '0';
       el.style.transform = 'translateY(-10px)';
-      setTimeout(() => el.remove(), 320);
-    }, 2200);
+      setTimeout(() => el.remove(), 300);
+    }, 2300);
   }
 
   function spawnFloatPop(text, x, y) {
@@ -135,67 +140,87 @@
     setTimeout(() => el.remove(), 920);
   }
 
+  function bumpEl(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('res-bump');
+    void el.offsetWidth;
+    el.classList.add('res-bump');
+  }
+
   function getActiveBanner() {
     return DATA.BANNERS.find((b) => b.id === state.activeBannerId) || DATA.BANNERS[0];
   }
 
-  function getTotalGardenRate() {
-    let total = 0;
-    state.planted.forEach((pid) => {
-      if (!pid || !state.owned[pid]) return;
-      total += DATA.getDewRateForOwned(DATA.getPlantById(pid), state.owned[pid]);
-    });
-    return total;
+  function getActiveStage() {
+    return DATA.STAGES.find((s) => s.id === state.selectedStageId) || DATA.STAGES[0];
   }
 
-  function starString(n) {
-    return '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+  function getTotalGardenRate() {
+    return state.planted.reduce((sum, pid) => {
+      if (!pid || !state.owned[pid]) return sum;
+      return sum + DATA.getDewRateForOwned(DATA.getPlantById(pid), state.owned[pid]);
+    }, 0);
   }
 
   function getStarUpgradeCost(plant, currentStars) {
-    const base = DATA.RARITY_CONFIG[plant.rarity].starCostBase;
-    return Math.round(base * (currentStars * 0.85));
+    return Math.round(DATA.RARITY_CONFIG[plant.rarity].starCostBase * (currentStars * 0.85));
   }
 
-  // --- Resource & Badge Rendering ---
+  function hydrateIcons() {
+    document.getElementById('brandMarkMount').innerHTML = ART.brandMark();
+    document.querySelectorAll('[data-ico]').forEach((el) => {
+      el.innerHTML = ART.icon(el.dataset.ico);
+    });
+    document.getElementById('resetBtn').innerHTML = ART.icon('reset');
+  }
+
+  function initFireflies() {
+    const wrap = document.getElementById('bgFireflies');
+    if (!wrap) return;
+    wrap.innerHTML = Array.from({ length: 11 }, (_, i) => {
+      const left = 6 + ((i * 19 + 7) % 88);
+      const top = 12 + ((i * 23 + 11) % 76);
+      const size = 2 + (i % 4);
+      const delay = -(i * 0.72).toFixed(2);
+      const dur = 6 + (i % 4) * 1.4;
+      return `<span class="firefly" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;animation-delay:${delay}s;animation-duration:${dur}s"></span>`;
+    }).join('');
+  }
+
   function renderTopBar() {
     document.getElementById('dewCount').textContent = Math.floor(state.dewdrops);
     document.getElementById('pollenCount').textContent = Math.floor(state.pollen);
     document.getElementById('ticketCount').textContent = state.sunTickets;
-    document.getElementById('soundToggleBtn').textContent = state.muted ? '🔇' : '🔊';
+    document.getElementById('soundToggleBtn').innerHTML = ART.icon(state.muted ? 'soundOff' : 'soundOn');
 
-    const ownedCount = Object.keys(state.owned).length;
-    document.getElementById('almanacProgressChip').textContent = `${ownedCount}/${DATA.PLANTS.length}`;
+    document.getElementById('almanacProgressChip').textContent = `${Object.keys(state.owned).length}/${DATA.PLANTS.length}`;
+    document.getElementById('chessBadge').textContent = `${state.clearedStages.length}/${DATA.STAGES.length}`;
 
-    // Garden dot if >= 10 dew waiting
     const totalPending = state.pendingDew.reduce((a, b) => a + Math.floor(b || 0), 0);
     document.getElementById('gardenBadge').classList.toggle('hidden', totalPending < 10);
 
-    // Market dot if check-in available or achievement ready
     const canCheckin = state.checkin.lastDate !== todayKey();
-    const hasReadyAch = DATA.ACHIEVEMENTS.some(
-      (a) => !state.claimedAchievements.includes(a.id) && a.check(state)
-    );
+    const hasReadyAch = DATA.ACHIEVEMENTS.some((a) => !state.claimedAchievements.includes(a.id) && a.check(state));
     document.getElementById('marketBadge').classList.toggle('hidden', !canCheckin && !hasReadyAch);
   }
 
-  // --- Navigation ---
   function switchTab(tab) {
+    if (battleRunning && tab !== 'chess') {
+      stopBattleLoop();
+    }
     currentTab = tab;
     AUDIO.playClick();
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tab === tab);
-    });
-    document.querySelectorAll('.tab-panel').forEach((p) => {
-      p.classList.toggle('active', p.id === `tab-${tab}`);
-    });
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.tab === tab));
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
     if (tab === 'summon') renderSummonTab();
+    if (tab === 'chess') renderChessTab();
     if (tab === 'garden') renderGardenTab();
     if (tab === 'almanac') renderAlmanacTab();
     if (tab === 'market') renderMarketTab();
   }
 
-  // --- TAB 1: SUMMON CONSERVATORY ---
+  // === TAB 1: COURTYARD / TAROT GACHA ===
   function renderSummonTab() {
     const sel = document.getElementById('bannerSelector');
     sel.innerHTML = DATA.BANNERS.map((b) => `
@@ -207,7 +232,6 @@
         <span class="banner-pill-tag">${b.tag}</span>
       </button>
     `).join('');
-
     sel.querySelectorAll('.banner-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         AUDIO.playClick();
@@ -218,104 +242,110 @@
     });
 
     const banner = getActiveBanner();
-    const pity = state.pity[banner.id] || { ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false };
-    const stage = document.getElementById('summonStage');
-    stage.className = `summon-stage ${banner.themeClass}`;
+    const pity = state.pity[banner.id] || { sr: 0, ssr: 0, guaranteedSSR: false };
+    const displayPlant = banner.featuredSSR.length
+      ? DATA.getPlantById(banner.featuredSSR[0])
+      : (DATA.getPlantById(state.featuredPlantId) || DATA.getPlantById('moon_epiphyllum'));
 
-    // Determine featured showcase plant
-    let displayPlant = null;
-    if (banner.featuredUR.length > 0) {
-      displayPlant = DATA.getPlantById(banner.featuredUR[0]);
-    } else if (state.owned[state.featuredPlantId]) {
-      displayPlant = DATA.getPlantById(state.featuredPlantId);
-    } else {
-      displayPlant = DATA.getPlantById('lily_of_valley');
-    }
+    const useT1 = banner.ticketAllowed && state.sunTickets >= 1;
+    const useT10 = banner.ticketAllowed && state.sunTickets >= 10;
+    const unitLabel = banner.currency === 'pollen' ? '花粉' : '晨露';
+    const cost1Text = useT1 ? '星契 ×1' : `${unitLabel} ×${banner.costSingle}`;
+    const cost10Text = useT10 ? '星契 ×10' : `${unitLabel} ×${banner.costTen}`;
 
-    const canUseTicket1 = banner.ticketAllowed && state.sunTickets >= 1;
-    const canUseTicket10 = banner.ticketAllowed && state.sunTickets >= 10;
-    const currencyIcon = banner.currency === 'pollen' ? '✨' : '💧';
-    const currencyName = banner.currency === 'pollen' ? '花粉' : '晨露';
+    const upPlants = [...banner.featuredSSR, ...banner.featuredSR].map((id) => DATA.getPlantById(id)).filter(Boolean);
 
-    const singleCostText = canUseTicket1 ? '🎫 日光券 ×1' : `${currencyIcon} ${currencyName} ×${banner.costSingle}`;
-    const tenCostText = canUseTicket10 ? '🎫 日光券 ×10' : `${currencyIcon} ${currencyName} ×${banner.costTen}`;
+    document.getElementById('summonStage').innerHTML = `
+      <div>
+        <p class="eyebrow">${banner.tag} · CELESTIAL TAROT</p>
+        <h2 class="hero-title">${banner.name} · <em>月下占卜</em></h2>
+        <p class="hero-sub">${banner.subtitle}${pity.guaranteedSSR && banner.id === 'limited_moon' ? ' · 下次 SSR 必中 UP！' : ''}</p>
+        <p class="hero-desc">${banner.description}</p>
 
-    const upChips = [
-      ...banner.featuredUR.map((id) => DATA.getPlantById(id)),
-      ...banner.featuredSSR.map((id) => DATA.getPlantById(id))
-    ].filter(Boolean);
-
-    stage.innerHTML = `
-      <div class="stage-info">
-        <div class="stage-badge-row">
-          <span class="stage-badge">${banner.tag}</span>
-          ${banner.id === 'limited_moon' && pity.guaranteedUR ? `<span class="stage-guarantee-badge">下次 UR 必中当期 UP！</span>` : ''}
-          ${banner.id === 'limited_moon' && pity.guaranteedSSR ? `<span class="stage-guarantee-badge">下次 SSR 必中 UP！</span>` : ''}
-        </div>
-        <h2 class="stage-title">${banner.name}</h2>
-        <div class="stage-subtitle">${banner.subtitle}</div>
-        <p class="stage-desc">${banner.description}</p>
-
-        ${upChips.length ? `
+        ${upPlants.length ? `
           <div class="up-strip">
-            ${upChips.map((p) => `
+            ${upPlants.map((p) => `
               <button class="up-chip" data-inspect="${p.id}">
-                <span class="up-chip-r ${p.rarity}">${p.rarity}</span>
-                <span>${p.name}</span>
+                <span class="rarity-pill ${p.rarity}">${p.rarity}</span>
+                <span>${p.roman} · ${p.name}</span>
               </button>
             `).join('')}
           </div>
         ` : ''}
 
-        ${banner.pityUR > 0 ? `
-          <div class="pity-box">
+        ${banner.pitySSR > 0 ? `
+          <div class="pity-card">
             <div class="pity-row">
-              <span class="pity-row-label">SSR 瑰丽保底</span>
+              <span class="pity-label">SR 珍蕊保底</span>
+              <div class="pity-bar"><div class="pity-fill sr" style="width:${Math.min(100, (pity.sr / banner.pitySR) * 100)}%"></div></div>
+              <span class="pity-num">${pity.sr}/${banner.pitySR}</span>
+            </div>
+            <div class="pity-row">
+              <span class="pity-label">SSR 神木保底</span>
               <div class="pity-bar"><div class="pity-fill ssr" style="width:${Math.min(100, (pity.ssr / banner.pitySSR) * 100)}%"></div></div>
-              <span class="pity-num">${pity.ssr} / ${banner.pitySSR}</span>
-            </div>
-            <div class="pity-row">
-              <span class="pity-row-label">UR 传说保底</span>
-              <div class="pity-bar"><div class="pity-fill ur" style="width:${Math.min(100, (pity.ur / banner.pityUR) * 100)}%"></div></div>
-              <span class="pity-num">${pity.ur} / ${banner.pityUR}</span>
+              <span class="pity-num">${pity.ssr}/${banner.pitySSR}</span>
             </div>
           </div>
-        ` : `
-          <div class="pity-box">
-            <div class="pity-row">
-              <span style="color:var(--ink-soft);font-size:12.5px;">✨ 花粉祈愿池：每 10 抽可轻松获取大量 R/N 与珍稀 SR 种苗，适合快速升星提升花房产露。</span>
-            </div>
-          </div>
-        `}
+        ` : ''}
 
-        <div class="pull-buttons">
-          <button class="btn-pull btn-pull-single" id="pullOneBtn">
-            <span class="btn-pull-main">播种 ×1</span>
-            <span class="btn-pull-cost">${singleCostText}</span>
+        <div class="pull-actions">
+          <button class="btn-ghost pull-btn-lg" id="pullOneBtn">
+            <span>启封单抽 ×1</span>
+            <span class="pull-btn-sub">${cost1Text}</span>
           </button>
-          <button class="btn-pull btn-pull-ten" id="pullTenBtn">
-            <span class="btn-pull-main">十连绽放 ×10</span>
-            <span class="btn-pull-cost">${tenCostText}</span>
+          <button class="btn-gold pull-btn-lg" id="pullTenBtn">
+            <span>✦ 十连星阵 ×10</span>
+            <span class="pull-btn-sub">${cost10Text}</span>
           </button>
         </div>
 
         <div class="stage-links">
-          <button class="btn btn-subtle" id="openRatesBtn">📊 概率公示与保底说明</button>
-          <button class="btn btn-subtle" id="openHistoryBtn">📜 抽卡记录</button>
+          <button class="text-btn" id="openRatesBtn">查看概率公示与保底法则</button>
+          <button class="text-btn" id="openHistoryBtn">占卜星轨记录</button>
         </div>
       </div>
 
-      <div class="stage-visual">
-        <div class="stage-pedestal">
-          <div class="pedestal-halo"></div>
-          <div class="pedestal-ring"></div>
-          <div class="stage-plant-wrap" id="stageShowcasePlant" title="点击查看植物详情">
-            ${ART.renderPlantSVG(displayPlant)}
-          </div>
-          <div class="stage-caption">
-            ${DATA.RARITY_CONFIG[displayPlant.rarity].code} · ${displayPlant.name}
+      <div class="hero-arch-stage">
+        <div class="celestial-ring ring-a"></div>
+        <div class="celestial-ring ring-b"></div>
+        <span class="float-tag float-tag-1">✦ 羁绊 · ${displayPlant.habitat}</span>
+        <span class="float-tag float-tag-2">技能 · ${displayPlant.skillName}</span>
+        <div class="hero-arch" id="heroArchCard" title="点击赏鉴塔罗详情">
+          <div class="hero-arch-inner">
+            ${ART.renderPlantArt(displayPlant)}
+            <div class="hero-arch-overlay">
+              <div class="hero-arch-roman">ARCANA ${displayPlant.roman}</div>
+              <div class="hero-arch-name">${displayPlant.name}</div>
+            </div>
           </div>
         </div>
+      </div>
+    `;
+
+    // Quick status strip
+    const ownedCount = Object.keys(state.owned).length;
+    const totalPending = state.pendingDew.reduce((a, b) => a + Math.floor(b || 0), 0);
+    document.getElementById('quickStrip').innerHTML = `
+      <div class="quick-card" data-jump="chess">
+        <div>
+          <div class="quick-card-lbl">花影棋局 · 植物自走棋</div>
+          <div class="quick-card-val">${state.clearedStages.length} / ${DATA.STAGES.length} 关</div>
+        </div>
+        <span style="color:var(--gold);font-size:12px;">前往布阵 →</span>
+      </div>
+      <div class="quick-card" data-jump="garden">
+        <div>
+          <div class="quick-card-lbl">月下花房 · 待采集晨露</div>
+          <div class="quick-card-val">${totalPending} 露</div>
+        </div>
+        <span style="color:var(--gold);font-size:12px;">${getTotalGardenRate()} 露/分 →</span>
+      </div>
+      <div class="quick-card" data-jump="almanac">
+        <div>
+          <div class="quick-card-lbl">塔罗图鉴 · 已点亮花契</div>
+          <div class="quick-card-val">${ownedCount} / ${DATA.PLANTS.length}</div>
+        </div>
+        <span style="color:var(--gold);font-size:12px;">翻阅图鉴 →</span>
       </div>
     `;
 
@@ -323,92 +353,67 @@
     document.getElementById('pullTenBtn').addEventListener('click', () => executePull(10));
     document.getElementById('openRatesBtn').addEventListener('click', () => openRatesModal(banner));
     document.getElementById('openHistoryBtn').addEventListener('click', openHistoryModal);
-    document.getElementById('stageShowcasePlant').addEventListener('click', () => openDetailModal(displayPlant.id));
-
-    stage.querySelectorAll('[data-inspect]').forEach((el) => {
-      el.addEventListener('click', () => openDetailModal(el.dataset.inspect));
-    });
+    document.getElementById('heroArchCard').addEventListener('click', () => openDetailModal(displayPlant.id));
+    document.querySelectorAll('[data-inspect]').forEach((el) => el.addEventListener('click', () => openDetailModal(el.dataset.inspect)));
+    document.querySelectorAll('[data-jump]').forEach((el) => el.addEventListener('click', () => switchTab(el.dataset.jump)));
   }
 
-  // --- Gacha Core Algorithm ---
-  function pickRandom(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
+  // --- Gacha Engine ---
+  function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   function rollSinglePlant(banner, forceMinSR = false) {
     const pity = state.pity[banner.id];
     let rarity = 'N';
 
-    if (banner.pityUR > 0 && pity.ur >= banner.pityUR - 1) {
-      rarity = 'UR';
-    } else if (banner.pitySSR > 0 && pity.ssr >= banner.pitySSR - 1) {
-      rarity = Math.random() < 0.14 ? 'UR' : 'SSR';
+    if (banner.pitySSR > 0 && pity.ssr >= banner.pitySSR - 1) {
+      rarity = 'SSR';
+    } else if (banner.pitySR > 0 && pity.sr >= banner.pitySR - 1) {
+      rarity = Math.random() < 0.08 ? 'SSR' : 'SR';
     } else {
       const r = Math.random();
       let acc = 0;
-      for (const code of ['UR', 'SSR', 'SR', 'R', 'N']) {
+      for (const code of ['SSR', 'SR', 'R', 'N']) {
         acc += banner.rates[code] || 0;
-        if (r < acc) {
-          rarity = code;
-          break;
-        }
+        if (r < acc) { rarity = code; break; }
       }
-      if (forceMinSR && (rarity === 'R' || rarity === 'N')) {
-        rarity = 'SR';
-      }
+      if (forceMinSR && (rarity === 'R' || rarity === 'N')) rarity = 'SR';
     }
 
-    // Select plant inside rarity pool (with 50/50 UP logic for limited_moon)
     let plant = null;
     let isUpHit = false;
-    if (banner.id === 'limited_moon' && rarity === 'UR') {
-      if (pity.guaranteedUR || Math.random() < 0.5) {
-        plant = DATA.getPlantById(pickRandom(banner.featuredUR));
-        pity.guaranteedUR = false;
-        isUpHit = true;
-      } else {
-        const offPool = DATA.getPlantsByRarity('UR').filter((p) => !banner.featuredUR.includes(p.id));
-        plant = pickRandom(offPool.length ? offPool : DATA.getPlantsByRarity('UR'));
-        pity.guaranteedUR = true;
-      }
-    } else if (banner.id === 'limited_moon' && rarity === 'SSR') {
+    if (banner.id === 'limited_moon' && rarity === 'SSR') {
       if (pity.guaranteedSSR || Math.random() < 0.5) {
         plant = DATA.getPlantById(pickRandom(banner.featuredSSR));
         pity.guaranteedSSR = false;
         isUpHit = true;
       } else {
-        const offPool = DATA.getPlantsByRarity('SSR').filter((p) => !banner.featuredSSR.includes(p.id));
-        plant = pickRandom(offPool.length ? offPool : DATA.getPlantsByRarity('SSR'));
+        const off = DATA.getPlantsByRarity('SSR').filter((p) => !banner.featuredSSR.includes(p.id));
+        plant = pickRandom(off.length ? off : DATA.getPlantsByRarity('SSR'));
         pity.guaranteedSSR = true;
+      }
+    } else if (banner.id === 'limited_moon' && rarity === 'SR') {
+      if (Math.random() < 0.5) {
+        plant = DATA.getPlantById(pickRandom(banner.featuredSR));
+        isUpHit = true;
+      } else {
+        plant = pickRandom(DATA.getPlantsByRarity('SR'));
       }
     } else {
       plant = pickRandom(DATA.getPlantsByRarity(rarity));
     }
 
-    // Update pity counters
-    if (banner.pityUR > 0) {
-      if (rarity === 'UR') {
-        pity.ur = 0;
-        pity.ssr = 0;
-      } else if (rarity === 'SSR') {
-        pity.ur += 1;
-        pity.ssr = 0;
-      } else {
-        pity.ur += 1;
-        pity.ssr += 1;
-      }
+    if (banner.pitySSR > 0) {
+      if (rarity === 'SSR') { pity.ssr = 0; pity.sr = 0; }
+      else if (rarity === 'SR') { pity.ssr += 1; pity.sr = 0; }
+      else { pity.ssr += 1; pity.sr += 1; }
     }
 
-    // Grant plant or convert duplicate into Pollen
     const isNew = !state.owned[plant.id];
     let pollenGained = 0;
     if (isNew) {
       state.owned[plant.id] = { count: 1, stars: 1, obtainedAt: Date.now() };
-      // Auto-plant if empty slot exists and user has < 3 planted early game
-      const emptyIdx = state.planted.indexOf(null);
-      if (emptyIdx !== -1 && state.planted.filter(Boolean).length < 3) {
-        state.planted[emptyIdx] = plant.id;
-      }
+      const emptySlot = state.planted.indexOf(null);
+      if (emptySlot !== -1 && state.planted.filter(Boolean).length < 4) state.planted[emptySlot] = plant.id;
     } else {
       state.owned[plant.id].count += 1;
       pollenGained = DATA.RARITY_CONFIG[plant.rarity].pollenValue;
@@ -417,50 +422,43 @@
 
     state.stats.totalPulls += 1;
     state.history.unshift({
-      ts: Date.now(),
-      bannerName: banner.name,
-      plantId: plant.id,
-      plantName: plant.name,
-      rarity: plant.rarity,
-      isUpHit,
-      isNew
+      ts: Date.now(), bannerName: banner.name, plantId: plant.id, plantName: plant.name,
+      rarity: plant.rarity, roman: plant.roman, isUpHit, isNew
     });
     if (state.history.length > 60) state.history.length = 60;
 
     return { plant, isNew, pollenGained, isUpHit };
   }
 
-  // Cleanly handle pull request with 10-pull SR guarantee
   function executePull(count) {
     const banner = getActiveBanner();
     const isTen = count === 10;
 
     if (banner.ticketAllowed && state.sunTickets >= count) {
       state.sunTickets -= count;
+      bumpEl('ticketCount');
     } else if (banner.currency === 'dew') {
       const cost = isTen ? banner.costTen : banner.costSingle;
       if (state.dewdrops < cost) {
-        showToast(`晨露不足！还需要 ${Math.ceil(cost - state.dewdrops)} 晨露，去花房收集或领成就吧～`);
+        showToast(`晨露不足，还需要 ${Math.ceil(cost - state.dewdrops)} 晨露，去花影棋局或月下花房获取吧`);
         return;
       }
       state.dewdrops -= cost;
+      bumpEl('dewCount');
     } else {
       const cost = isTen ? banner.costTen : banner.costSingle;
       if (state.pollen < cost) {
-        showToast(`花粉不足！还需要 ${Math.ceil(cost - state.pollen)} 花粉`);
+        showToast(`花粉不足，还需要 ${Math.ceil(cost - state.pollen)} 花粉`);
         return;
       }
       state.pollen -= cost;
+      bumpEl('pollenCount');
     }
 
     const results = [];
     for (let i = 0; i < count; i++) {
-      const needSRGuarantee =
-        isTen &&
-        i === count - 1 &&
-        banner.pityUR > 0 &&
-        !results.some((r) => ['SR', 'SSR', 'UR'].includes(r.plant.rarity));
-      results.push(rollSinglePlant(banner, needSRGuarantee));
+      const needSR = isTen && i === count - 1 && banner.pitySSR > 0 && !results.some((r) => r.plant.rarity === 'SR' || r.plant.rarity === 'SSR');
+      results.push(rollSinglePlant(banner, needSR));
     }
 
     saveState();
@@ -473,7 +471,7 @@
     openRevealOverlay(results);
   }
 
-  // --- Reveal Overlay & Seed Ceremony ---
+  // --- Dramatic Tarot Gacha Ceremony ---
   function getHighestRarity(results) {
     for (const code of DATA.RARITY_ORDER) {
       if (results.some((r) => r.plant.rarity === code)) return code;
@@ -483,85 +481,92 @@
 
   function openRevealOverlay(results) {
     const overlay = document.getElementById('revealOverlay');
-    const seedPhase = document.getElementById('seedPhase');
+    const ritualPhase = document.getElementById('ritualPhase');
     const cardsPhase = document.getElementById('cardsPhase');
     const splash = document.getElementById('splashShowcase');
-    const seedBtn = document.getElementById('seedTriggerBtn');
+    const fan = document.getElementById('tarotFan');
 
     revealedSet = new Set();
     revealSplashQueue = [];
-    seedOpening = false;
+    ritualOpening = false;
 
     const highest = getHighestRarity(results);
-    const highestCfg = DATA.RARITY_CONFIG[highest];
+    const cfg = DATA.RARITY_CONFIG[highest];
 
-    document.getElementById('seedArtMount').innerHTML = ART.renderSeedPodSVG(highestCfg.accent);
-    document.getElementById('seedHintText').textContent =
-      highest === 'UR' ? '✨ 虹彩星芒涌动 · 轻触唤醒传说！' :
-      highest === 'SSR' ? '🌟 鎏金花信闪烁 · 轻触唤醒瑰丽！' :
-      highest === 'SR' ? '💜 紫罗兰微光 · 轻触唤醒珍稀！' :
-      '🌱 轻触种子 · 唤醒绽放';
+    overlay.className = 'draw-overlay';
+    if (highest === 'SSR') overlay.classList.add('has-ssr');
+    else if (highest === 'SR') overlay.classList.add('has-sr');
 
-    seedBtn.classList.remove('opening');
-    seedPhase.classList.remove('hidden');
+    document.getElementById('magicCircleMount').innerHTML = ART.renderMagicCircleSVG(cfg.color);
+    fan.innerHTML = [-28, -14, 0, 14, 28].map((deg, idx) => `
+      <div class="fan-card shuffle" style="--rot:${deg}deg;transform:rotate(${deg}deg);animation-delay:${idx * 0.08}s">
+        ${ART.renderTarotBackSVG()}
+      </div>
+    `).join('');
+
+    document.getElementById('ritualHint').textContent =
+      highest === 'SSR' ? '✦ 金色星轨降临 · 塔罗回应了神木的呼唤！' :
+      highest === 'SR' ? '✦ 紫罗兰星辉凝聚 · 珍蕊牌面正在苏醒' :
+      '✦ 星阵凝聚中 · 轻触牌阵启封命运';
+
+    ritualPhase.classList.remove('hidden', 'opening');
     cardsPhase.classList.add('hidden');
     splash.classList.add('hidden');
     overlay.classList.remove('hidden');
 
     AUDIO.playPullStart();
-    startRevealParticles(highestCfg.accent);
+    startRevealParticles(cfg.color);
   }
 
-  function triggerSeedOpen() {
-    if (seedOpening) return;
-    seedOpening = true;
+  function triggerRitualOpen() {
+    if (ritualOpening) return;
+    ritualOpening = true;
     const highest = getHighestRarity(lastPullResults);
-    const seedBtn = document.getElementById('seedTriggerBtn');
-    seedBtn.classList.add('opening');
+    const color = DATA.RARITY_CONFIG[highest].color;
+    document.getElementById('ritualPhase').classList.add('opening');
     AUDIO.playSeedOpen(highest);
-    burstParticles(window.innerWidth / 2, window.innerHeight / 2, DATA.RARITY_CONFIG[highest].accent, highest === 'UR' ? 75 : 42);
+
+    if (highest === 'SSR' || highest === 'SR') {
+      const flash = document.getElementById('ssrFlash');
+      flash.classList.remove('fire');
+      void flash.offsetWidth;
+      flash.classList.add('fire');
+    }
+    burstParticles(window.innerWidth / 2, window.innerHeight / 2, color, highest === 'SSR' ? 88 : 48);
 
     setTimeout(() => {
-      document.getElementById('seedPhase').classList.add('hidden');
+      document.getElementById('ritualPhase').classList.add('hidden');
       showRevealCards();
-    }, 480);
+    }, 520);
   }
 
   function showRevealCards() {
     const cardsPhase = document.getElementById('cardsPhase');
     const grid = document.getElementById('revealCardsGrid');
-    const flipAllBtn = document.getElementById('flipAllBtn');
-    const pullAgainBtn = document.getElementById('pullAgainBtn');
-
     cardsPhase.classList.remove('hidden');
-    grid.className = `reveal-cards-grid ${lastPullResults.length === 1 ? 'single' : ''}`;
-    flipAllBtn.classList.toggle('hidden', lastPullResults.length === 1);
-
+    grid.className = `draw-grid ${lastPullResults.length === 1 ? 'single' : ''}`;
+    document.getElementById('flipAllBtn').classList.toggle('hidden', lastPullResults.length === 1);
+    document.getElementById('pullAgainBtn').textContent = lastPullResults.length === 10 ? '再占十连' : '再次占卜';
     const banner = DATA.BANNERS.find((b) => b.id === lastBannerId) || getActiveBanner();
-    pullAgainBtn.textContent = lastPullResults.length === 10 ? '再抽十连' : '再抽一次';
-    document.getElementById('revealTitle').textContent = `${banner.name} · 本次相遇 (${lastPullResults.length})`;
+    document.getElementById('revealTitle').textContent = `${banner.name} · 启示结果 (${lastPullResults.length})`;
 
     grid.innerHTML = lastPullResults.map((res, idx) => {
       const p = res.plant;
-      const isHolo = p.rarity === 'UR' || p.rarity === 'SSR';
       return `
-        <div class="flip-card" data-idx="${idx}">
-          <div class="flip-inner">
-            <div class="flip-face flip-back glow-${p.rarity}">
-              <div style="font-size:28px;">🌿</div>
-              <div style="font-size:12px;letter-spacing:2px;font-family:var(--serif);">${DATA.RARITY_CONFIG[p.rarity].code}</div>
+        <div class="draw-card" data-idx="${idx}" style="--i:${idx}">
+          <div class="draw-inner">
+            <div class="draw-face draw-back glow-${p.rarity}">
+              ${ART.renderTarotBackSVG()}
             </div>
-            <div class="flip-face flip-front rarity-${p.rarity} ${isHolo ? 'holo-sheen' : ''}">
-              <div class="card-top-row">
-                <span class="rarity-tag ${p.rarity}">${p.rarity}</span>
-                ${res.isNew
-                  ? `<span class="new-badge">NEW</span>`
-                  : `<span class="dupe-badge">+${res.pollenGained}花粉</span>`}
+            <div class="draw-face draw-front rarity-${p.rarity}">
+              <div class="draw-front-crest">
+                <span>${p.roman}</span>
+                ${res.isNew ? `<span class="new-tag">NEW</span>` : `<span class="dupe-tag">+${res.pollenGained}花粉</span>`}
               </div>
-              <div class="reveal-card-art">${ART.renderPlantSVG(p)}</div>
-              <div style="text-align:center;">
-                <div class="reveal-card-name">${p.name}</div>
-                <div class="reveal-card-sub">${p.habitat} · ${p.season}${res.isUpHit ? ' · UP!' : ''}</div>
+              <div class="draw-front-art">${ART.renderPlantArt(p)}</div>
+              <div class="draw-front-foot">
+                <div class="draw-front-name">${p.name}</div>
+                <div class="draw-front-sub">${p.rarity} · ${p.habitat}${res.isUpHit ? ' · UP' : ''}</div>
               </div>
             </div>
           </div>
@@ -569,23 +574,19 @@
       `;
     }).join('');
 
-    grid.querySelectorAll('.flip-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const idx = Number(card.dataset.idx);
-        flipSingleRevealCard(idx, card, true);
-      });
+    grid.querySelectorAll('.draw-card').forEach((card) => {
+      card.addEventListener('click', () => flipRevealCard(Number(card.dataset.idx), card, true));
     });
 
-    // If single pull, auto-flip right away for instant gratification
     if (lastPullResults.length === 1) {
       setTimeout(() => {
-        const card = grid.querySelector('.flip-card');
-        if (card) flipSingleRevealCard(0, card, true);
-      }, 180);
+        const c = grid.querySelector('.draw-card');
+        if (c) flipRevealCard(0, c, true);
+      }, 240);
     }
   }
 
-  function flipSingleRevealCard(idx, cardEl, allowSplash) {
+  function flipRevealCard(idx, cardEl, allowSplash) {
     if (revealedSet.has(idx)) {
       openDetailModal(lastPullResults[idx].plant.id);
       return;
@@ -597,62 +598,50 @@
     AUDIO.playCardFlip(p.rarity);
 
     const rect = cardEl.getBoundingClientRect();
-    if (p.rarity === 'UR' || p.rarity === 'SSR' || p.rarity === 'SR') {
-      burstParticles(
-        rect.left + rect.width / 2,
-        rect.top + rect.height / 2,
-        DATA.RARITY_CONFIG[p.rarity].accent,
-        p.rarity === 'UR' ? 45 : 24
-      );
+    if (p.rarity === 'SSR' || p.rarity === 'SR') {
+      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, DATA.RARITY_CONFIG[p.rarity].color, p.rarity === 'SSR' ? 50 : 28);
     }
-
-    if (allowSplash && (p.rarity === 'UR' || (p.rarity === 'SSR' && res.isNew))) {
+    if (allowSplash && (p.rarity === 'SSR' || (p.rarity === 'SR' && res.isNew))) {
       enqueueSplash(p);
     }
   }
 
   function flipAllRevealCards() {
-    const cards = Array.from(document.querySelectorAll('#revealCardsGrid .flip-card'));
+    const cards = Array.from(document.querySelectorAll('#revealCardsGrid .draw-card'));
     const unflipped = cards.filter((c) => !revealedSet.has(Number(c.dataset.idx)));
     if (!unflipped.length) return;
     unflipped.forEach((card, order) => {
       setTimeout(() => {
-        const idx = Number(card.dataset.idx);
-        flipSingleRevealCard(idx, card, false);
+        flipRevealCard(Number(card.dataset.idx), card, false);
         if (order === unflipped.length - 1) {
-          // After cascade, show splash for highest rare newly pulled
-          const rares = lastPullResults
-            .filter((r) => r.plant.rarity === 'UR' || (r.plant.rarity === 'SSR' && r.isNew))
+          const hits = lastPullResults.filter((r) => r.plant.rarity === 'SSR' || (r.plant.rarity === 'SR' && r.isNew))
             .sort((a, b) => DATA.RARITY_ORDER.indexOf(a.plant.rarity) - DATA.RARITY_ORDER.indexOf(b.plant.rarity));
-          if (rares.length) {
-            setTimeout(() => enqueueSplash(rares[0].plant), 360);
-          }
+          if (hits.length) setTimeout(() => enqueueSplash(hits[0].plant), 380);
         }
       }, order * 115);
     });
   }
 
-  function enqueueSplash(plant) {
-    revealSplashQueue.push(plant);
-    if (document.getElementById('splashShowcase').classList.contains('hidden')) {
-      showNextSplash();
-    }
+  function enqueueSplash(p) {
+    revealSplashQueue.push(p);
+    if (document.getElementById('splashShowcase').classList.contains('hidden')) showNextSplash();
   }
 
   function showNextSplash() {
     const splash = document.getElementById('splashShowcase');
-    if (!revealSplashQueue.length) {
-      splash.classList.add('hidden');
-      return;
-    }
+    if (!revealSplashQueue.length) { splash.classList.add('hidden'); return; }
     const p = revealSplashQueue.shift();
-    document.getElementById('splashRarityBadge').textContent = `${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}`;
-    document.getElementById('splashArtMount').innerHTML = ART.renderPlantSVG(p);
+    const cfg = DATA.RARITY_CONFIG[p.rarity];
+    const badge = document.getElementById('splashRarityBadge');
+    badge.className = `rarity-pill ${p.rarity}`;
+    badge.textContent = `${p.rarity} · ${cfg.label}`;
+    document.getElementById('splashRoman').textContent = `${p.roman} · ${p.arcana}`;
+    document.getElementById('splashArtMount').innerHTML = ART.renderPlantArt(p);
     document.getElementById('splashName').textContent = p.name;
-    document.getElementById('splashLatin').textContent = p.latinName;
+    document.getElementById('splashEn').textContent = p.en;
     document.getElementById('splashQuote').textContent = `“${p.flowerLanguage}”`;
     splash.classList.remove('hidden');
-    burstParticles(window.innerWidth / 2, window.innerHeight / 2, p.rarity === 'UR' ? '#fde047' : '#f59e0b', 65);
+    burstParticles(window.innerWidth / 2, window.innerHeight / 2, cfg.color, 72);
   }
 
   function closeRevealOverlay() {
@@ -661,56 +650,687 @@
     renderTopBar();
     if (currentTab === 'almanac') renderAlmanacTab();
     if (currentTab === 'garden') renderGardenTab();
+    if (currentTab === 'chess') renderChessTab();
     if (currentTab === 'market') renderMarketTab();
   }
 
-  // --- TAB 2: INTERACTIVE GREENHOUSE ---
-  function renderGardenTab() {
-    document.getElementById('gardenTotalRate').textContent = getTotalGardenRate();
-    const top = document.getElementById('shelfRowTop');
-    const bottom = document.getElementById('shelfRowBottom');
-    top.innerHTML = '';
-    bottom.innerHTML = '';
+  // === TAB 2: AUTO-CHESS (3 STAGES + PLANT SYNERGIES) ===
+  function renderChessTab() {
+    const stage = getActiveStage();
+    // Clean invalid formation entries
+    state.chessFormation = state.chessFormation.filter((f) => state.owned[f.plantId]);
+    if (state.chessFormation.length > stage.maxUnits) {
+      state.chessFormation = state.chessFormation.slice(0, stage.maxUnits);
+    }
 
-    state.planted.forEach((pid, idx) => {
-      const targetRow = idx < 3 ? top : bottom;
-      const slot = document.createElement('div');
-      if (!pid || !state.owned[pid]) {
-        slot.className = 'garden-slot empty';
-        slot.innerHTML = `
-          <div class="empty-plus">+</div>
-          <div class="empty-label">安置植物</div>
-        `;
-        slot.addEventListener('click', () => openPickerModal(idx));
-      } else {
-        const plant = DATA.getPlantById(pid);
-        const owned = state.owned[pid];
-        const rate = DATA.getDewRateForOwned(plant, owned);
-        const dewReady = Math.floor(state.pendingDew[idx] || 0);
-        slot.className = 'garden-slot';
-        slot.innerHTML = `
-          ${dewReady >= 2 ? `<button class="dew-bubble" data-collect="${idx}" title="点击采集晨露">💧 +${dewReady}</button>` : ''}
-          <button class="garden-plant-btn" data-detail="${pid}" title="点击查看详情或更换">
-            ${ART.renderPlantSVG(plant)}
-          </button>
-          <div class="garden-plate">
-            <span>${plant.name}</span>
-            <span class="card-stars" style="font-size:10px;">${'★'.repeat(owned.stars)}</span>
-            <span class="garden-plate-rate">${rate}/分</span>
-          </div>
-        `;
-        const bubble = slot.querySelector('[data-collect]');
-        if (bubble) {
-          bubble.addEventListener('click', (e) => {
-            e.stopPropagation();
-            collectSlotDew(idx, e.clientX, e.clientY);
-          });
+    // Stage selector pills
+    const sel = document.getElementById('chessStageSelector');
+    sel.innerHTML = DATA.STAGES.map((s) => {
+      const cleared = state.clearedStages.includes(s.id);
+      const locked = s.id > 1 && !state.clearedStages.includes(s.id - 1);
+      return `
+        <button class="stage-pill ${s.id === stage.id ? 'active' : ''} ${cleared ? 'cleared' : ''} ${locked ? 'locked' : ''}" data-stage="${s.id}">
+          <span>${s.roman} · ${s.name}${s.isBoss ? ' (BOSS)' : ''}</span>
+        </button>
+      `;
+    }).join('');
+    sel.querySelectorAll('[data-stage]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (battleRunning) return;
+        const id = Number(btn.dataset.stage);
+        if (id > 1 && !state.clearedStages.includes(id - 1)) {
+          showToast(`请先通关第 ${id - 1} 关解锁此关卡`);
+          return;
         }
-        slot.querySelector('[data-detail]').addEventListener('click', () => openDetailModal(pid, idx));
-      }
-      targetRow.appendChild(slot);
+        AUDIO.playClick();
+        state.selectedStageId = id;
+        saveState();
+        renderChessTab();
+      });
     });
 
+    document.getElementById('arenaStageRoman').textContent = stage.roman;
+    document.getElementById('arenaStageName').textContent = stage.name;
+    document.getElementById('arenaStageSub').textContent = stage.subtitle;
+    document.getElementById('deployCount').textContent = state.chessFormation.length;
+    document.getElementById('deployCap').textContent = stage.maxUnits;
+    document.getElementById('chessSpeedBtn').textContent = `${state.chessSpeed}× 速度`;
+
+    const isCleared = state.clearedStages.includes(stage.id);
+    const rwd = isCleared ? stage.rewardRepeat : stage.rewardFirst;
+    document.getElementById('chessRewardPreview').textContent = isCleared
+      ? `重复奖励：晨露 +${rwd.dew} · 花粉 +${rwd.pollen}`
+      : `首通奖励：晨露 +${rwd.dew} · 星契 +${rwd.ticket} · 花粉 +${rwd.pollen}`;
+
+    renderSynergyPanel();
+    renderChessBoard();
+    renderChessBench();
+    updateChessControls();
+  }
+
+  function updateChessControls() {
+    document.getElementById('chessAutoDeployBtn').disabled = battleRunning;
+    document.getElementById('chessClearBtn').disabled = battleRunning;
+    const startBtn = document.getElementById('chessStartBtn');
+    startBtn.textContent = battleRunning ? '战斗进行中…' : '开始对局';
+    startBtn.disabled = battleRunning;
+  }
+
+  function renderSynergyPanel() {
+    const deployedPlants = state.chessFormation.map((f) => DATA.getPlantById(f.plantId)).filter(Boolean);
+    const syns = DATA.computeSynergies(deployedPlants);
+    document.getElementById('synergyList').innerHTML = syns.map((s) => `
+      <div class="syn-item ${s.activeTier > 0 ? 'is-active' : ''}">
+        <div class="syn-top">
+          <span class="syn-name" style="color:${s.color}">
+            <span class="nav-ico">${ART.icon(s.icon)}</span>
+            ${s.name} (${s.count})
+          </span>
+          <span class="syn-tiers">
+            ${s.thresholds.map((t) => `<span class="syn-tier ${s.count >= t ? 'lit' : ''}">${t}</span>`).join('')}
+          </span>
+        </div>
+        <div class="syn-desc">${s.activeTier > 0 ? s.effects[s.activeTier] : s.summary}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderChessBoard() {
+    const stage = getActiveStage();
+    const board = document.getElementById('chessBoard');
+    board.innerHTML = '';
+
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 4; col++) {
+        const isEnemySide = row < 2;
+        const tile = document.createElement('div');
+        tile.className = `chess-tile ${isEnemySide ? 'enemy-side' : 'player-side'}`;
+        tile.dataset.row = row;
+        tile.dataset.col = col;
+        if (!isEnemySide && selectedBenchPlantId && !battleRunning) {
+          tile.classList.add('drop-highlight');
+        }
+        tile.innerHTML = `<span class="tile-tag">${isEnemySide ? 'ENEMY' : 'ALLY'}</span>`;
+
+        if (battleRunning && battleState) {
+          const u = battleState.units.find((x) => x.col === col && x.row === row);
+          if (u) tile.appendChild(createUnitDOM(u));
+        } else if (isEnemySide) {
+          const e = stage.enemies.find((x) => x.col === col && x.row === row);
+          if (e) {
+            const p = DATA.getPlantById(e.plantId);
+            const stats = DATA.getUnitStats(p, e.stars, e.hpScale, e.atkScale);
+            tile.appendChild(createUnitDOM({
+              id: `e_${col}_${row}`, side: 'enemy', plant: p,
+              name: e.displayName || p.name, stars: e.stars, isBoss: !!e.isBoss,
+              hp: stats.maxHp, maxHp: stats.maxHp, shield: 0, mp: 0
+            }));
+          }
+        } else {
+          const f = state.chessFormation.find((x) => x.col === col && x.row === row);
+          if (f && state.owned[f.plantId]) {
+            const p = DATA.getPlantById(f.plantId);
+            const stars = state.owned[f.plantId].stars;
+            const stats = DATA.getUnitStats(p, stars);
+            tile.appendChild(createUnitDOM({
+              id: `p_${col}_${row}`, side: 'player', plant: p,
+              name: p.name, stars, hp: stats.maxHp, maxHp: stats.maxHp, shield: 0, mp: 0
+            }));
+          }
+          tile.addEventListener('click', () => handlePlayerTileClick(col, row));
+        }
+
+        board.appendChild(tile);
+      }
+    }
+  }
+
+  function createUnitDOM(u) {
+    const node = document.createElement('div');
+    node.id = `unit-${u.id}`;
+    node.className = `unit-node ${u.side} rarity-${u.plant.rarity} ${u.isBoss ? 'is-boss' : ''} ${u.hp <= 0 ? 'dead' : ''}`;
+    const hpPct = Math.max(0, Math.min(100, (u.hp / u.maxHp) * 100));
+    const shPct = Math.max(0, Math.min(100, ((u.shield || 0) / u.maxHp) * 100));
+    const mpPct = Math.max(0, Math.min(100, u.mp || 0));
+    node.innerHTML = `
+      <div class="unit-art">
+        ${ART.renderPlantArt(u.plant)}
+        <span class="unit-stars">${'★'.repeat(u.stars)}</span>
+        <span class="unit-hab-badge">${u.plant.habitat}</span>
+        <div class="unit-name-bar">${u.name}</div>
+      </div>
+      <div class="unit-bars">
+        <div class="hp-track">
+          <div class="hp-fill" style="width:${hpPct}%"></div>
+          <div class="shield-fill" style="width:${shPct}%"></div>
+        </div>
+        <div class="mp-track"><div class="mp-fill" style="width:${mpPct}%"></div></div>
+      </div>
+    `;
+    return node;
+  }
+
+  function renderChessBench() {
+    const bench = document.getElementById('chessBench');
+    const rarityRank = { SSR: 4, SR: 3, R: 2, N: 1 };
+    const ownedIds = Object.keys(state.owned).sort((a, b) => {
+      const pa = DATA.getPlantById(a), pb = DATA.getPlantById(b);
+      return (rarityRank[pb.rarity] - rarityRank[pa.rarity]) || (state.owned[b].stars - state.owned[a].stars);
+    });
+
+    bench.innerHTML = ownedIds.map((pid) => {
+      const p = DATA.getPlantById(pid);
+      const o = state.owned[pid];
+      const deployed = state.chessFormation.some((f) => f.plantId === pid);
+      const selected = selectedBenchPlantId === pid;
+      return `
+        <div class="bench-card ${selected ? 'selected' : ''} ${deployed ? 'deployed' : ''}" data-bench="${pid}">
+          ${deployed ? `<span class="bench-deployed-tag">上阵</span>` : ''}
+          <div class="bench-art">${ART.renderPlantArt(p)}</div>
+          <div class="bench-name">${p.name}</div>
+          <div class="bench-meta">${p.habitat} · ${'★'.repeat(o.stars)}</div>
+        </div>
+      `;
+    }).join('');
+
+    bench.querySelectorAll('[data-bench]').forEach((card) => {
+      card.addEventListener('click', () => {
+        if (battleRunning) return;
+        const pid = card.dataset.bench;
+        AUDIO.playClick();
+        selectedBenchPlantId = selectedBenchPlantId === pid ? null : pid;
+        renderChessBench();
+        renderChessBoard();
+      });
+    });
+  }
+
+  function handlePlayerTileClick(col, row) {
+    if (battleRunning) return;
+    const stage = getActiveStage();
+    const existingIdx = state.chessFormation.findIndex((f) => f.col === col && f.row === row);
+
+    if (selectedBenchPlantId) {
+      const alreadyIdx = state.chessFormation.findIndex((f) => f.plantId === selectedBenchPlantId);
+      if (alreadyIdx !== -1) {
+        // Move existing unit to this tile (swap if occupied)
+        if (existingIdx !== -1) {
+          const oldPos = { col: state.chessFormation[alreadyIdx].col, row: state.chessFormation[alreadyIdx].row };
+          state.chessFormation[existingIdx].col = oldPos.col;
+          state.chessFormation[existingIdx].row = oldPos.row;
+        }
+        state.chessFormation[alreadyIdx].col = col;
+        state.chessFormation[alreadyIdx].row = row;
+      } else if (existingIdx !== -1) {
+        // Replace tile unit
+        state.chessFormation[existingIdx].plantId = selectedBenchPlantId;
+      } else {
+        if (state.chessFormation.length >= stage.maxUnits) {
+          showToast(`本关最多上阵 ${stage.maxUnits} 株植物，请先撤下或替换`);
+          return;
+        }
+        state.chessFormation.push({ plantId: selectedBenchPlantId, col, row });
+      }
+      selectedBenchPlantId = null;
+      AUDIO.playClick();
+    } else if (existingIdx !== -1) {
+      // Remove unit back to bench
+      state.chessFormation.splice(existingIdx, 1);
+      AUDIO.playClick();
+    } else {
+      showToast('请先从下方备战花架选择一张植物牌面');
+      return;
+    }
+
+    saveState();
+    renderChessTab();
+  }
+
+  function autoDeployBestSquad() {
+    if (battleRunning) return;
+    const stage = getActiveStage();
+    const rScore = { SSR: 400, SR: 260, R: 160, N: 90 };
+    const candidates = Object.keys(state.owned).map((pid) => {
+      const p = DATA.getPlantById(pid);
+      const o = state.owned[pid];
+      return { pid, p, power: rScore[p.rarity] + o.stars * 85 };
+    }).sort((a, b) => b.power - a.power).slice(0, stage.maxUnits);
+
+    // Put tanks/strikers on front row (row 2), ranged/healers on back row (row 3)
+    const frontSlots = [[1, 2], [2, 2], [0, 2], [3, 2]];
+    const backSlots = [[1, 3], [2, 3], [0, 3], [3, 3]];
+    const formation = [];
+    const frontUnits = candidates.filter((c) => c.p.roleType === 'tank' || c.p.roleType === 'striker');
+    const backUnits = candidates.filter((c) => !frontUnits.includes(c));
+
+    frontUnits.forEach((c) => {
+      const slot = frontSlots.shift() || backSlots.shift();
+      if (slot) formation.push({ plantId: c.pid, col: slot[0], row: slot[1] });
+    });
+    backUnits.forEach((c) => {
+      const slot = backSlots.shift() || frontSlots.shift();
+      if (slot) formation.push({ plantId: c.pid, col: slot[0], row: slot[1] });
+    });
+
+    state.chessFormation = formation;
+    selectedBenchPlantId = null;
+    AUDIO.playClick();
+    saveState();
+    renderChessTab();
+    showToast(`已为你自动布置最强 ${formation.length} 人阵容！`);
+  }
+
+  // --- Auto-Chess Real-Time Combat Simulation ---
+  function startBattle() {
+    if (battleRunning) return;
+    if (!state.chessFormation.length) {
+      showToast('请至少上阵 1 株植物再开始对局！');
+      return;
+    }
+    const stage = getActiveStage();
+    selectedBenchPlantId = null;
+
+    // Build player & enemy teams
+    const playerPlants = state.chessFormation.map((f) => DATA.getPlantById(f.plantId)).filter(Boolean);
+    const enemyPlants = stage.enemies.map((e) => DATA.getPlantById(e.plantId)).filter(Boolean);
+    const pSynMap = Object.fromEntries(DATA.computeSynergies(playerPlants).map((s) => [s.key, s.activeTier]));
+    const eSynMap = Object.fromEntries(DATA.computeSynergies(enemyPlants).map((s) => [s.key, s.activeTier]));
+
+    function buildUnit(plant, col, row, stars, side, synMap, extra = {}) {
+      const st = DATA.getUnitStats(plant, stars, extra.hpScale || 1, extra.atkScale || 1);
+      let maxHp = st.maxHp;
+      let atk = st.atk;
+      let speed = st.speed;
+      let crit = st.crit;
+      let critDmg = 1.65;
+      let dmgRed = 0;
+      let thorns = 0;
+      let dodge = 0;
+      let lifesteal = 0;
+      let mpGain = 1;
+      let skillBonus = 1;
+      let slowOnHit = 0;
+      let shield = 0;
+
+      // Apply synergy buffs
+      if (synMap['草木'] >= 2) {
+        speed *= synMap['草木'] >= 4 ? 1.42 : 1.22;
+        if (plant.habitat === '草木') dodge = synMap['草木'] >= 4 ? 0.28 : 0.15;
+      }
+      if (synMap['荒漠'] >= 2) {
+        if (synMap['荒漠'] >= 3) {
+          dmgRed += 0.26; thorns = 0.36; atk *= 1.2;
+        } else if (plant.habitat === '荒漠') {
+          dmgRed += 0.22; thorns = 0.2;
+        }
+      }
+      if (synMap['幽夜'] >= 2) {
+        if (synMap['幽夜'] >= 4) {
+          crit += 0.32; critDmg += 0.45; lifesteal = 0.15;
+        } else if (plant.habitat === '幽夜') {
+          crit += 0.26;
+        }
+        shield = Math.round(maxHp * 0.18);
+      }
+      if (synMap['水泽'] >= 3) slowOnHit = 0.24;
+      if (synMap['林冠'] >= 2) {
+        atk *= synMap['林冠'] >= 4 ? 1.36 : 1.18;
+        mpGain = synMap['林冠'] >= 4 ? 1.55 : 1.28;
+        if (synMap['林冠'] >= 4) skillBonus = 1.35;
+      }
+
+      return {
+        id: `${side}_${col}_${row}`, side, plant, name: extra.displayName || plant.name,
+        stars, isBoss: !!extra.isBoss, col, row,
+        hp: Math.round(maxHp), maxHp: Math.round(maxHp), shield,
+        atk: Math.round(atk), def: st.def, speed, crit, critDmg,
+        dmgRed, thorns, dodge, lifesteal, mpGain, skillBonus, slowOnHit,
+        mp: 20, atkTimer: 0.4 + Math.random() * 0.35, slowedUntil: 0,
+        dmgDealt: 0, healDone: 0
+      };
+    }
+
+    const units = [
+      ...state.chessFormation.map((f) => buildUnit(DATA.getPlantById(f.plantId), f.col, f.row, state.owned[f.plantId].stars, 'player', pSynMap)),
+      ...stage.enemies.map((e) => buildUnit(DATA.getPlantById(e.plantId), e.col, e.row, e.stars, 'enemy', eSynMap, e))
+    ];
+
+    battleRunning = true;
+    battleState = { stage, units, pSynMap, eSynMap, elapsed: 0, tideTimer: 0, windTimer: 0 };
+    document.getElementById('chessFxLayer').innerHTML = '';
+    document.getElementById('chessFloatLayer').innerHTML = '';
+    updateChessControls();
+    renderChessBoard();
+    AUDIO.playClick();
+
+    const tickMs = 100;
+    battleTimer = setInterval(() => stepBattle((tickMs / 1000) * state.chessSpeed), tickMs);
+  }
+
+  function stopBattleLoop() {
+    if (battleTimer) { clearInterval(battleTimer); battleTimer = null; }
+    battleRunning = false;
+  }
+
+  function unitCenterPct(u) {
+    return { x: (u.col + 0.5) * 25, y: (u.row + 0.5) * 25 };
+  }
+
+  function showBattleFloat(u, text, cls = 'dmg') {
+    const layer = document.getElementById('chessFloatLayer');
+    if (!layer) return;
+    const pos = unitCenterPct(u);
+    const el = document.createElement('div');
+    el.className = `battle-float ${cls}`;
+    el.style.left = `${pos.x + (Math.random() - 0.5) * 6}%`;
+    el.style.top = `${Math.max(6, pos.y - 6)}%`;
+    el.textContent = text;
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 860);
+  }
+
+  function showProjectile(from, to, color = '#f3c65f') {
+    const svg = document.getElementById('chessFxLayer');
+    if (!svg) return;
+    const a = unitCenterPct(from);
+    const b = unitCenterPct(to);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', '1.2');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('opacity', '0.92');
+    svg.appendChild(line);
+    setTimeout(() => line.remove(), 220);
+  }
+
+  function showSkillBanner(text) {
+    const b = document.getElementById('chessSkillBanner');
+    if (!b) return;
+    b.textContent = text;
+    b.classList.remove('hidden');
+    b.style.animation = 'none';
+    void b.offsetWidth;
+    b.style.animation = '';
+    setTimeout(() => b.classList.add('hidden'), 1050);
+  }
+
+  function syncUnitDOM(u) {
+    const node = document.getElementById(`unit-${u.id}`);
+    if (!node) return;
+    node.classList.toggle('dead', u.hp <= 0);
+    const hp = node.querySelector('.hp-fill');
+    const sh = node.querySelector('.shield-fill');
+    const mp = node.querySelector('.mp-fill');
+    if (hp) hp.style.width = `${Math.max(0, Math.min(100, (u.hp / u.maxHp) * 100))}%`;
+    if (sh) sh.style.width = `${Math.max(0, Math.min(100, (u.shield / u.maxHp) * 100))}%`;
+    if (mp) mp.style.width = `${Math.max(0, Math.min(100, u.mp))}%`;
+  }
+
+  function pulseUnitClass(u, cls) {
+    const node = document.getElementById(`unit-${u.id}`);
+    if (!node) return;
+    node.classList.remove(cls);
+    void node.offsetWidth;
+    node.classList.add(cls);
+  }
+
+  function applyDamage(attacker, target, rawDmg, isSkill = false) {
+    if (target.hp <= 0) return;
+    if (!isSkill && Math.random() < target.dodge) {
+      showBattleFloat(target, '闪避', 'shield');
+      return;
+    }
+    const isCrit = Math.random() < (attacker.crit || 0);
+    let dmg = rawDmg * (isCrit ? attacker.critDmg : 1);
+    dmg = dmg * (100 / (100 + target.def)) * (1 - (target.dmgRed || 0));
+    dmg = Math.max(8, Math.round(dmg));
+
+    let remain = dmg;
+    if (target.shield > 0) {
+      const absorbed = Math.min(target.shield, remain);
+      target.shield -= absorbed;
+      remain -= absorbed;
+    }
+    target.hp = Math.max(0, target.hp - remain);
+    attacker.dmgDealt += dmg;
+
+    if (attacker.lifesteal > 0 && attacker.hp > 0) {
+      const heal = Math.round(dmg * attacker.lifesteal);
+      attacker.hp = Math.min(attacker.maxHp, attacker.hp + heal);
+      attacker.healDone += heal;
+    }
+
+    if (target.thorns > 0 && attacker.hp > 0 && !isSkill) {
+      const reflect = Math.max(5, Math.round(dmg * target.thorns));
+      attacker.hp = Math.max(0, attacker.hp - reflect);
+      showBattleFloat(attacker, `-${reflect}`, 'dmg');
+      syncUnitDOM(attacker);
+    }
+
+    pulseUnitClass(target, 'hit-flash');
+    showBattleFloat(target, isCrit ? `暴击 -${dmg}` : `-${dmg}`, isCrit ? 'crit' : 'dmg');
+    AUDIO.playAttack(isCrit);
+    syncUnitDOM(target);
+  }
+
+  function stepBattle(dt) {
+    if (!battleState) return;
+    battleState.elapsed += dt;
+    battleState.tideTimer += dt;
+    battleState.windTimer += dt;
+
+    const allies = battleState.units.filter((u) => u.side === 'player' && u.hp > 0);
+    const enemies = battleState.units.filter((u) => u.side === 'enemy' && u.hp > 0);
+
+    // Synergy periodic effects: 水泽 heal every 2.2s
+    if (battleState.tideTimer >= 2.2) {
+      battleState.tideTimer = 0;
+      if (battleState.pSynMap['水泽'] >= 2) {
+        const pct = battleState.pSynMap['水泽'] >= 3 ? 0.16 : 0.09;
+        allies.forEach((u) => {
+          const h = Math.round(u.maxHp * pct);
+          u.hp = Math.min(u.maxHp, u.hp + h);
+          showBattleFloat(u, `+${h}`, 'heal');
+          syncUnitDOM(u);
+        });
+        AUDIO.playHeal();
+      }
+      if (battleState.eSynMap['水泽'] >= 2) {
+        const pct = battleState.eSynMap['水泽'] >= 3 ? 0.14 : 0.08;
+        enemies.forEach((u) => {
+          const h = Math.round(u.maxHp * pct);
+          u.hp = Math.min(u.maxHp, u.hp + h);
+          syncUnitDOM(u);
+        });
+      }
+    }
+
+    // 草木 (4) periodic wind blade
+    if (battleState.windTimer >= 3.0 && battleState.pSynMap['草木'] >= 4 && enemies.length && allies.length) {
+      battleState.windTimer = 0;
+      const t = enemies[Math.floor(Math.random() * enemies.length)];
+      const caster = allies[0];
+      showProjectile(caster, t, '#83b99a');
+      applyDamage(caster, t, 55, true);
+    }
+
+    for (const u of battleState.units) {
+      if (u.hp <= 0) continue;
+      const foes = u.side === 'player' ? enemies : allies;
+      const team = u.side === 'player' ? allies : enemies;
+      if (!foes.length) break;
+
+      const effSpeed = u.speed * (battleState.elapsed < u.slowedUntil ? 0.76 : 1);
+      u.atkTimer -= dt * effSpeed;
+      if (u.atkTimer > 0) continue;
+      u.atkTimer = 1.15;
+
+      // Nearest living target
+      const target = [...foes].sort((a, b) =>
+        (Math.abs(a.col - u.col) + Math.abs(a.row - u.row)) -
+        (Math.abs(b.col - u.col) + Math.abs(b.row - u.row))
+      )[0];
+
+      pulseUnitClass(u, u.side === 'player' ? 'lunge-up' : 'lunge-down');
+
+      // Cast skill at 100 mana
+      if (u.mp >= 100) {
+        u.mp = 0;
+        const p = u.plant;
+        const mult = (p.skillMult || 1.5) * u.skillBonus;
+        if (u.side === 'player') showSkillBanner(`✦ ${u.name} · ${p.skillName}`);
+        AUDIO.playSkill();
+
+        if (p.skillType === 'healAll') {
+          team.forEach((a) => {
+            const h = Math.round(u.atk * mult * 1.1);
+            a.hp = Math.min(a.maxHp, a.hp + h);
+            u.healDone += h;
+            showBattleFloat(a, `+${h}`, 'heal');
+            syncUnitDOM(a);
+          });
+          AUDIO.playHeal();
+        } else if (p.skillType === 'shield') {
+          const sh = Math.round(u.maxHp * 0.24 * u.skillBonus);
+          team.forEach((a) => {
+            a.shield = Math.min(a.maxHp * 0.6, a.shield + sh);
+            showBattleFloat(a, `盾+${sh}`, 'shield');
+            syncUnitDOM(a);
+          });
+        } else if (p.skillType === 'aoe') {
+          foes.slice(0, 3).forEach((f) => {
+            showProjectile(u, f, DATA.RARITY_CONFIG[p.rarity].color);
+            applyDamage(u, f, u.atk * mult * 0.78, true);
+          });
+        } else if (p.skillType === 'multi') {
+          foes.slice(0, 2).forEach((f) => {
+            showProjectile(u, f, '#f3c65f');
+            applyDamage(u, f, u.atk * mult * 0.92, true);
+          });
+        } else if (p.skillType === 'drain') {
+          showProjectile(u, target, '#e39a8b');
+          applyDamage(u, target, u.atk * mult, true);
+          const h = Math.round(u.atk * 0.95);
+          u.hp = Math.min(u.maxHp, u.hp + h);
+          u.healDone += h;
+          showBattleFloat(u, `+${h}`, 'heal');
+        } else {
+          // snipe highest atk or lowest hp
+          const snipeTarget = [...foes].sort((a, b) => a.hp - b.hp)[0] || target;
+          showProjectile(u, snipeTarget, '#c9a8f2');
+          applyDamage(u, snipeTarget, u.atk * mult, true);
+        }
+        syncUnitDOM(u);
+      } else {
+        // Basic attack
+        showProjectile(u, target, u.side === 'player' ? '#e8c987' : '#e39a8b');
+        applyDamage(u, target, u.atk, false);
+        if (u.slowOnHit > 0) target.slowedUntil = battleState.elapsed + 2.2;
+        u.mp = Math.min(100, u.mp + 26 * u.mpGain);
+        syncUnitDOM(u);
+      }
+    }
+
+    const aliveAllies = battleState.units.filter((u) => u.side === 'player' && u.hp > 0);
+    const aliveEnemies = battleState.units.filter((u) => u.side === 'enemy' && u.hp > 0);
+
+    if (!aliveEnemies.length || !aliveAllies.length) {
+      const won = aliveAllies.length > 0;
+      finishBattle(won);
+    }
+  }
+
+  function finishBattle(won) {
+    stopBattleLoop();
+    const stage = battleState.stage;
+    const isFirst = won && !state.clearedStages.includes(stage.id);
+    const reward = won ? (isFirst ? stage.rewardFirst : stage.rewardRepeat) : null;
+
+    if (won) {
+      AUDIO.playVictory();
+      state.stats.battlesWon += 1;
+      if (isFirst) state.clearedStages.push(stage.id);
+      if (reward.dew) state.dewdrops += reward.dew;
+      if (reward.ticket) state.sunTickets += reward.ticket;
+      if (reward.pollen) state.pollen += reward.pollen;
+      saveState();
+      renderTopBar();
+    } else {
+      AUDIO.playDefeat();
+    }
+
+    const mvp = [...battleState.units].filter((u) => u.side === 'player').sort((a, b) => (b.dmgDealt + b.healDone) - (a.dmgDealt + a.healDone))[0];
+    const nextStage = DATA.STAGES.find((s) => s.id === stage.id + 1);
+
+    document.getElementById('resultContent').innerHTML = `
+      <p class="eyebrow">${won ? 'VICTORY' : 'DEFEAT'}</p>
+      <h2 class="view-title" style="margin-bottom:8px;">${won ? `<em>${stage.roman} · ${stage.name} 通关！</em>` : '月影暂歇 · 再试一次'}</h2>
+      <p class="view-desc" style="margin:0 auto 16px;">${won ? (isFirst ? '首次通关此关卡，已获丰厚星契与晨露奖励！' : '再次凯旋，收获重复挑战奖励！') : '试试调整前排守御站位、激活羁绊或去图鉴为植物升星吧。'}</p>
+      ${mvp ? `<div class="rates-note" style="margin-bottom:16px;">本场 MVP：<strong>${mvp.name}</strong>（输出 ${mvp.dmgDealt} · 治疗 ${mvp.healDone}）</div>` : ''}
+      ${reward ? `<div class="rates-note" style="margin-bottom:18px;color:var(--gold-hi);">获得：晨露 +${reward.dew || 0}${reward.ticket ? ` · 星契 +${reward.ticket}` : ''} · 花粉 +${reward.pollen || 0}</div>` : ''}
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-ghost" id="resCloseBtn">返回布阵</button>
+        ${won && nextStage ? `<button class="btn-gold" id="resNextBtn">挑战第 ${nextStage.id} 关 →</button>` : ''}
+        ${!won ? `<button class="btn-gold" id="resPullBtn">前往占卜增强阵容</button>` : ''}
+      </div>
+    `;
+    document.getElementById('battleResultModal').classList.remove('hidden');
+    document.getElementById('resCloseBtn').addEventListener('click', () => {
+      closeModal('battleResultModal');
+      renderChessTab();
+    });
+    const nextBtn = document.getElementById('resNextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        closeModal('battleResultModal');
+        state.selectedStageId = nextStage.id;
+        saveState();
+        renderChessTab();
+      });
+    }
+    const pullBtn = document.getElementById('resPullBtn');
+    if (pullBtn) {
+      pullBtn.addEventListener('click', () => {
+        closeModal('battleResultModal');
+        switchTab('summon');
+      });
+    }
+  }
+
+  // === TAB 3: GREENHOUSE ===
+  function renderGardenTab() {
+    document.getElementById('gardenTotalRate').textContent = getTotalGardenRate();
+    const grid = document.getElementById('gardenGrid');
+    grid.innerHTML = '';
+
+    state.planted.forEach((pid, idx) => {
+      const card = document.createElement('div');
+      if (!pid || !state.owned[pid]) {
+        card.className = 'slot-card empty';
+        card.innerHTML = `<div class="empty-plus">+</div><div style="font-size:13px;color:var(--muted);">安置植物塔罗</div>`;
+        card.addEventListener('click', () => openPickerModal(idx));
+      } else {
+        const p = DATA.getPlantById(pid);
+        const o = state.owned[pid];
+        const rate = DATA.getDewRateForOwned(p, o);
+        const dewReady = Math.floor(state.pendingDew[idx] || 0);
+        card.className = 'slot-card';
+        card.innerHTML = `
+          ${dewReady >= 2 ? `<button class="dew-bubble" data-collect="${idx}">+${dewReady} 露</button>` : ''}
+          <div class="slot-art" data-detail="${pid}">${ART.renderPlantArt(p)}</div>
+          <div class="slot-info">
+            <div class="slot-name">${p.roman} · ${p.name}</div>
+            <div class="slot-meta">${p.habitat} · ${'★'.repeat(o.stars)} · ${rate} 露/分</div>
+          </div>
+        `;
+        const b = card.querySelector('[data-collect]');
+        if (b) b.addEventListener('click', (e) => { e.stopPropagation(); collectSlotDew(idx, e.clientX, e.clientY); });
+        card.querySelector('[data-detail]').addEventListener('click', () => openDetailModal(pid, idx));
+      }
+      grid.appendChild(card);
+    });
     updateWaterCooldownUI();
   }
 
@@ -729,21 +1349,15 @@
 
   function collectAllDew() {
     let total = 0;
-    state.pendingDew.forEach((v, idx) => {
+    state.pendingDew.forEach((v, i) => {
       const n = Math.floor(v || 0);
-      if (n > 0) {
-        total += n;
-        state.pendingDew[idx] -= n;
-      }
+      if (n > 0) { total += n; state.pendingDew[i] -= n; }
     });
-    if (total <= 0) {
-      showToast('叶片上还没有凝结足够的晨露，再等一会儿吧～');
-      return;
-    }
+    if (total <= 0) { showToast('花房露珠尚未凝结，稍后再来看看吧'); return; }
     state.dewdrops += total;
     state.stats.gardenDewCollected += total;
     AUDIO.playDewPop();
-    showToast(`💧 收获了 ${total} 滴新鲜晨露！`);
+    showToast(`收获了 ${total} 滴晨露！`);
     saveState();
     renderTopBar();
     renderGardenTab();
@@ -752,22 +1366,17 @@
   function waterAllPlants() {
     const now = Date.now();
     if (now < state.waterCooldownUntil) {
-      const wait = Math.ceil((state.waterCooldownUntil - now) / 1000);
-      showToast(`花房湿润中，请 ${wait} 秒后再浇水～`);
+      showToast(`花房湿润中，请 ${Math.ceil((state.waterCooldownUntil - now) / 1000)} 秒后再试`);
       return;
     }
     const rate = getTotalGardenRate();
-    if (rate <= 0) {
-      showToast('请先在花房里种下植物吧！');
-      return;
-    }
-    // Grant 2 minutes of dew bonus instantly!
+    if (rate <= 0) { showToast('请先安置植物再浇水'); return; }
     const bonus = Math.max(25, Math.round(rate * 2));
     state.dewdrops += bonus;
     state.stats.gardenDewCollected += bonus;
     state.waterCooldownUntil = now + 30000;
     AUDIO.playWater();
-    showToast(`🚿 晨雾洒满玻璃花房！额外凝结了 +${bonus} 晨露`);
+    showToast(`晨雾降临，额外凝结了 +${bonus} 晨露！`);
     saveState();
     renderTopBar();
     updateWaterCooldownUI();
@@ -777,404 +1386,278 @@
     const btn = document.getElementById('waterAllBtn');
     if (!btn) return;
     const rem = Math.ceil((state.waterCooldownUntil - Date.now()) / 1000);
-    if (rem > 0) {
-      btn.disabled = true;
-      btn.textContent = `🚿 湿润中 (${rem}s)`;
-    } else {
-      btn.disabled = false;
-      btn.textContent = '🚿 晨雾浇水';
-    }
+    btn.disabled = rem > 0;
+    btn.textContent = rem > 0 ? `湿润中 (${rem}s)` : '晨雾浇水';
   }
 
   function openPickerModal(slotIdx) {
     pickerSlotIndex = slotIdx;
-    const ownedIds = Object.keys(state.owned);
     const grid = document.getElementById('pickerGrid');
-    grid.innerHTML = ownedIds.map((pid) => {
+    grid.innerHTML = Object.keys(state.owned).map((pid) => {
       const p = DATA.getPlantById(pid);
       const o = state.owned[pid];
-      const plantedIdx = state.planted.indexOf(pid);
       return `
-        <div class="specimen-card rarity-${p.rarity}" data-pick="${pid}">
-          <div class="card-top-row">
-            <span class="rarity-tag ${p.rarity}">${p.rarity}</span>
-            <span class="card-stars">${'★'.repeat(o.stars)}</span>
-          </div>
-          <div class="card-art-box" style="width:96px;height:96px;">${ART.renderPlantSVG(p)}</div>
-          <div class="card-name" style="font-size:13px;">${p.name}</div>
-          <div class="card-meta">${DATA.getDewRateForOwned(p, o)} 晨露/分</div>
-          ${plantedIdx !== -1 ? `<span class="card-planted-flag">已种</span>` : ''}
+        <div class="tarot-codex-card rarity-${p.rarity}" style="padding:7px;" data-pick="${pid}">
+          <div class="codex-art-frame">${ART.renderPlantArt(p)}</div>
+          <div class="codex-name" style="font-size:13px;text-align:center;">${p.name}</div>
+          <div class="codex-en" style="text-align:center;">${'★'.repeat(o.stars)} · ${DATA.getDewRateForOwned(p, o)}/分</div>
         </div>
       `;
     }).join('');
-
     grid.querySelectorAll('[data-pick]').forEach((card) => {
       card.addEventListener('click', () => {
         const pid = card.dataset.pick;
-        // If already planted elsewhere, swap cleanly
-        const existingIdx = state.planted.indexOf(pid);
-        if (existingIdx !== -1 && existingIdx !== pickerSlotIndex) {
-          state.planted[existingIdx] = state.planted[pickerSlotIndex];
-        }
+        const exist = state.planted.indexOf(pid);
+        if (exist !== -1 && exist !== pickerSlotIndex) state.planted[exist] = state.planted[pickerSlotIndex];
         state.planted[pickerSlotIndex] = pid;
         AUDIO.playClick();
         closeModal('pickerModal');
         saveState();
         renderGardenTab();
-        showToast(`已将「${DATA.getPlantById(pid).name}」移入花房～`);
       });
     });
-
     document.getElementById('pickerModal').classList.remove('hidden');
   }
 
-  // --- TAB 3: BOTANICAL ALMANAC ---
+  // === TAB 4: TAROT CODEX ===
   function renderAlmanacTab() {
     const ownedCount = Object.keys(state.owned).length;
-    const totalCount = DATA.PLANTS.length;
-    document.getElementById('collectionCountText').textContent = `${ownedCount} / ${totalCount}`;
-    document.getElementById('collectionBarFill').style.width = `${(ownedCount / totalCount) * 100}%`;
+    const total = DATA.PLANTS.length;
+    const pct = Math.round((ownedCount / total) * 100);
+    document.getElementById('collectionCountText').textContent = `${ownedCount}/${total}`;
+    document.getElementById('collectionPctText').textContent = `${pct}%`;
+    document.getElementById('completionRing').style.background = `conic-gradient(var(--gold) ${pct * 3.6}deg, rgba(255,255,255,0.08) 0deg)`;
 
-    const rFilters = document.getElementById('rarityFilters');
-    rFilters.innerHTML = ['ALL', ...DATA.RARITY_ORDER].map((code) => `
-      <button class="filter-pill ${almanacRarityFilter === code ? 'active' : ''}" data-rf="${code}">
-        ${code === 'ALL' ? '全部' : code}
-      </button>
+    const rf = document.getElementById('rarityFilters');
+    rf.innerHTML = ['ALL', ...DATA.RARITY_ORDER].map((c) => `
+      <button class="filter-pill ${almanacRarityFilter === c ? 'active' : ''}" data-rf="${c}">${c === 'ALL' ? '全部' : `${c} · ${DATA.RARITY_CONFIG[c].label}`}</button>
     `).join('');
-    rFilters.querySelectorAll('[data-rf]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        AUDIO.playClick();
-        almanacRarityFilter = btn.dataset.rf;
-        renderAlmanacTab();
-      });
-    });
+    rf.querySelectorAll('[data-rf]').forEach((btn) => btn.addEventListener('click', () => {
+      AUDIO.playClick(); almanacRarityFilter = btn.dataset.rf; renderAlmanacTab();
+    }));
 
-    const habFilter = document.getElementById('habitatFilter').value;
-    const ownFilter = document.getElementById('ownedFilter').value;
-
+    const hab = document.getElementById('habitatFilter').value;
+    const own = document.getElementById('ownedFilter').value;
     const list = DATA.PLANTS.filter((p) => {
       if (almanacRarityFilter !== 'ALL' && p.rarity !== almanacRarityFilter) return false;
-      if (habFilter !== 'ALL' && p.habitat !== habFilter) return false;
+      if (hab !== 'ALL' && p.habitat !== hab) return false;
       const isOwned = !!state.owned[p.id];
-      if (ownFilter === 'OWNED' && !isOwned) return false;
-      if (ownFilter === 'MISSING' && isOwned) return false;
+      if (own === 'OWNED' && !isOwned) return false;
+      if (own === 'MISSING' && isOwned) return false;
       return true;
     });
 
     const grid = document.getElementById('almanacGrid');
-    if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--ink-muted);">没有符合条件的植物，换个筛选试试看～</div>`;
-      return;
-    }
-
     grid.innerHTML = list.map((p) => {
-      const owned = state.owned[p.id];
-      const isPlanted = state.planted.includes(p.id);
-      if (!owned) {
-        return `
-          <div class="specimen-card unowned" data-detail="${p.id}">
-            <div class="card-top-row">
-              <span class="rarity-tag ${p.rarity}">${p.rarity}</span>
-              <span class="card-meta">未收录</span>
-            </div>
-            <div class="card-art-box">${ART.renderPlantSVG(p, { silhouette: true })}</div>
-            <div class="card-name" style="color:var(--ink-muted);">？？？</div>
-            <div class="card-meta">栖息于 ${p.habitat} · ${p.season}</div>
-          </div>
-        `;
-      }
+      const o = state.owned[p.id];
       return `
-        <div class="specimen-card rarity-${p.rarity}" data-detail="${p.id}">
-          <div class="card-top-row">
-            <span class="rarity-tag ${p.rarity}">${p.rarity}</span>
-            <span class="card-stars">${'★'.repeat(owned.stars)}</span>
+        <div class="tarot-codex-card rarity-${p.rarity}" data-detail="${p.id}">
+          <div class="codex-crest">
+            <span>${p.roman} · NO.${p.no}</span>
+            <span class="rarity-pill ${p.rarity}">${p.rarity}</span>
           </div>
-          <div class="card-art-box">${ART.renderPlantSVG(p)}</div>
-          <div class="card-name">${p.name}</div>
-          <div class="card-meta">${p.habitat} · ${DATA.getDewRateForOwned(p, owned)}/分</div>
-          ${isPlanted ? `<span class="card-planted-flag">花房中</span>` : ''}
+          <div class="codex-art-frame">
+            ${ART.renderPlantArt(p, { locked: !o })}
+            ${!o ? `<div class="lock-overlay"><div class="lock-badge">${ART.icon('lock')}</div></div>` : ''}
+          </div>
+          <div class="codex-foot">
+            <div class="codex-row">
+              <span class="codex-name">${o ? p.name : '未收录花契'}</span>
+              <span class="codex-stars">${o ? '★'.repeat(o.stars) : p.habitat}</span>
+            </div>
+            <div class="codex-row">
+              <span class="codex-en">${o ? p.en : 'LOCKED ARCANA'}</span>
+              <span style="font-size:10.5px;color:var(--gold);">${p.habitat}</span>
+            </div>
+          </div>
         </div>
       `;
     }).join('');
-
-    grid.querySelectorAll('[data-detail]').forEach((card) => {
-      card.addEventListener('click', () => openDetailModal(card.dataset.detail));
-    });
+    grid.querySelectorAll('[data-detail]').forEach((card) => card.addEventListener('click', () => openDetailModal(card.dataset.detail)));
   }
 
-  // --- Plant Detail Modal with 3D Holo Tilt ---
+  // --- Plant Detail Modal (3D Tarot Tilt + Upgrade) ---
   function openDetailModal(plantId, fromGardenSlot = null) {
     const p = DATA.getPlantById(plantId);
     if (!p) return;
-    const owned = state.owned[plantId];
+    const o = state.owned[plantId];
     const cfg = DATA.RARITY_CONFIG[p.rarity];
+    const stats = DATA.getUnitStats(p, o ? o.stars : 1);
+    const upgradeCost = o ? getStarUpgradeCost(p, o.stars) : 0;
     const isPlanted = state.planted.includes(plantId);
     const isFeatured = state.featuredPlantId === plantId;
-    const upgradeCost = owned ? getStarUpgradeCost(p, owned.stars) : 0;
 
-    const mount = document.getElementById('detailContent');
-    mount.innerHTML = `
-      <div class="tilt-card-stage">
-        <div class="tilt-card ${owned && (p.rarity === 'UR' || p.rarity === 'SSR') ? 'holo-sheen' : ''}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
-          <div class="card-top-row" style="margin-bottom:6px;">
-            <span class="rarity-tag ${p.rarity}">${p.rarity} · ${cfg.label}</span>
-            <span class="card-stars">${owned ? starString(owned.stars) : '未收录'}</span>
-          </div>
-          <div class="tilt-card-art">
-            ${ART.renderPlantSVG(p, { silhouette: !owned })}
-          </div>
-          <div style="font-size:12px;color:var(--ink-muted);margin-top:6px;">${cfg.badgeText}</div>
+    document.getElementById('detailContent').innerHTML = `
+      <div class="tilt-stage">
+        <div class="tilt-tarot" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
+          <div class="tilt-tarot-art">${ART.renderPlantArt(p, { locked: !o })}</div>
         </div>
       </div>
-
       <div>
-        <h2 style="margin:0;font-family:var(--serif);font-size:28px;color:var(--ink);">${owned ? p.name : '未收录植物'}</h2>
-        <p class="detail-latin">${owned ? p.latinName : `线索：栖息于${p.habitat}的神秘物种`}</p>
+        <div class="detail-roman">ARCANA ${p.roman} · ${p.arcana} · ${p.habitat}</div>
+        <h2 style="margin:0;font-family:var(--font-serif);font-size:28px;color:var(--gold-hi);">${o ? p.name : '未收录植物'}</h2>
+        <p class="detail-en">${p.en} · ${p.rarity} ${cfg.label}</p>
         <blockquote class="detail-quote">“${p.flowerLanguage}”</blockquote>
-        <p class="detail-desc">${owned ? p.description : '在抽卡温室中遇见这株植物后，即可解锁完整植物志与培养权限。'}</p>
+        <p class="detail-desc">${o ? p.description : '在星庭占卜中抽中此植物后，即可解锁完整插画与自走棋参战权限。'}</p>
 
         <div class="detail-stats">
-          <div class="stat-box">
-            <div class="stat-box-label">生境</div>
-            <div class="stat-box-val">${p.habitat}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box-label">花期</div>
-            <div class="stat-box-val">${p.season}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box-label">花房产率</div>
-            <div class="stat-box-val">${owned ? DATA.getDewRateForOwned(p, owned) : p.dewRate}/分</div>
-          </div>
+          <div class="stat-box"><div class="stat-box-lbl">生命</div><div class="stat-box-val">${stats.maxHp}</div></div>
+          <div class="stat-box"><div class="stat-box-lbl">攻击</div><div class="stat-box-val">${stats.atk}</div></div>
+          <div class="stat-box"><div class="stat-box-lbl">定位</div><div class="stat-box-val">${p.role}</div></div>
+          <div class="stat-box"><div class="stat-box-lbl">产露</div><div class="stat-box-val">${o ? DATA.getDewRateForOwned(p, o) : p.dewRate}/分</div></div>
         </div>
+        <p style="font-size:12px;color:var(--gold);margin:0 0 14px;">秘仪技能：<strong>${p.skillName}</strong>（自走棋能量满值释放）</p>
 
-        ${owned ? `
+        ${o ? `
           <div class="detail-actions">
-            ${owned.stars < 5 ? `
-              <button class="btn btn-gold" id="starUpBtn">
-                ✨ 培育突破 (${upgradeCost} 花粉)
-              </button>
-            ` : `<span class="stage-guarantee-badge">★ 已达满星觉醒</span>`}
-            <button class="btn btn-primary" id="togglePlantBtn">
-              ${isPlanted ? '移出花房' : '移入花房'}
-            </button>
-            <button class="btn btn-secondary" id="setFeaturedBtn">
-              ${isFeatured ? '✓ 当前看板' : '设为看板'}
-            </button>
-            ${fromGardenSlot !== null ? `
-              <button class="btn btn-subtle" id="swapSlotBtn">更换此盆植物</button>
-            ` : ''}
+            ${o.stars < 5 ? `<button class="btn-gold btn-sm" id="starUpBtn">升星突破 (${upgradeCost} 花粉)</button>` : `<span class="rarity-pill SSR">已达满星</span>`}
+            <button class="btn-ghost btn-sm" id="togglePlantBtn">${isPlanted ? '移出花房' : '移入花房'}</button>
+            <button class="btn-ghost btn-sm" id="setFeaturedBtn">${isFeatured ? '✓ 当前看板' : '设为看板'}</button>
+            ${fromGardenSlot !== null ? `<button class="btn-ghost btn-sm" id="swapSlotBtn">更换</button>` : ''}
           </div>
-          <p style="font-size:12px;color:var(--ink-muted);margin-top:10px;">
-            已遇见 <strong>${owned.count}</strong> 次 · 每次重复获取自动转化为 <strong>${cfg.pollenValue}</strong> 花粉
-          </p>
+          <p style="font-size:11.5px;color:var(--faint);margin-top:10px;">已相遇 ${o.count} 次 · 重复转化 ${cfg.pollenValue} 花粉</p>
         ` : ''}
       </div>
     `;
 
-    // Bind 3D holographic tilt
-    const tiltCard = document.getElementById('tiltCardEl');
-    if (tiltCard) {
-      tiltCard.addEventListener('mousemove', (e) => {
-        const r = tiltCard.getBoundingClientRect();
+    const tilt = document.getElementById('tiltCardEl');
+    if (tilt) {
+      tilt.addEventListener('mousemove', (e) => {
+        const r = tilt.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        tiltCard.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 16}deg)`;
+        tilt.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 14}deg)`;
       });
-      tiltCard.addEventListener('mouseleave', () => {
-        tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
+      tilt.addEventListener('mouseleave', () => { tilt.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
     }
 
-    if (owned) {
-      const starBtn = document.getElementById('starUpBtn');
-      if (starBtn) {
-        starBtn.addEventListener('click', () => {
-          if (state.pollen < upgradeCost) {
-            showToast(`花粉不足！还需要 ${upgradeCost - state.pollen} 花粉`);
-            return;
-          }
-          state.pollen -= upgradeCost;
-          owned.stars += 1;
-          AUDIO.playLevelUp();
-          showToast(`✨「${p.name}」突破至 ${owned.stars}★！产率提升！`);
-          saveState();
-          renderTopBar();
-          if (currentTab === 'garden') renderGardenTab();
-          if (currentTab === 'almanac') renderAlmanacTab();
-          openDetailModal(p.id, fromGardenSlot);
-        });
-      }
-
+    if (o) {
+      const sBtn = document.getElementById('starUpBtn');
+      if (sBtn) sBtn.addEventListener('click', () => {
+        if (state.pollen < upgradeCost) { showToast(`花粉不足，还差 ${upgradeCost - state.pollen}`); return; }
+        state.pollen -= upgradeCost;
+        o.stars += 1;
+        AUDIO.playLevelUp();
+        showToast(`${p.name} 突破至 ${o.stars}★！战力与产露大幅提升`);
+        saveState(); renderTopBar();
+        if (currentTab === 'almanac') renderAlmanacTab();
+        if (currentTab === 'garden') renderGardenTab();
+        if (currentTab === 'chess') renderChessTab();
+        openDetailModal(p.id, fromGardenSlot);
+      });
       document.getElementById('togglePlantBtn').addEventListener('click', () => {
         if (isPlanted) {
-          const i = state.planted.indexOf(p.id);
-          if (i !== -1) state.planted[i] = null;
-          showToast(`已将「${p.name}」移出花房`);
+          state.planted[state.planted.indexOf(p.id)] = null;
         } else {
           const empty = state.planted.indexOf(null);
-          if (empty === -1) {
-            showToast('花房 6 个花盆已摆满，请先移出一盆植物～');
-            return;
-          }
+          if (empty === -1) { showToast('月下花房已满 6 盆，请先移出一株'); return; }
           state.planted[empty] = p.id;
-          showToast(`已将「${p.name}」移入花房！`);
         }
-        AUDIO.playClick();
-        saveState();
-        renderTopBar();
+        AUDIO.playClick(); saveState();
         if (currentTab === 'garden') renderGardenTab();
-        if (currentTab === 'almanac') renderAlmanacTab();
         openDetailModal(p.id, fromGardenSlot);
       });
-
       document.getElementById('setFeaturedBtn').addEventListener('click', () => {
-        state.featuredPlantId = p.id;
-        AUDIO.playClick();
-        showToast(`已将「${p.name}」设为温室看板植物`);
-        saveState();
+        state.featuredPlantId = p.id; AUDIO.playClick(); saveState();
+        showToast(`已将「${p.name}」设为常驻温室看板`);
         openDetailModal(p.id, fromGardenSlot);
       });
-
       const swapBtn = document.getElementById('swapSlotBtn');
-      if (swapBtn) {
-        swapBtn.addEventListener('click', () => {
-          closeModal('detailModal');
-          openPickerModal(fromGardenSlot);
-        });
-      }
+      if (swapBtn) swapBtn.addEventListener('click', () => { closeModal('detailModal'); openPickerModal(fromGardenSlot); });
     }
-
     document.getElementById('detailModal').classList.remove('hidden');
   }
 
-  // --- TAB 4: MARKET, CHECK-IN & ACHIEVEMENTS ---
+  // === TAB 5: MARKET, CHECK-IN & ACHIEVEMENTS ===
   function renderMarketTab() {
-    // 7-day check-in
-    const canClaimToday = state.checkin.lastDate !== todayKey();
+    const canClaim = state.checkin.lastDate !== todayKey();
     const nextIdx = state.checkin.streakDay % 7;
     const claimBtn = document.getElementById('claimCheckinBtn');
-    claimBtn.disabled = !canClaimToday;
-    claimBtn.textContent = canClaimToday ? '领取今日花信' : '今日已签到';
+    claimBtn.disabled = !canClaim;
+    claimBtn.textContent = canClaim ? '领取今日花信' : '今日已签到';
 
     document.getElementById('checkinGrid').innerHTML = DATA.CHECKIN_REWARDS.map((r, i) => {
-      const claimed = canClaimToday ? i < nextIdx : i <= (state.checkin.streakDay - 1 + 7) % 7;
-      const isToday = canClaimToday && i === nextIdx;
-      const icon = r.type === 'dew' ? '💧' : r.type === 'ticket' ? '🎫' : r.type === 'pollen' ? '✨' : '🎁';
+      const claimed = canClaim ? i < nextIdx : i <= (state.checkin.streakDay - 1 + 7) % 7;
+      const isToday = canClaim && i === nextIdx;
+      const ico = r.type === 'dew' ? 'drop' : r.type === 'ticket' ? 'moon' : r.type === 'pollen' ? 'sparkle' : 'crown';
       return `
         <div class="checkin-day ${claimed ? 'claimed' : ''} ${isToday ? 'today' : ''}">
-          ${claimed ? '<span class="stamp-mark">💮</span>' : ''}
-          <div class="checkin-day-num">第 ${r.day} 天</div>
-          <div class="checkin-day-icon">${icon}</div>
-          <div class="checkin-day-label">${r.label}</div>
+          ${claimed ? `<span class="stamp-mark">✦</span>` : ''}
+          <div class="checkin-day-num">第 ${r.day} 夜</div>
+          <div class="checkin-day-ico">${ART.icon(ico)}</div>
+          <div class="checkin-day-lbl">${r.label}</div>
         </div>
       `;
     }).join('');
 
-    // Shop items
-    const shopGrid = document.getElementById('shopGrid');
-    shopGrid.innerHTML = DATA.SHOP_ITEMS.map((item) => {
-      const plantInfo = item.rewardType === 'plant' ? DATA.getPlantById(item.plantId) : null;
-      const ownedTag = plantInfo && state.owned[plantInfo.id] ? '（已拥有 · 购买转化为花粉）' : '';
-      return `
-        <div class="shop-card">
-          <div class="shop-card-top">
-            <div class="shop-icon">${item.icon}</div>
-            <div>
-              <h4 class="shop-name">${item.name}</h4>
-              <p class="shop-desc">${item.desc}${ownedTag}</p>
-            </div>
+    document.getElementById('shopGrid').innerHTML = DATA.SHOP_ITEMS.map((item) => `
+      <div class="shop-card">
+        <div class="shop-top">
+          <div class="shop-ico">${ART.icon(item.icon)}</div>
+          <div>
+            <h4 class="shop-name">${item.name}</h4>
+            <p class="shop-desc">${item.desc}</p>
           </div>
-          <button class="btn btn-secondary shop-buy-btn" data-shop="${item.id}">
-            ✨ ${item.cost} 花粉兑换
-          </button>
         </div>
-      `;
-    }).join('');
+        <button class="btn-ghost btn-sm" style="width:100%;" data-shop="${item.id}">${item.cost} 花粉兑换</button>
+      </div>
+    `).join('');
+    document.querySelectorAll('[data-shop]').forEach((b) => b.addEventListener('click', () => buyShopItem(b.dataset.shop)));
 
-    shopGrid.querySelectorAll('[data-shop]').forEach((btn) => {
-      btn.addEventListener('click', () => buyShopItem(btn.dataset.shop));
-    });
-
-    // Achievements
-    const achList = document.getElementById('achievementList');
-    achList.innerHTML = DATA.ACHIEVEMENTS.map((a) => {
+    document.getElementById('achievementList').innerHTML = DATA.ACHIEVEMENTS.map((a) => {
       const claimed = state.claimedAchievements.includes(a.id);
       const ready = !claimed && a.check(state);
-      const rLabel = a.rewardType === 'dew' ? `💧 ${a.amount}` : a.rewardType === 'ticket' ? `🎫 ${a.amount}` : `✨ ${a.amount}`;
+      const rText = a.rewardType === 'dew' ? `晨露 ${a.amount}` : a.rewardType === 'ticket' ? `星契 ${a.amount}` : `花粉 ${a.amount}`;
       return `
         <div class="ach-row ${claimed ? 'done' : ''} ${ready ? 'ready' : ''}">
           <div>
             <div class="ach-title">${a.name}</div>
             <div class="ach-desc">${a.desc}</div>
           </div>
-          <div class="ach-right">
-            <span class="ach-reward">${rLabel}</span>
-            ${claimed
-              ? `<span style="font-size:12px;color:var(--ink-muted);">已领取</span>`
-              : ready
-                ? `<button class="btn btn-gold" style="padding:6px 14px;font-size:12px;" data-ach="${a.id}">领取</button>`
-                : `<span style="font-size:12px;color:var(--ink-muted);">进行中</span>`}
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="ach-reward">${rText}</span>
+            ${claimed ? `<span style="font-size:11px;color:var(--faint);">已领</span>`
+              : ready ? `<button class="btn-gold btn-sm" data-ach="${a.id}">领取</button>`
+              : `<span style="font-size:11px;color:var(--faint);">未完成</span>`}
           </div>
         </div>
       `;
     }).join('');
-
-    achList.querySelectorAll('[data-ach]').forEach((btn) => {
-      btn.addEventListener('click', () => claimAchievement(btn.dataset.ach));
-    });
+    document.querySelectorAll('[data-ach]').forEach((b) => b.addEventListener('click', () => claimAchievement(b.dataset.ach)));
   }
 
   function claimDailyCheckin() {
     if (state.checkin.lastDate === todayKey()) return;
-    const idx = state.checkin.streakDay % 7;
-    const r = DATA.CHECKIN_REWARDS[idx];
+    const r = DATA.CHECKIN_REWARDS[state.checkin.streakDay % 7];
     if (r.type === 'dew') state.dewdrops += r.amount;
     if (r.type === 'ticket') state.sunTickets += r.amount;
     if (r.type === 'pollen') state.pollen += r.amount;
-    if (r.type === 'bundle') {
-      state.dewdrops += r.dew;
-      state.sunTickets += r.ticket;
-    }
+    if (r.type === 'bundle') { state.dewdrops += r.dew; state.sunTickets += r.ticket; }
     state.checkin.lastDate = todayKey();
     state.checkin.streakDay = (state.checkin.streakDay + 1) % 7;
-    AUDIO.playCoin();
-    showToast(`💮 签到成功！获得 ${r.label}`);
-    saveState();
-    renderTopBar();
-    renderMarketTab();
+    AUDIO.playCoin(); showToast(`签到成功，获得 ${r.label}`);
+    saveState(); renderTopBar(); renderMarketTab();
   }
 
   function buyShopItem(id) {
     const item = DATA.SHOP_ITEMS.find((x) => x.id === id);
     if (!item) return;
-    if (state.pollen < item.cost) {
-      showToast(`花粉不足！还需要 ${item.cost - state.pollen} 花粉`);
-      return;
-    }
+    if (state.pollen < item.cost) { showToast(`花粉不足，还差 ${item.cost - state.pollen}`); return; }
     state.pollen -= item.cost;
-    if (item.rewardType === 'dew') {
-      state.dewdrops += item.amount;
-      showToast(`兑换成功！获得 ${item.amount} 晨露`);
-    } else if (item.rewardType === 'ticket') {
-      state.sunTickets += item.amount;
-      showToast(`兑换成功！获得日光券 ×${item.amount}`);
-    } else if (item.rewardType === 'plant') {
+    if (item.rewardType === 'dew') { state.dewdrops += item.amount; showToast(`兑换成功：晨露 +${item.amount}`); }
+    else if (item.rewardType === 'ticket') { state.sunTickets += item.amount; showToast(`兑换成功：星契 ×${item.amount}`); }
+    else if (item.rewardType === 'plant') {
       const p = DATA.getPlantById(item.plantId);
       if (!state.owned[p.id]) {
         state.owned[p.id] = { count: 1, stars: 1, obtainedAt: Date.now() };
-        showToast(`🌿 成功领养「${p.name}」！已收录进图鉴！`);
+        showToast(`成功领养「${p.name}」并点亮塔罗图鉴！`);
       } else {
-        state.owned[p.id].count += 1;
         const refund = DATA.RARITY_CONFIG[p.rarity].pollenValue;
-        state.pollen += refund;
-        showToast(`已拥有「${p.name}」，遇见次数 +1 并返还 ${refund} 花粉`);
+        state.owned[p.id].count += 1; state.pollen += refund;
+        showToast(`已拥有「${p.name}」，返还 ${refund} 花粉`);
       }
     }
-    AUDIO.playCoin();
-    saveState();
-    renderTopBar();
-    renderMarketTab();
+    AUDIO.playCoin(); saveState(); renderTopBar(); renderMarketTab();
   }
 
   function claimAchievement(id) {
@@ -1184,287 +1667,172 @@
     if (a.rewardType === 'dew') state.dewdrops += a.amount;
     if (a.rewardType === 'ticket') state.sunTickets += a.amount;
     if (a.rewardType === 'pollen') state.pollen += a.amount;
-    AUDIO.playLevelUp();
-    showToast(`🏆 达成「${a.name}」！已领取奖励`);
-    saveState();
-    renderTopBar();
-    renderMarketTab();
+    AUDIO.playLevelUp(); showToast(`达成「${a.name}」奖励已领取！`);
+    saveState(); renderTopBar(); renderMarketTab();
   }
 
-  // --- Rates & History Modals ---
+  // --- Modals ---
   function openRatesModal(banner) {
     document.getElementById('ratesModalTitle').textContent = `${banner.name} · 概率公示`;
-    const rows = DATA.RARITY_ORDER.filter((code) => (banner.rates[code] || 0) > 0).map((code) => {
-      const cfg = DATA.RARITY_CONFIG[code];
-      const names = DATA.getPlantsByRarity(code).map((p) => p.name).join('、');
-      return `
-        <tr>
-          <td><span class="rarity-tag ${code}">${code}</span> ${cfg.label}</td>
-          <td><strong>${((banner.rates[code] || 0) * 100).toFixed(1)}%</strong></td>
-          <td style="font-size:12px;color:var(--ink-soft);">${names}</td>
-        </tr>
-      `;
-    }).join('');
-
+    const rows = DATA.RARITY_ORDER.filter((c) => (banner.rates[c] || 0) > 0).map((c) => `
+      <tr>
+        <td><span class="rarity-pill ${c}">${c} · ${DATA.RARITY_CONFIG[c].label}</span></td>
+        <td><strong>${(banner.rates[c] * 100).toFixed(1)}%</strong></td>
+        <td style="font-size:12px;color:var(--muted);">${DATA.getPlantsByRarity(c).map((p) => p.name).join('、')}</td>
+      </tr>
+    `).join('');
     document.getElementById('ratesModalContent').innerHTML = `
-      <table class="rates-table">
-        <thead><tr><th>稀有度</th><th>基础概率</th><th>卡池植物</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div class="rates-note">
-        ${banner.pityUR > 0 ? `
-          <strong>保底与 UP 规则：</strong><br/>
-          • <strong>十连保底</strong>：连续进行十连时，至少必出 1 株 SR 或以上植物。<br/>
-          • <strong>小保底 (40抽)</strong>：最多 40 抽必出 SSR 或 UR。<br/>
-          • <strong>大保底 (80抽)</strong>：最多 80 抽必出传说 UR。<br/>
-          • ${banner.id === 'limited_moon' ? '<strong>当期 UP 50/50</strong>：本池获得 UR/SSR 时有 50% 概率为当期 UP，若未中 UP，下次同类必为当期 UP！' : '<strong>常驻卡池</strong>：所有同稀有度植物均等概率获取。'}
-        ` : '花粉礼盒无保底限制，用于消耗多余花粉补充 R/N 与 SR 植物。'}
-      </div>
+      <table class="rates-table"><thead><tr><th>稀有度</th><th>基础概率</th><th>包含植物</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="rates-note">${banner.pitySSR > 0 ? '十连必出 SR 珍蕊以上；最多 40 抽必出 SSR 神木；限定池享 50/50 UP 保护，歪一次下次必中当期 UP。' : '花粉池用于快速扩充与升星基础植物。'}</div>
     `;
     document.getElementById('ratesModal').classList.remove('hidden');
   }
 
   function openHistoryModal() {
-    const mount = document.getElementById('historyModalContent');
-    if (!state.history.length) {
-      mount.innerHTML = `<p style="text-align:center;color:var(--ink-muted);padding:24px;">还没有抽卡记录，快去播种第一颗种子吧！</p>`;
-    } else {
-      mount.innerHTML = state.history.map((h) => {
-        const d = new Date(h.ts);
-        const timeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-        return `
-          <div class="history-row">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="rarity-tag ${h.rarity}">${h.rarity}</span>
-              <strong>${h.plantName}</strong>
-              ${h.isUpHit ? '<span class="new-badge" style="background:#d97706;">UP</span>' : ''}
-              ${h.isNew ? '<span class="new-badge">NEW</span>' : ''}
-            </div>
-            <div style="font-size:12px;color:var(--ink-muted);">${h.bannerName} · ${timeStr}</div>
-          </div>
-        `;
-      }).join('');
-    }
+    const m = document.getElementById('historyModalContent');
+    m.innerHTML = state.history.length ? state.history.map((h) => {
+      const d = new Date(h.ts);
+      const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      return `<div class="history-row"><div style="display:flex;gap:8px;align-items:center;"><span class="rarity-pill ${h.rarity}">${h.rarity}</span><span>${h.roman || ''} ${h.plantName}</span>${h.isNew ? '<span class="new-tag">NEW</span>' : ''}</div><span style="font-size:11.5px;color:var(--faint);">${h.bannerName} · ${t}</span></div>`;
+    }).join('') : `<p style="text-align:center;color:var(--muted);padding:20px;">尚无占卜记录</p>`;
     document.getElementById('historyModal').classList.remove('hidden');
   }
 
-  function closeModal(id) {
-    document.getElementById(id).classList.add('hidden');
-  }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-  // --- Ambient Pollen Particles ---
+  // --- Ambient & Reveal Particles ---
   function initPollenCanvas() {
-    const canvas = document.getElementById('pollenCanvas');
-    const ctx = canvas.getContext('2d');
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
-
-    const motes = Array.from({ length: 34 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1.4 + Math.random() * 2.6,
-      vx: -0.15 + Math.random() * 0.3,
-      vy: -0.12 - Math.random() * 0.25,
-      a: 0.2 + Math.random() * 0.45
+    const c = document.getElementById('pollenCanvas');
+    const ctx = c.getContext('2d');
+    let w = (c.width = window.innerWidth), h = (c.height = window.innerHeight);
+    const motes = Array.from({ length: 28 }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2,
+      vx: -0.14 + Math.random() * 0.28, vy: -0.12 - Math.random() * 0.22, a: 0.16 + Math.random() * 0.38
     }));
-
-    window.addEventListener('resize', () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    });
-
-    function loop() {
+    window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+    (function loop() {
       ctx.clearRect(0, 0, w, h);
       for (const m of motes) {
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < -10) {
-          m.y = h + 10;
-          m.x = Math.random() * w;
-        }
-        if (m.x < -10) m.x = w + 10;
-        if (m.x > w + 10) m.x = -10;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(235, 206, 120, ${m.a})`;
-        ctx.fill();
+        m.x += m.vx; m.y += m.vy;
+        if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 224, 155, ${m.a})`; ctx.fill();
       }
       requestAnimationFrame(loop);
-    }
-    loop();
+    })();
   }
 
-  // --- Reveal Burst Particles ---
   const rCanvas = document.getElementById('revealParticleCanvas');
   const rCtx = rCanvas.getContext('2d');
-  let rParticles = [];
-  let rLoopRunning = false;
-
-  function resizeRevealCanvas() {
-    rCanvas.width = window.innerWidth;
-    rCanvas.height = window.innerHeight;
-  }
-
+  let rParticles = [], rLoopOn = false;
   function startRevealParticles(color) {
-    resizeRevealCanvas();
-    rParticles = [];
-    for (let i = 0; i < 24; i++) {
-      rParticles.push({
-        x: Math.random() * rCanvas.width,
-        y: Math.random() * rCanvas.height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: -0.3 - Math.random() * 0.8,
-        r: 2 + Math.random() * 3,
-        color,
-        life: 999,
-        maxLife: 999,
-        ambient: true
-      });
-    }
-    if (!rLoopRunning) {
-      rLoopRunning = true;
-      requestAnimationFrame(revealParticleLoop);
-    }
+    rCanvas.width = window.innerWidth; rCanvas.height = window.innerHeight;
+    rParticles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * rCanvas.width, y: Math.random() * rCanvas.height,
+      vx: (Math.random() - 0.5) * 0.6, vy: -0.3 - Math.random() * 0.8,
+      r: 2 + Math.random() * 3, color, life: 999, maxLife: 999, ambient: true
+    }));
+    if (!rLoopOn) { rLoopOn = true; requestAnimationFrame(revealLoop); }
   }
-
-  function burstParticles(x, y, color, count = 35) {
-    resizeRevealCanvas();
+  function burstParticles(x, y, color, count = 40) {
+    rCanvas.width = window.innerWidth; rCanvas.height = window.innerHeight;
     for (let i = 0; i < count; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 2.2 + Math.random() * 7.5;
+      const a = Math.random() * Math.PI * 2, spd = 2.5 + Math.random() * 8;
       rParticles.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 1.5,
-        r: 2.5 + Math.random() * 4,
-        color: i % 3 === 0 ? '#ffffff' : color,
-        life: 40 + Math.random() * 28,
-        maxLife: 68,
-        ambient: false
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 1.5,
+        r: 2 + Math.random() * 4, color: i % 3 === 0 ? '#fff6dd' : color,
+        life: 44 + Math.random() * 30, maxLife: 74, ambient: false
       });
     }
-    if (!rLoopRunning) {
-      rLoopRunning = true;
-      requestAnimationFrame(revealParticleLoop);
-    }
+    if (!rLoopOn) { rLoopOn = true; requestAnimationFrame(revealLoop); }
   }
-
-  function revealParticleLoop() {
-    const overlayOpen = !document.getElementById('revealOverlay').classList.contains('hidden');
+  function revealLoop() {
+    const open = !document.getElementById('revealOverlay').classList.contains('hidden');
     rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
-
     rParticles = rParticles.filter((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (!p.ambient) {
-        p.vy += 0.14;
-        p.life -= 1;
-      } else if (p.y < -10) {
-        p.y = rCanvas.height + 10;
-        p.x = Math.random() * rCanvas.width;
-      }
-      const alpha = p.ambient ? 0.45 : Math.max(0, p.life / p.maxLife);
-      rCtx.beginPath();
-      rCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      p.x += p.vx; p.y += p.vy;
+      if (!p.ambient) { p.vy += 0.13; p.life -= 1; }
+      else if (p.y < -10) { p.y = rCanvas.height + 10; p.x = Math.random() * rCanvas.width; }
+      rCtx.globalAlpha = p.ambient ? 0.48 : Math.max(0, p.life / p.maxLife);
       rCtx.fillStyle = p.color;
-      rCtx.globalAlpha = alpha;
-      rCtx.fill();
-      return p.ambient ? overlayOpen : p.life > 0;
+      rCtx.beginPath(); rCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); rCtx.fill();
+      return p.ambient ? open : p.life > 0;
     });
     rCtx.globalAlpha = 1;
-
-    if (rParticles.length > 0 && overlayOpen) {
-      requestAnimationFrame(revealParticleLoop);
-    } else {
-      rLoopRunning = false;
-    }
+    if (rParticles.length && open) requestAnimationFrame(revealLoop); else rLoopOn = false;
   }
 
-  // --- Greenhouse Real-time Tick ---
+  // Real-time greenhouse tick
   setInterval(() => {
-    let anyChanged = false;
-    state.planted.forEach((pid, idx) => {
+    let changed = false;
+    state.planted.forEach((pid, i) => {
       if (!pid || !state.owned[pid]) return;
-      const plant = DATA.getPlantById(pid);
-      if (!plant) return;
-      const rate = DATA.getDewRateForOwned(plant, state.owned[pid]);
-      const maxCap = Math.max(60, rate * 20);
-      const prev = Math.floor(state.pendingDew[idx] || 0);
-      state.pendingDew[idx] = Math.min(maxCap, (state.pendingDew[idx] || 0) + rate / 60);
-      if (Math.floor(state.pendingDew[idx]) !== prev) anyChanged = true;
+      const p = DATA.getPlantById(pid);
+      const rate = DATA.getDewRateForOwned(p, state.owned[pid]);
+      const cap = Math.max(60, rate * 20);
+      const prev = Math.floor(state.pendingDew[i] || 0);
+      state.pendingDew[i] = Math.min(cap, (state.pendingDew[i] || 0) + rate / 60);
+      if (Math.floor(state.pendingDew[i]) !== prev) changed = true;
     });
-    state.lastTickTs = Date.now();
-    if (anyChanged) {
+    if (changed) {
       if (currentTab === 'garden') renderGardenTab();
       renderTopBar();
-    } else if (currentTab === 'garden') {
-      updateWaterCooldownUI();
-    }
+    } else if (currentTab === 'garden') updateWaterCooldownUI();
   }, 1000);
-
-  // Periodic save
   setInterval(saveState, 15000);
 
-  // --- Wire Event Listeners ---
+  // --- Init ---
   function init() {
+    hydrateIcons();
+    initFireflies();
     initPollenCanvas();
 
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
-      state.muted = !state.muted;
-      AUDIO.setMuted(state.muted);
-      saveState();
-      renderTopBar();
-      showToast(state.muted ? '已静音' : '已开启温室音效');
+      state.muted = !state.muted; AUDIO.setMuted(state.muted); saveState(); renderTopBar();
     });
-
     document.getElementById('resetBtn').addEventListener('click', () => {
-      if (confirm('确定要清空手账存档并重新开始吗？')) {
+      if (confirm('确定要清空所有森屿花契存档并重新开始吗？')) {
         localStorage.removeItem(SAVE_KEY);
+        stopBattleLoop();
         state = createDefaultState();
         AUDIO.setMuted(false);
         renderTopBar();
         switchTab('summon');
-        showToast('已重置存档，欢迎重新踏入玻璃花房！');
+        showToast('已重置存档，欢迎重返月下花庭');
       }
     });
 
+    // Chess buttons
+    document.getElementById('chessAutoDeployBtn').addEventListener('click', autoDeployBestSquad);
+    document.getElementById('chessClearBtn').addEventListener('click', () => {
+      if (battleRunning) return;
+      state.chessFormation = []; selectedBenchPlantId = null; saveState(); renderChessTab();
+    });
+    document.getElementById('chessSpeedBtn').addEventListener('click', () => {
+      state.chessSpeed = state.chessSpeed === 1 ? 2 : 1;
+      document.getElementById('chessSpeedBtn').textContent = `${state.chessSpeed}× 速度`;
+      saveState();
+    });
+    document.getElementById('chessStartBtn').addEventListener('click', startBattle);
+
+    // Garden & Market
     document.getElementById('waterAllBtn').addEventListener('click', waterAllPlants);
     document.getElementById('collectAllBtn').addEventListener('click', collectAllDew);
     document.getElementById('habitatFilter').addEventListener('change', renderAlmanacTab);
     document.getElementById('ownedFilter').addEventListener('change', renderAlmanacTab);
     document.getElementById('claimCheckinBtn').addEventListener('click', claimDailyCheckin);
 
-    // Reveal overlay controls
-    document.getElementById('seedTriggerBtn').addEventListener('click', triggerSeedOpen);
-    document.getElementById('seedPhase').addEventListener('click', (e) => {
-      if (e.target.id === 'seedPhase' || e.target.classList.contains('seed-sub-tip')) {
-        triggerSeedOpen();
-      }
-    });
+    // Reveal overlay
+    document.getElementById('ritualTriggerBtn').addEventListener('click', triggerRitualOpen);
+    document.getElementById('tarotFan').addEventListener('click', triggerRitualOpen);
     document.getElementById('flipAllBtn').addEventListener('click', flipAllRevealCards);
-    document.getElementById('pullAgainBtn').addEventListener('click', () => {
-      state.activeBannerId = lastBannerId;
-      executePull(lastPullCount);
-    });
+    document.getElementById('pullAgainBtn').addEventListener('click', () => { state.activeBannerId = lastBannerId; executePull(lastPullCount); });
     document.getElementById('closeRevealBtn').addEventListener('click', closeRevealOverlay);
     document.getElementById('closeSplashBtn').addEventListener('click', showNextSplash);
 
-    // Modal close buttons & backdrop click
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
-      bd.addEventListener('click', (e) => {
-        if (e.target === bd) bd.classList.add('hidden');
-      });
-    });
-
-    window.addEventListener('resize', resizeRevealCanvas);
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd && bd.id !== 'battleResultModal') bd.classList.add('hidden'); }));
     window.addEventListener('beforeunload', saveState);
 
     renderTopBar();

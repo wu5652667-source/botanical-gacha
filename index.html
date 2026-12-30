@@ -3,242 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>植遇手账 · 植物抽卡图鉴</title>
+  <title>森屿花契 · 塔罗植物图鉴与自走棋</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Ambient greenhouse backdrop + floating pollen canvas -->
-  <div class="greenhouse-backdrop" aria-hidden="true">
-    <div class="sunray sunray-1"></div>
-    <div class="sunray sunray-2"></div>
-    <div class="sunray sunray-3"></div>
-    <svg class="arch-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMin slice">
-      <g stroke="rgba(74, 114, 86, 0.14)" stroke-width="2" fill="none">
-        <path d="M120 720 V260 A180 180 0 0 1 480 260 V720"/>
-        <path d="M420 720 V220 A180 180 0 0 1 780 220 V720"/>
-        <path d="M720 720 V260 A180 180 0 0 1 1080 260 V720"/>
-        <line x1="0" y1="260" x2="1200" y2="260"/>
-        <line x1="0" y1="430" x2="1200" y2="430"/>
-        <line x1="300" y1="80" x2="300" y2="720"/>
-        <line x1="600" y1="40" x2="600" y2="720"/>
-        <line x1="900" y1="80" x2="900" y2="720"/>
-      </g>
-    </svg>
+  <!-- Moonlit Botanical Conservatory Layered Backdrop -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-glow bg-glow-teal"></div>
+    <div class="bg-glow bg-glow-moss"></div>
+    <div class="bg-fireflies" id="bgFireflies"></div>
   </div>
   <canvas id="pollenCanvas" aria-hidden="true"></canvas>
 
   <!-- Toast notifications -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- App shell -->
-  <div class="app-shell">
-    <!-- Top resource header -->
-    <header class="top-bar">
+  <!-- Sticky Frosted Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-emblem" aria-hidden="true">🌿</span>
+        <span id="brandMarkMount" class="brand-mark"></span>
         <div>
-          <h1 class="brand-title">植遇手账</h1>
-          <p class="brand-sub">Flora Almanac</p>
+          <h1 class="brand-title">森屿花契</h1>
+          <p class="brand-sub">SENYU TAROT BOTANICA</p>
         </div>
       </div>
+
+      <nav class="nav-capsule" aria-label="主导航">
+        <button class="nav-btn is-active" data-tab="summon">
+          <span class="nav-ico" data-ico="cards"></span>
+          <span>星庭占卜</span>
+        </button>
+        <button class="nav-btn" data-tab="chess">
+          <span class="nav-ico" data-ico="chess"></span>
+          <span>花影棋局</span>
+          <span id="chessBadge" class="tab-chip">0/3</span>
+        </button>
+        <button class="nav-btn" data-tab="garden">
+          <span class="nav-ico" data-ico="house"></span>
+          <span>月下花房</span>
+          <span id="gardenBadge" class="tab-dot hidden"></span>
+        </button>
+        <button class="nav-btn" data-tab="almanac">
+          <span class="nav-ico" data-ico="book"></span>
+          <span>塔罗图鉴</span>
+          <span id="almanacProgressChip" class="tab-chip">0/20</span>
+        </button>
+        <button class="nav-btn" data-tab="market">
+          <span class="nav-ico" data-ico="shop"></span>
+          <span>花事花市</span>
+          <span id="marketBadge" class="tab-dot hidden"></span>
+        </button>
+      </nav>
 
       <div class="resources">
-        <div class="res-pill res-dew" title="晨露：主抽卡货币，可通过花房收集与任务获得">
-          <span class="res-icon">💧</span>
+        <div class="res-pill res-dew" title="晨露：塔罗占卜主货币">
+          <span class="nav-ico" data-ico="drop"></span>
           <span id="dewCount" class="res-val">1200</span>
-          <span class="res-label">晨露</span>
         </div>
-        <div class="res-pill res-pollen" title="花粉：重复植物转化所得，用于植物升星、花粉池与兑换">
-          <span class="res-icon">✨</span>
-          <span id="pollenCount" class="res-val">0</span>
-          <span class="res-label">花粉</span>
+        <div class="res-pill res-pollen" title="花粉：升星、兑换与花粉池">
+          <span class="nav-ico" data-ico="sparkle"></span>
+          <span id="pollenCount" class="res-val">40</span>
         </div>
-        <div class="res-pill res-ticket" title="日光券：可抵扣常驻或限定温室单抽">
-          <span class="res-icon">🎫</span>
-          <span id="ticketCount" class="res-val">2</span>
-          <span class="res-label">日光券</span>
+        <div class="res-pill res-ticket" title="星契：抵扣单次塔罗占卜">
+          <span class="nav-ico" data-ico="moon"></span>
+          <span id="ticketCount" class="res-val">3</span>
         </div>
-        <button id="soundToggleBtn" class="icon-btn" title="开关音效" aria-label="开关音效">🔊</button>
-        <button id="resetBtn" class="icon-btn" title="重置存档" aria-label="重置存档">↺</button>
+        <button id="soundToggleBtn" class="icon-btn" title="开关音效" aria-label="开关音效"></button>
+        <button id="resetBtn" class="icon-btn icon-btn-danger" title="重置存档" aria-label="重置存档"></button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Primary navigation -->
-    <nav class="main-nav" aria-label="主导航">
-      <button class="nav-tab active" data-tab="summon">
-        <span>🌱</span> 抽卡温室
-      </button>
-      <button class="nav-tab" data-tab="garden">
-        <span>🏡</span> 我的花房
-        <span id="gardenBadge" class="tab-dot hidden"></span>
-      </button>
-      <button class="nav-tab" data-tab="almanac">
-        <span>📖</span> 图鉴手账
-        <span id="almanacProgressChip" class="tab-chip">0/24</span>
-      </button>
-      <button class="nav-tab" data-tab="market">
-        <span>🏪</span> 花市与成就
-        <span id="marketBadge" class="tab-dot hidden"></span>
-      </button>
-    </nav>
+  <main class="app-shell">
+    <!-- 1. 星庭占卜 (Gacha Tarot Conservatory) -->
+    <section id="tab-summon" class="tab-panel active">
+      <div class="banner-selector" id="bannerSelector"></div>
+      <div id="summonStage" class="courtyard-hero"></div>
+      <div class="quick-strip" id="quickStrip"></div>
+    </section>
 
-    <!-- Tab Panels -->
-    <main class="main-content">
-      <!-- 1. Summon Conservatory -->
-      <section id="tab-summon" class="tab-panel active">
-        <div class="banner-selector" id="bannerSelector"></div>
-        <div class="summon-stage" id="summonStage"></div>
-      </section>
+    <!-- 2. 花影棋局 (Auto-Chess · 3 Stages + Synergies) -->
+    <section id="tab-chess" class="tab-panel">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">TAROT AUTO-CHESS · THREE TRIALS</p>
+          <h2 class="view-title">花影棋局 · <em>植物羁绊对战</em></h2>
+          <p class="view-desc">点选下方备战牌面布阵到棋盘下两行，按植物分类激活羁绊，挑战三大关卡赢取晨露与星契。</p>
+        </div>
+        <div class="stage-selector" id="chessStageSelector"></div>
+      </div>
 
-      <!-- 2. Interactive Greenhouse -->
-      <section id="tab-garden" class="tab-panel">
-        <div class="garden-header">
+      <div class="chess-layout">
+        <!-- Left: Synergy Panel -->
+        <aside class="glass-panel synergy-panel">
+          <div class="panel-head">
+            <span class="eyebrow-sm">SYNERGIES</span>
+            <h3>植物羁绊星盘</h3>
+          </div>
+          <div id="synergyList" class="synergy-list"></div>
+          <div class="synergy-tip">
+            ✦ 同名植物只计 1 次羁绊<br/>
+            ✦ 升星突破直接提升血量与攻击
+          </div>
+        </aside>
+
+        <!-- Center: Battle Arena -->
+        <div class="glass-panel arena-panel">
+          <div class="arena-topbar">
+            <div class="arena-stage-info">
+              <span id="arenaStageRoman" class="roman-badge">I</span>
+              <div>
+                <div id="arenaStageName" class="arena-stage-name">苔径星门</div>
+                <div id="arenaStageSub" class="arena-stage-sub">草木与荒漠的试炼序曲</div>
+              </div>
+            </div>
+            <div class="arena-controls">
+              <span class="deploy-counter">上阵 <strong id="deployCount">0</strong> / <span id="deployCap">4</span></span>
+              <button id="chessAutoDeployBtn" class="btn-ghost btn-sm">自动布阵</button>
+              <button id="chessClearBtn" class="btn-ghost btn-sm">清空</button>
+              <button id="chessSpeedBtn" class="btn-ghost btn-sm">1× 速度</button>
+              <button id="chessStartBtn" class="btn-gold btn-sm">开始对局</button>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div id="chessSkillBanner" class="skill-banner hidden"></div>
+            <svg id="chessFxLayer" class="chess-fx-layer" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <div id="chessBoard" class="chess-board"></div>
+            <div id="chessFloatLayer" class="chess-float-layer"></div>
+          </div>
+
+          <div class="bench-wrap">
+            <div class="bench-head">
+              <span>备战花架（点击选牌 → 点击棋盘下两行放置；点击棋子可交换或撤下）</span>
+              <span id="chessRewardPreview" class="reward-preview"></span>
+            </div>
+            <div id="chessBench" class="chess-bench"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 月下花房 (Greenhouse Idle Dew) -->
+    <section id="tab-garden" class="tab-panel">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">NOCTURNAL GREENHOUSE</p>
+          <h2 class="view-title">月下花房 · <em>甘露凝结</em></h2>
+          <p class="view-desc">最多安置 6 张已收集植物塔罗，星级越高每分钟凝结的晨露越丰厚。</p>
+        </div>
+        <div class="garden-actions">
+          <div class="rate-chip">总产率 <strong id="gardenTotalRate">0</strong> 露/分</div>
+          <button id="waterAllBtn" class="btn-ghost">晨雾浇水</button>
+          <button id="collectAllBtn" class="btn-gold">一键采集</button>
+        </div>
+      </div>
+      <div id="gardenGrid" class="garden-grid"></div>
+    </section>
+
+    <!-- 4. 塔罗图鉴 (20-Card Tarot Codex) -->
+    <section id="tab-almanac" class="tab-panel">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">HERBARIUM TAROT CODEX</p>
+          <h2 class="view-title">塔罗图鉴 · <em>二十花契</em></h2>
+          <p class="view-desc">收录全部 20 幅官方植物插画，点击牌面可 3D 赏鉴、查看技能与培育升星。</p>
+        </div>
+        <div class="completion-ring-wrap">
+          <div id="completionRing" class="completion-ring">
+            <span id="collectionCountText">0/20</span>
+          </div>
+          <div class="completion-meta">
+            <div class="eyebrow-sm">COMPLETION</div>
+            <strong id="collectionPctText">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="rarityFilters"></div>
+        <div class="filter-group">
+          <select id="habitatFilter" class="filter-select" aria-label="按羁绊分类筛选">
+            <option value="ALL">全部羁绊分类</option>
+            <option value="草木">羁绊 · 草木</option>
+            <option value="荒漠">羁绊 · 荒漠</option>
+            <option value="幽夜">羁绊 · 幽夜</option>
+            <option value="水泽">羁绊 · 水泽</option>
+            <option value="林冠">羁绊 · 林冠</option>
+          </select>
+          <select id="ownedFilter" class="filter-select" aria-label="按收录状态筛选">
+            <option value="ALL">全部状态</option>
+            <option value="OWNED">仅已点亮</option>
+            <option value="MISSING">仅未收录</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="almanacGrid" class="codex-grid"></div>
+    </section>
+
+    <!-- 5. 花事花市 (Check-in, Shop & Achievements) -->
+    <section id="tab-market" class="tab-panel">
+      <div class="glass-panel market-block">
+        <div class="section-head-inline">
           <div>
-            <h2 class="section-title">阳光玻璃花房</h2>
-            <p class="section-desc">点击植株上凝结的晨露气泡收获甘露；突破星级可大幅提升产露效率！</p>
+            <p class="eyebrow">DAILY RITUAL</p>
+            <h2 class="section-title">七夜花信签到</h2>
           </div>
-          <div class="garden-actions">
-            <div class="garden-rate-chip">
-              <span>总产率</span>
-              <strong id="gardenTotalRate">0</strong>
-              <span>晨露 / 分钟</span>
-            </div>
-            <button id="waterAllBtn" class="btn btn-secondary">
-              🚿 晨雾浇水
-            </button>
-            <button id="collectAllBtn" class="btn btn-primary">
-              💧 一键采集
-            </button>
-          </div>
+          <button id="claimCheckinBtn" class="btn-gold">领取今日花信</button>
         </div>
+        <div id="checkinGrid" class="checkin-grid"></div>
+      </div>
 
-        <div class="greenhouse-shelves">
-          <div class="shelf-row" id="shelfRowTop"></div>
-          <div class="wood-plank"></div>
-          <div class="shelf-row" id="shelfRowBottom"></div>
-          <div class="wood-plank"></div>
-        </div>
-      </section>
-
-      <!-- 3. Botanical Almanac -->
-      <section id="tab-almanac" class="tab-panel">
-        <div class="almanac-header">
-          <div>
-            <h2 class="section-title">植物图鉴手账</h2>
-            <p class="section-desc">记录每一次与叶脉和花影的相遇。点击已收录植物翻阅详情与培育突破。</p>
-          </div>
-          <div class="collection-meter">
-            <div class="meter-label">
-              <span>收集进度</span>
-              <strong id="collectionCountText">0 / 24</strong>
-            </div>
-            <div class="progress-track">
-              <div id="collectionBarFill" class="progress-fill"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-group" id="rarityFilters"></div>
-          <div class="filter-group">
-            <select id="habitatFilter" class="filter-select" aria-label="按生境筛选">
-              <option value="ALL">全部生境</option>
-              <option value="湿地">生境 · 湿地</option>
-              <option value="林荫">生境 · 林荫</option>
-              <option value="荒漠">生境 · 荒漠</option>
-              <option value="高山">生境 · 高山</option>
-              <option value="幽夜">生境 · 幽夜</option>
-              <option value="温室">生境 · 温室</option>
-            </select>
-            <select id="ownedFilter" class="filter-select" aria-label="按收录状态筛选">
-              <option value="ALL">全部状态</option>
-              <option value="OWNED">仅已收录</option>
-              <option value="MISSING">仅未收录</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="almanacGrid" class="almanac-grid"></div>
-      </section>
-
-      <!-- 4. Market, Daily Check-in & Achievements -->
-      <section id="tab-market" class="tab-panel">
-        <div class="market-section">
-          <div class="section-head-inline">
-            <div>
-              <h2 class="section-title">七日花信签到</h2>
-              <p class="section-desc">每天来温室盖一枚植物印章，领取晨露与日光券。</p>
-            </div>
-            <button id="claimCheckinBtn" class="btn btn-primary">领取今日花信</button>
-          </div>
-          <div id="checkinGrid" class="checkin-grid"></div>
-        </div>
-
-        <div class="market-section">
-          <div class="section-head-inline">
-            <div>
-              <h2 class="section-title">花粉花市</h2>
-              <p class="section-desc">重复抽到的植物会自动转化为花粉，可兑换抽卡券或直接领养稀有植物！</p>
-            </div>
-          </div>
+      <div class="market-dual">
+        <div class="glass-panel market-block">
+          <p class="eyebrow">POLLEN ATELIER</p>
+          <h2 class="section-title" style="margin-bottom:14px;">星尘花粉花市</h2>
           <div id="shopGrid" class="shop-grid"></div>
         </div>
-
-        <div class="market-section">
-          <div class="section-head-inline">
-            <div>
-              <h2 class="section-title">手账成就</h2>
-              <p class="section-desc">完成收集与培育里程碑，解锁丰厚奖励。</p>
-            </div>
-          </div>
+        <div class="glass-panel market-block">
+          <p class="eyebrow">MILESTONES</p>
+          <h2 class="section-title" style="margin-bottom:14px;">手账成就</h2>
           <div id="achievementList" class="achievement-list"></div>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Gacha Reveal Fullscreen Overlay -->
-  <div id="revealOverlay" class="reveal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="reveal-bg"></div>
+  <footer class="site-footer">
+    森屿花契 SENYU BOTANICA ✦ 只在夜里开放的植物塔罗园
+  </footer>
+
+  <!-- Dramatic Tarot Gacha Reveal Overlay -->
+  <div id="revealOverlay" class="draw-overlay hidden" role="dialog" aria-modal="true">
+    <div id="ssrFlash" class="ssr-flash"></div>
     <canvas id="revealParticleCanvas" class="reveal-particles"></canvas>
 
-    <!-- Seed opening phase -->
-    <div id="seedPhase" class="seed-phase">
-      <div class="seed-hint-pill" id="seedHintText">轻触种子 · 唤醒绽放</div>
-      <button id="seedTriggerBtn" class="seed-trigger-btn" aria-label="开启种子">
-        <div id="seedArtMount"></div>
-      </button>
-      <p class="seed-sub-tip">点击屏幕任意处快速破土</p>
+    <!-- Phase 1: Celestial Magic Circle & Floating Tarot Shuffle Fan -->
+    <div id="ritualPhase" class="ritual-phase">
+      <div class="ritual-stage">
+        <div id="magicCircleMount" class="magic-circle-mount"></div>
+        <div class="tarot-fan" id="tarotFan"></div>
+      </div>
+      <div id="ritualHint" class="ritual-hint">星阵凝聚中 · 轻触牌阵启封命运</div>
+      <button id="ritualTriggerBtn" class="btn-gold">✦ 启封塔罗牌阵</button>
     </div>
 
-    <!-- Cards reveal phase -->
+    <!-- Phase 2: 3D Flip Card Deal Grid -->
     <div id="cardsPhase" class="cards-phase hidden">
       <div class="reveal-header">
-        <h3 id="revealTitle">本次相遇</h3>
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px;">TAROT REVELATION</p>
+          <h3 id="revealTitle">星月启示</h3>
+        </div>
         <div class="reveal-header-actions">
-          <button id="flipAllBtn" class="btn btn-gold">✨ 全部绽放</button>
-          <button id="pullAgainBtn" class="btn btn-secondary">再抽一次</button>
-          <button id="closeRevealBtn" class="btn btn-primary">收进手账</button>
+          <button id="flipAllBtn" class="btn-gold btn-sm">✦ 全部翻启</button>
+          <button id="pullAgainBtn" class="btn-ghost btn-sm">再次占卜</button>
+          <button id="closeRevealBtn" class="btn-ghost btn-sm">收进手账</button>
         </div>
       </div>
-      <div id="revealCardsGrid" class="reveal-cards-grid"></div>
+      <div id="revealCardsGrid" class="draw-grid"></div>
     </div>
 
-    <!-- UR/SSR Splash Showcase -->
+    <!-- SSR / SR Major Arcana Splash Showcase -->
     <div id="splashShowcase" class="splash-showcase hidden">
       <div class="splash-rays"></div>
-      <div class="splash-card-wrap">
-        <div id="splashRarityBadge" class="splash-rarity">UR · 传说</div>
-        <div id="splashArtMount" class="splash-art"></div>
-        <h2 id="splashName" class="splash-name">月影昙花</h2>
-        <p id="splashLatin" class="splash-latin">Epiphyllum selene</p>
-        <p id="splashQuote" class="splash-quote">“刹那永恒，为月光而开”</p>
-        <button id="closeSplashBtn" class="btn btn-gold">收入温室</button>
+      <div class="splash-inner">
+        <div id="splashRarityBadge" class="rarity-pill SSR">SSR · 神木</div>
+        <div id="splashRoman" class="splash-roman">XVI · 月下瞬华</div>
+        <div id="splashArtMount" class="splash-tarot-frame"></div>
+        <h2 id="splashName" class="splash-name">月下昙</h2>
+        <p id="splashEn" class="splash-en">QUEEN OF THE NIGHT</p>
+        <p id="splashQuote" class="splash-quote">“一生只为一夜盛放”</p>
+        <button id="closeSplashBtn" class="btn-gold">收入契约</button>
       </div>
     </div>
   </div>
 
-  <!-- Plant Detail Modal -->
+  <!-- Auto-Chess Result Modal -->
+  <div id="battleResultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card result-modal">
+      <div id="resultContent"></div>
+    </div>
+  </div>
+
+  <!-- Plant Tarot Detail Modal -->
   <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card detail-modal-card">
       <button class="modal-close" data-close="detailModal" aria-label="关闭">✕</button>
@@ -246,29 +296,29 @@
     </div>
   </div>
 
-  <!-- Plant Picker Modal for Greenhouse Slot -->
+  <!-- Greenhouse Slot Picker Modal -->
   <div id="pickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card picker-modal-card">
       <button class="modal-close" data-close="pickerModal" aria-label="关闭">✕</button>
-      <h3 class="modal-title">选择要移入花盆的植物</h3>
+      <h3 class="modal-title">选择要移入月下花房的植物</h3>
       <div id="pickerGrid" class="picker-grid"></div>
     </div>
   </div>
 
-  <!-- Rates / Info Modal -->
+  <!-- Rates Modal -->
   <div id="ratesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card rates-modal-card">
+    <div class="modal-card">
       <button class="modal-close" data-close="ratesModal" aria-label="关闭">✕</button>
-      <h3 class="modal-title" id="ratesModalTitle">温室概率公示与保底规则</h3>
+      <h3 class="modal-title" id="ratesModalTitle">占卜概率与保底法则</h3>
       <div id="ratesModalContent"></div>
     </div>
   </div>
 
-  <!-- Pull History Modal -->
+  <!-- History Modal -->
   <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card history-modal-card">
+    <div class="modal-card">
       <button class="modal-close" data-close="historyModal" aria-label="关闭">✕</button>
-      <h3 class="modal-title">温室抽卡记录（最近 60 抽）</h3>
+      <h3 class="modal-title">占卜星轨记录（最近 60 抽）</h3>
       <div id="historyModalContent" class="history-list"></div>
     </div>
   </div>
