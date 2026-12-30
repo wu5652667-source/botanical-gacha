@@ -144,12 +144,73 @@ window.BotanicalArt = (function () {
     `;
   }
 
+  // Volumetric XYZ 3D sculpted relief for the Detail Modal (multi-slice Z-extrusion + thick gold card rim)
+  function render3DVolumetricPlant(plant, opts = {}) {
+    if (!plant) return '';
+    const locked = !!opts.locked;
+    const syn = window.BOTANICAL_DATA && window.BOTANICAL_DATA.SYNERGIES[plant.habitat];
+    const isFlash = !locked && (plant.rarity === 'SSR' || plant.rarity === 'SR');
+    const isSSR = !locked && plant.rarity === 'SSR';
+    const bgSrc = `assets/plants/bg/${plant.no}.svg`;
+    const fgSrc = `assets/plants/fg/${plant.no}.svg`;
+    const lockCls = locked ? 'is-locked' : '';
+    const alt = locked ? '未收录植物' : plant.name;
+
+    // 7 stacked Z-slices creating genuine sculptural X/Y/Z plant thickness when rotated
+    const slices = [
+      { z: 10, b: 0.36, o: 0.88 },
+      { z: 16, b: 0.46, o: 0.90 },
+      { z: 22, b: 0.58, o: 0.92 },
+      { z: 28, b: 0.70, o: 0.94 },
+      { z: 34, b: 0.82, o: 0.96 },
+      { z: 40, b: 0.92, o: 0.98 }
+    ];
+
+    const sliceMarkup = slices.map((s) => `
+      <div class="vol-slice" style="transform:translateZ(${s.z}px);filter:brightness(${s.b}) saturate(1.18);opacity:${s.o};">
+        <img src="${fgSrc}" alt="" class="plant-cutout-img ${lockCls}" draggable="false" />
+      </div>
+    `).join('');
+
+    return `
+      <div class="vol-card-rim vol-rim-1"></div>
+      <div class="vol-card-rim vol-rim-2"></div>
+      <div class="vol-bg-plane">
+        <img src="${bgSrc}" alt="" class="plant-artwork-img ${lockCls}" draggable="false" />
+      </div>
+      <div class="vol-shadow-plane">
+        <img src="${fgSrc}" alt="" class="plant-cutout-img" draggable="false" />
+      </div>
+      <div class="vol-plant-stack">
+        ${sliceMarkup}
+        <div class="vol-slice vol-front-face" style="transform:translateZ(46px);">
+          <img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" draggable="false" />
+        </div>
+      </div>
+      <div class="vol-fg-crest">
+        <span class="tarot-corner-star tl">✦</span>
+        <span class="tarot-corner-star tr">✦</span>
+        ${syn ? `
+          <div class="art-overlay-pills">
+            <span class="art-mini-pill" style="color:${syn.color}">${icon(syn.icon)}${plant.habitat}</span>
+            <span class="art-mini-pill">${plant.role}</span>
+          </div>
+        ` : ''}
+      </div>
+      ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
+      ${isFlash ? `<div class="holo-foil" style="transform:translateZ(54px);"></div>` : ''}
+      ${isSSR ? `<div class="holo-sparkles" style="transform:translateZ(56px);"></div>` : ''}
+      <div class="card-glare" style="transform:translateZ(58px);"></div>
+    `;
+  }
+
   return {
     icon,
     brandMark,
     renderPlantArt,
     renderPlantSVG,
     render3DPlantWindow,
+    render3DVolumetricPlant,
     renderTarotBackSVG,
     renderMagicCircleSVG
   };

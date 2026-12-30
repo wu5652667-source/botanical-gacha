@@ -1535,37 +1535,38 @@
     const grid = document.getElementById('almanacGrid');
     grid.innerHTML = list.map((p) => {
       const o = state.owned[p.id];
+      const syn = DATA.SYNERGIES[p.habitat];
       const st = DATA.getUnitStats(p, o ? o.stars : 1);
       const dew = o ? DATA.getDewRateForOwned(p, o) : p.dewRate;
       return `
         <div class="tarot-codex-card rarity-${p.rarity}" data-detail="${p.id}">
-          <div class="codex-crest">
-            <span>${p.roman} · <span class="codex-arcana-tag">${p.arcana}</span></span>
-            <span class="rarity-pill ${p.rarity}">${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}</span>
-          </div>
-          <div class="codex-art-frame">
-            ${ART.render3DPlantWindow(p, { locked: !o })}
-          </div>
-          <div class="tarot-divider">✦</div>
-          <div class="codex-foot">
-            <div class="codex-row">
-              <span class="codex-name">${o ? p.name : '未收录花契'}</span>
-              <span class="codex-stars">${o ? '★'.repeat(o.stars) : `NO.${p.no}`}</span>
+          <div class="codex-card-surface">
+            ${ART.render3DPlantWindow(p, { locked: !o, showPills: false })}
+            <div class="codex-top-bar">
+              <span class="codex-roman-pill">${p.roman} · ${p.arcana}</span>
+              <span class="rarity-pill ${p.rarity}">${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}</span>
             </div>
-            <div class="codex-en">${o ? p.en : 'LOCKED ARCANA'}</div>
-            <div class="codex-quote">“${p.flowerLanguage}”</div>
-            <div class="codex-stats-strip">
-              <span>血 <strong>${st.maxHp}</strong></span>
-              <span>攻 <strong>${st.atk}</strong></span>
-              <span><strong>${dew}</strong> 露/分</span>
+            <div class="codex-face-overlay">
+              <div class="codex-face-pills">
+                <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
+                <span class="codex-stars">${o ? '★'.repeat(o.stars) : `NO.${p.no}`}</span>
+              </div>
+              <div class="codex-row">
+                <span class="codex-name">${o ? p.name : '未收录花契'}</span>
+                <span class="art-mini-pill">${p.role}</span>
+              </div>
+              <p class="codex-face-desc">${o ? p.description : `“${p.flowerLanguage}” · 栖息于${p.habitat}`}</p>
+              <div class="codex-face-meta">
+                <span>血 <strong>${st.maxHp}</strong> · 攻 <strong>${st.atk}</strong></span>
+                <span><strong>${dew}</strong> 露/分</span>
+              </div>
             </div>
-            <div class="codex-tap-hint">点击牌面查看秘仪技能</div>
           </div>
         </div>
       `;
     }).join('');
     grid.querySelectorAll('[data-detail]').forEach((card) => {
-      bind3DTilt(card, 13);
+      bind3DTilt(card, 14);
       card.addEventListener('click', () => openDetailModal(card.dataset.detail));
     });
   }
@@ -1584,8 +1585,9 @@
     document.getElementById('detailContent').innerHTML = `
       <div class="tilt-stage">
         <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
-          <div class="tilt-tarot-art">${ART.render3DPlantWindow(p, { locked: !o })}</div>
+          <div class="tilt-tarot-art volumetric-stage">${ART.render3DVolumetricPlant(p, { locked: !o })}</div>
         </div>
+        <div class="tilt-drag-hint">✦ 移动或按住拖动旋转，欣赏立体 Z 轴浮雕景深</div>
       </div>
       <div>
         <div class="detail-roman">ARCANA ${p.roman} · ${p.arcana} · ${p.habitat}</div>
@@ -1618,7 +1620,49 @@
     `;
 
     const tilt = document.getElementById('tiltCardEl');
-    if (tilt) bind3DTilt(tilt, 18);
+    if (tilt) {
+      // Wide-angle 3D volumetric orbit (hover + drag up to ±38deg to clearly show X/Y/Z plant thickness!)
+      let dragging = false, startX = 0, startY = 0, baseRx = 0, baseRy = 0;
+      const applyAngles = (rx, ry, nx = 0.5, ny = 0.5) => {
+        const crx = Math.max(-38, Math.min(38, rx));
+        const cry = Math.max(-38, Math.min(38, ry));
+        tilt.style.setProperty('--rx', `${crx.toFixed(2)}deg`);
+        tilt.style.setProperty('--ry', `${cry.toFixed(2)}deg`);
+        tilt.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+        tilt.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+        tilt.style.setProperty('--px', `${((cry / 38) * 14).toFixed(2)}px`);
+        tilt.style.setProperty('--py', `${((-crx / 38) * 14).toFixed(2)}px`);
+      };
+      tilt.addEventListener('pointerdown', (e) => {
+        dragging = true; startX = e.clientX; startY = e.clientY;
+        tilt.setPointerCapture && tilt.setPointerCapture(e.pointerId);
+      });
+      tilt.addEventListener('pointermove', (e) => {
+        const r = tilt.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        if (dragging) {
+          const ry = baseRy + (e.clientX - startX) * 0.42;
+          const rx = baseRx - (e.clientY - startY) * 0.42;
+          applyAngles(rx, ry, nx, ny);
+        } else {
+          applyAngles(-(ny - 0.5) * 32, (nx - 0.5) * 34, nx, ny);
+        }
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        baseRx = parseFloat(tilt.style.getPropertyValue('--rx')) || 0;
+        baseRy = parseFloat(tilt.style.getPropertyValue('--ry')) || 0;
+      };
+      tilt.addEventListener('pointerup', endDrag);
+      tilt.addEventListener('pointercancel', endDrag);
+      tilt.addEventListener('mouseleave', () => {
+        if (dragging) return;
+        baseRx = 0; baseRy = 0;
+        applyAngles(0, 0, 0.5, 0.5);
+      });
+    }
 
     if (o) {
       const sBtn = document.getElementById('starUpBtn');
