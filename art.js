@@ -144,7 +144,136 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // High-density seamless XYZ volumetric 3D relief for Detail Modal (15 tight 2px Z-slices + tapered bevel + gold card edge)
+  // Real-world botanical side-profile SVG generator (tailored to each plant's morphology & palette)
+  // Mounted orthogonally (rotateY 90° & ±48°) inside the 3D showcase so tilting reveals genuine plant side anatomy.
+  const PLANT_3D_PROFILE = {
+    mint:            { form: 'herb',     stem: '#346e5b', leaf: '#539c82', bloom: '#c8f2dc' },
+    clover:          { form: 'herb',     stem: '#3d7d57', leaf: '#62ad78', bloom: '#f4fae6' },
+    dandelion:       { form: 'bloom',    stem: '#5a824f', leaf: '#4b7a4c', bloom: '#f5d262', center: '#d9912b', puff: true },
+    peach_succulent: { form: 'rosette',  pot: '#c9a098',  leaf: '#f2c6c8', tip: '#e396a0' },
+    mimosa:          { form: 'herb',     stem: '#7d626a', leaf: '#6ea17f', bloom: '#f09db5' },
+    lily_valley:     { form: 'herb',     stem: '#457a72', leaf: '#376d65', bloom: '#fffef5', bells: true },
+    sunflower:       { form: 'bloom',    stem: '#5b8244', leaf: '#4c7840', bloom: '#f5be3b', center: '#59331c' },
+    flytrap:         { form: 'rosette',  pot: '#b87654',  leaf: '#4d8c65', tip: '#d45158' },
+    hydrangea:       { form: 'rosette',  pot: '#475c82',  leaf: '#3e6e59', tip: '#9cb8f0', dome: true },
+    cactus:          { form: 'cactus',   pot: '#b87158',  leaf: '#4f996e', tip: '#f59eb8' },
+    star_rose:       { form: 'bloom',    stem: '#275e60', leaf: '#2f6e6b', bloom: '#e889ad', center: '#f7d898' },
+    sakura:          { form: 'weeping',  stem: '#362340', leaf: '#6b476b', bloom: '#f7b2cd' },
+    water_lily:      { form: 'bloom',    stem: '#245e66', leaf: '#2f7a73', bloom: '#ffe4ec', center: '#fbd46d', low: true },
+    bird_paradise:   { form: 'canopy',   stem: '#2e756b', leaf: '#398a7c', bloom: '#f29038' },
+    jacaranda:       { form: 'weeping',  stem: '#2b244d', leaf: '#483f78', bloom: '#9d8df2' },
+    moon_epiphyllum: { form: 'bloom',    stem: '#1f5250', leaf: '#2d6e68', bloom: '#fffdf2', center: '#fae28c' },
+    gilded_ginkgo:   { form: 'canopy',   stem: '#3d2c20', leaf: '#eab949', bloom: '#fce59d' },
+    ghost_orchid:    { form: 'weeping',  stem: '#7bb5a7', leaf: '#a8ded0', bloom: '#f2fffb' },
+    wisteria:        { form: 'weeping',  stem: '#2b2147', leaf: '#445e5b', bloom: '#b596f0' },
+    world_tree:      { form: 'canopy',   stem: '#3b4f45', leaf: '#6ec49c', bloom: '#f7dc8d', rings: true },
+    rosemary:        { form: 'herb',     stem: '#5f4a3c', leaf: '#448067', bloom: '#9ccdf2' },
+    coin_grass:      { form: 'herb',     stem: '#2f6e4b', leaf: '#53a672', bloom: '#d8f5e0' },
+    lithops:         { form: 'rosette',  pot: '#6e4e56',  leaf: '#c7969e', tip: '#fff8ec' },
+    lavender:        { form: 'herb',     stem: '#6c967c', leaf: '#5c856b', bloom: '#a98be6' },
+    pitcher_plant:   { form: 'weeping',  stem: '#2d6e58', leaf: '#3a866b', bloom: '#df6d62' },
+    plumbago:        { form: 'canopy',   stem: '#3c735f', leaf: '#48846d', bloom: '#9ce0ff' },
+    witch_hazel:     { form: 'canopy',   stem: '#36261d', leaf: '#5c4033', bloom: '#f7c852' },
+    astral_fern:     { form: 'canopy',   stem: '#234f44', leaf: '#38d39f', bloom: '#ccfbed', rings: true }
+  };
+
+  function renderBotanicalSideProfileSVG(plant, variant = 'side') {
+    const p = PLANT_3D_PROFILE[plant.id] || { form: 'herb', stem: '#3b735c', leaf: '#5da684', bloom: '#f5e2a8' };
+    const flip = variant === 'diagL' ? -1 : 1;
+    const op = variant === 'side' ? 0.92 : 0.72;
+    let body = '';
+
+    if (p.form === 'bloom') {
+      // Side-view of a real blossom: curved stem + calyx cup + petals fanning out into +Z and -Z + stamens
+      const cy = p.low ? 305 : 225;
+      body = `
+        <path d="M180 468 Q${180 + 20 * flip} 360 180 ${cy + 28}" fill="none" stroke="${p.stem}" stroke-width="9" stroke-linecap="round"/>
+        <path d="M180 390 Q124 352 106 312 Q146 332 180 368 Z" fill="${p.leaf}" opacity="0.92"/>
+        <path d="M180 370 Q238 332 254 294 Q216 314 180 352 Z" fill="${p.leaf}" opacity="0.88"/>
+        <!-- Side-view calyx cup -->
+        <path d="M156 ${cy + 22} Q180 ${cy + 46} 204 ${cy + 22} Q180 ${cy + 8} 156 ${cy + 22} Z" fill="${p.stem}"/>
+        <!-- Side-profile cupped petals fanning forward/backward in Z -->
+        <path d="M180 ${cy + 16} C128 ${cy + 8} 88 ${cy - 28} 96 ${cy - 68} C126 ${cy - 44} 156 ${cy - 18} 180 ${cy + 4} Z" fill="${p.bloom}" opacity="0.92"/>
+        <path d="M180 ${cy + 16} C232 ${cy + 8} 272 ${cy - 28} 264 ${cy - 68} C234 ${cy - 44} 204 ${cy - 18} 180 ${cy + 4} Z" fill="${p.bloom}" opacity="0.92"/>
+        <path d="M180 ${cy + 12} C144 ${cy - 12} 126 ${cy - 58} 146 ${cy - 92} C166 ${cy - 62} 174 ${cy - 26} 180 ${cy} Z" fill="${p.bloom}" opacity="0.96"/>
+        <path d="M180 ${cy + 12} C216 ${cy - 12} 234 ${cy - 58} 214 ${cy - 92} C194 ${cy - 62} 186 ${cy - 26} 180 ${cy} Z" fill="${p.bloom}" opacity="0.96"/>
+        <ellipse cx="180" cy="${cy - 8}" rx="28" ry="16" fill="${p.center || '#fae28c'}" opacity="0.92"/>
+        ${p.puff ? `<circle cx="180" cy="${cy - 26}" r="58" fill="${p.bloom}" opacity="0.34" stroke="#fff8dc" stroke-width="1.4" stroke-dasharray="4 6"/>` : ''}
+      `;
+    } else if (p.form === 'rosette') {
+      // Side-view of potted succulent / hydrangea dome / flytrap
+      body = `
+        <path d="M124 362 L138 456 L222 456 L236 362 Z" fill="${p.pot || '#a67b6d'}" opacity="0.92"/>
+        <rect x="114" y="346" width="132" height="22" rx="10" fill="${p.pot || '#b88c7d'}"/>
+        ${p.dome ? `
+          <ellipse cx="180" cy="240" rx="88" ry="74" fill="${p.tip}" opacity="0.82"/>
+          <ellipse cx="180" cy="232" rx="64" ry="52" fill="#e2eeff" opacity="0.35"/>
+          <path d="M180 352 Q112 318 96 270 Q144 294 180 330 Z" fill="${p.leaf}"/>
+          <path d="M180 352 Q248 318 264 270 Q216 294 180 330 Z" fill="${p.leaf}"/>
+        ` : `
+          <ellipse cx="136" cy="316" rx="38" ry="26" transform="rotate(-24 136 316)" fill="${p.leaf}"/>
+          <ellipse cx="224" cy="316" rx="38" ry="26" transform="rotate(24 224 316)" fill="${p.leaf}"/>
+          <ellipse cx="154" cy="284" rx="34" ry="24" transform="rotate(-14 154 284)" fill="${p.tip}"/>
+          <ellipse cx="206" cy="284" rx="34" ry="24" transform="rotate(14 206 284)" fill="${p.tip}"/>
+          <ellipse cx="180" cy="264" rx="30" ry="24" fill="${p.leaf}" stroke="#fff4ec" stroke-width="1" stroke-opacity="0.4"/>
+        `}
+      `;
+    } else if (p.form === 'cactus') {
+      // Cylindrical ribbed cactus side profile with side arms projecting along Z
+      body = `
+        <path d="M126 364 L140 456 L220 456 L234 364 Z" fill="${p.pot}" opacity="0.92"/>
+        <rect x="116" y="348" width="128" height="22" rx="9" fill="${p.pot}"/>
+        <rect x="148" y="168" width="64" height="186" rx="32" fill="${p.leaf}"/>
+        <path d="M150 282 Q104 282 104 234" fill="none" stroke="${p.leaf}" stroke-width="28" stroke-linecap="round"/>
+        <path d="M210 264 Q256 264 256 218" fill="none" stroke="${p.leaf}" stroke-width="26" stroke-linecap="round"/>
+        <circle cx="180" cy="162" r="18" fill="${p.tip}"/>
+      `;
+    } else if (p.form === 'weeping') {
+      // Arched branch projecting into Z with hanging racemes / blossoms / pitchers
+      body = `
+        <path d="M180 468 Q170 290 120 148 Q160 112 248 118" fill="none" stroke="${p.stem}" stroke-width="11" stroke-linecap="round"/>
+        <path d="M142 152 Q128 240 132 328" fill="none" stroke="${p.bloom}" stroke-width="26" stroke-linecap="round" opacity="0.82" stroke-dasharray="18 14"/>
+        <path d="M186 134 Q186 244 182 346" fill="none" stroke="${p.bloom}" stroke-width="32" stroke-linecap="round" opacity="0.88" stroke-dasharray="20 14"/>
+        <path d="M230 146 Q242 232 236 312" fill="none" stroke="${p.bloom}" stroke-width="24" stroke-linecap="round" opacity="0.8" stroke-dasharray="16 14"/>
+        <ellipse cx="132" cy="140" rx="30" ry="14" transform="rotate(-22 132 140)" fill="${p.leaf}"/>
+        <ellipse cx="226" cy="134" rx="28" ry="13" transform="rotate(24 226 134)" fill="${p.leaf}"/>
+      `;
+    } else if (p.form === 'canopy') {
+      // Branching tree / fern crown spreading out in Z
+      body = `
+        <path d="M180 466 Q176 340 180 218" fill="none" stroke="${p.stem}" stroke-width="12" stroke-linecap="round"/>
+        <path d="M180 310 Q124 260 94 188" fill="none" stroke="${p.stem}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M180 296 Q236 248 266 180" fill="none" stroke="${p.stem}" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="112" cy="196" rx="48" ry="30" transform="rotate(-22 112 196)" fill="${p.leaf}" opacity="0.88"/>
+        <ellipse cx="248" cy="188" rx="48" ry="30" transform="rotate(22 248 188)" fill="${p.leaf}" opacity="0.88"/>
+        <ellipse cx="180" cy="156" rx="64" ry="40" fill="${p.bloom}" opacity="0.85"/>
+        ${p.rings ? `<ellipse cx="180" cy="176" rx="112" ry="26" fill="none" stroke="#f7dc8d" stroke-width="2" stroke-dasharray="5 6" opacity="0.72"/>` : ''}
+      `;
+    } else {
+      // Upright herb / spike side profile: arched stems with leaves & florets extending into +Z / -Z
+      body = `
+        <path d="M180 466 Q158 340 132 186" fill="none" stroke="${p.stem}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M180 466 Q184 328 180 152" fill="none" stroke="${p.stem}" stroke-width="8" stroke-linecap="round"/>
+        <path d="M180 466 Q204 342 228 192" fill="none" stroke="${p.stem}" stroke-width="7" stroke-linecap="round"/>
+        ${[380, 326, 274, 224].map((y, idx) => `
+          <ellipse cx="${138 - idx * 4}" cy="${y}" rx="28" ry="13" transform="rotate(-32 ${138 - idx * 4} ${y})" fill="${p.leaf}" opacity="0.9"/>
+          <ellipse cx="${222 + idx * 4}" cy="${y - 8}" rx="28" ry="13" transform="rotate(32 ${222 + idx * 4} ${y - 8})" fill="${p.leaf}" opacity="0.9"/>
+        `).join('')}
+        ${p.bells ? `
+          <circle cx="130" cy="196" r="10" fill="${p.bloom}"/><circle cx="180" cy="164" r="11" fill="${p.bloom}"/><circle cx="228" cy="202" r="10" fill="${p.bloom}"/>
+        ` : `
+          <ellipse cx="180" cy="166" rx="22" ry="42" fill="${p.bloom}" opacity="0.88"/>
+          <ellipse cx="134" cy="196" rx="16" ry="32" transform="rotate(-12 134 196)" fill="${p.bloom}" opacity="0.82"/>
+          <ellipse cx="226" cy="202" rx="16" ry="32" transform="rotate(12 226 202)" fill="${p.bloom}" opacity="0.82"/>
+        `}
+      `;
+    }
+
+    return `<svg viewBox="0 0 360 480" class="plant-side-svg" style="opacity:${op}" aria-hidden="true">${body}</svg>`;
+  }
+
+  // True 3D Botanical Sculpture in Detail Modal:
+  // Front official cutout + orthogonal real-world side-profile anatomy planes (rotateY 90° & ±46°)
   function render3DVolumetricPlant(plant, opts = {}) {
     if (!plant) return '';
     const locked = !!opts.locked;
@@ -156,27 +285,8 @@ window.BotanicalArt = (function () {
     const lockCls = locked ? 'is-locked' : '';
     const alt = locked ? '未收录植物' : plant.name;
 
-    // 14 tight 2px extrusion slices (z = 6..32px) with sculpted bevel scale & smooth shadow-to-highlight lighting
-    const depthSlices = [];
-    const total = 14;
-    for (let i = 0; i < total; i++) {
-      const t = i / (total - 1); // 0 (back) -> 1 (near front)
-      const z = 6 + i * 2;
-      // Subtle rounded bevel profile: slightly narrower at base, full body in middle, gentle chamfer at top
-      const sc = (0.988 + Math.sin(t * Math.PI) * 0.016).toFixed(4);
-      const br = (0.28 + t * 0.68).toFixed(2);
-      const sat = (1.12 + (1 - t) * 0.16).toFixed(2);
-      const isRim = i === total - 1;
-      depthSlices.push(`
-        <div class="vol-slice ${isRim ? 'vol-bevel-rim' : ''}" style="transform:translateZ(${z}px) scale(${sc});filter:brightness(${br}) saturate(${sat});">
-          <img src="${fgSrc}" alt="" class="plant-cutout-img ${lockCls}" draggable="false" />
-        </div>
-      `);
-    }
-
-    // 5 tight solid brass-gold edge layers for physical tarot card thickness
-    const cardEdges = [-2, -4, -6, -8, -10].map((z, idx) => `
-      <div class="vol-card-rim" style="transform:translateZ(${z}px);opacity:${(0.86 - idx * 0.11).toFixed(2)};"></div>
+    const cardEdges = [-2, -4, -6].map((z, idx) => `
+      <div class="vol-card-rim" style="transform:translateZ(${z}px);opacity:${(0.82 - idx * 0.14).toFixed(2)};"></div>
     `).join('');
 
     return `
@@ -187,9 +297,20 @@ window.BotanicalArt = (function () {
       <div class="vol-shadow-plane">
         <img src="${fgSrc}" alt="" class="plant-cutout-img" draggable="false" />
       </div>
-      <div class="vol-plant-stack">
-        ${depthSlices.join('')}
-        <div class="vol-slice vol-front-face" style="transform:translateZ(34px);">
+      <div class="vol-plant-sculpture ${lockCls}">
+        <!-- Orthogonal real-world botanical side-profile plane (90° along Z axis) -->
+        <div class="vol-plane vol-plane-side">
+          ${renderBotanicalSideProfileSVG(plant, 'side')}
+        </div>
+        <!-- Angled radial leaf/petal cross-planes (±46° for full 360° botanical roundness) -->
+        <div class="vol-plane vol-plane-diag-l">
+          ${renderBotanicalSideProfileSVG(plant, 'diagL')}
+        </div>
+        <div class="vol-plane vol-plane-diag-r">
+          ${renderBotanicalSideProfileSVG(plant, 'diagR')}
+        </div>
+        <!-- Front official botanical illustration plane -->
+        <div class="vol-plane vol-plane-front">
           <img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" draggable="false" />
         </div>
       </div>
@@ -204,9 +325,9 @@ window.BotanicalArt = (function () {
         ` : ''}
       </div>
       ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
-      ${isFlash ? `<div class="holo-foil" style="transform:translateZ(42px);"></div>` : ''}
-      ${isSSR ? `<div class="holo-sparkles" style="transform:translateZ(44px);"></div>` : ''}
-      <div class="card-glare" style="transform:translateZ(46px);"></div>
+      ${isFlash ? `<div class="holo-foil" style="transform:translateZ(36px);"></div>` : ''}
+      ${isSSR ? `<div class="holo-sparkles" style="transform:translateZ(38px);"></div>` : ''}
+      <div class="card-glare" style="transform:translateZ(40px);"></div>
     `;
   }
 

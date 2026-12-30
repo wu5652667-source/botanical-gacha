@@ -1587,10 +1587,7 @@
         <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
           <div class="tilt-tarot-art volumetric-stage">${ART.render3DVolumetricPlant(p, { locked: !o })}</div>
         </div>
-        <div class="tilt-controls-row">
-          <button class="btn-ghost btn-sm" id="volAutoOrbitBtn" style="padding:5px 12px;font-size:11px;">↻ 自动展示</button>
-          <span class="tilt-drag-hint">按住拖动 ±45° 查看立体厚度</span>
-        </div>
+        <div class="tilt-drag-hint">✦ 按住卡面左右拖动（±75°）观察植物真实侧面立体结构</div>
       </div>
       <div>
         <div class="detail-roman">ARCANA ${p.roman} · ${p.arcana} · ${p.habitat}</div>
@@ -1624,47 +1621,20 @@
 
     const tilt = document.getElementById('tiltCardEl');
     if (tilt) {
-      // Seamless 3D volumetric orbit (hover + drag ±45deg + smooth figure-8 auto-showcase!)
+      // Manual interactive 3D inspection only (no auto-orbit): hover tilts gently, drag rotates ±75° Y / ±40° X to view true botanical side profile
       let dragging = false, startX = 0, startY = 0, baseRx = 0, baseRy = 0;
-      let autoOrbit = true, orbitRaf = 0, orbitT = 0;
       const applyAngles = (rx, ry, nx = 0.5, ny = 0.5) => {
-        const crx = Math.max(-45, Math.min(45, rx));
-        const cry = Math.max(-45, Math.min(45, ry));
+        const crx = Math.max(-40, Math.min(40, rx));
+        const cry = Math.max(-75, Math.min(75, ry));
         tilt.style.setProperty('--rx', `${crx.toFixed(2)}deg`);
         tilt.style.setProperty('--ry', `${cry.toFixed(2)}deg`);
         tilt.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
         tilt.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-        tilt.style.setProperty('--px', `${((cry / 45) * 14).toFixed(2)}px`);
-        tilt.style.setProperty('--py', `${((-crx / 45) * 14).toFixed(2)}px`);
+        tilt.style.setProperty('--px', `${((cry / 75) * 16).toFixed(2)}px`);
+        tilt.style.setProperty('--py', `${((-crx / 40) * 12).toFixed(2)}px`);
       };
-      const orbitBtn = document.getElementById('volAutoOrbitBtn');
-      const syncOrbitBtn = () => {
-        if (orbitBtn) orbitBtn.textContent = autoOrbit ? '⏸ 暂停展示' : '↻ 自动展示';
-      };
-      syncOrbitBtn();
 
-      function runOrbit() {
-        const modalOpen = !document.getElementById('detailModal').classList.contains('hidden');
-        if (!modalOpen || !document.body.contains(tilt)) return;
-        if (autoOrbit && !dragging) {
-          orbitT += 0.022;
-          const ry = Math.sin(orbitT) * 28;
-          const rx = Math.cos(orbitT * 0.7) * 16;
-          applyAngles(rx, ry, 0.5 + (ry / 60), 0.5 - (rx / 60));
-        }
-        orbitRaf = requestAnimationFrame(runOrbit);
-      }
-      orbitRaf = requestAnimationFrame(runOrbit);
-
-      if (orbitBtn) {
-        orbitBtn.addEventListener('click', () => {
-          autoOrbit = !autoOrbit;
-          syncOrbitBtn();
-          if (!autoOrbit) applyAngles(0, 0, 0.5, 0.5);
-        });
-      }
       tilt.addEventListener('pointerdown', (e) => {
-        autoOrbit = false; syncOrbitBtn();
         dragging = true; startX = e.clientX; startY = e.clientY;
         baseRx = parseFloat(tilt.style.getPropertyValue('--rx')) || 0;
         baseRy = parseFloat(tilt.style.getPropertyValue('--ry')) || 0;
@@ -1675,9 +1645,9 @@
         const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
         const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
         if (dragging) {
-          applyAngles(baseRx - (e.clientY - startY) * 0.45, baseRy + (e.clientX - startX) * 0.45, nx, ny);
-        } else if (!autoOrbit) {
-          applyAngles(-(ny - 0.5) * 34, (nx - 0.5) * 38, nx, ny);
+          applyAngles(baseRx - (e.clientY - startY) * 0.45, baseRy + (e.clientX - startX) * 0.55, nx, ny);
+        } else {
+          applyAngles(-(ny - 0.5) * 26, (nx - 0.5) * 34, nx, ny);
         }
       });
       const endDrag = () => {
@@ -1689,7 +1659,7 @@
       tilt.addEventListener('pointerup', endDrag);
       tilt.addEventListener('pointercancel', endDrag);
       tilt.addEventListener('mouseleave', () => {
-        if (dragging || autoOrbit) return;
+        if (dragging) return;
         baseRx = 0; baseRy = 0;
         applyAngles(0, 0, 0.5, 0.5);
       });
