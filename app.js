@@ -582,7 +582,8 @@
               </div>
               <div class="draw-front-foot">
                 <div class="draw-front-name">${p.name}</div>
-                <div class="draw-front-sub">${p.rarity} · 技能「${p.skillName}」${res.isUpHit ? ' · UP' : ''}</div>
+                <div class="draw-front-sub">${p.rarity} · ✦ ${p.skillName}${res.isUpHit ? ' · UP' : ''}</div>
+                <div class="draw-front-skill">${DATA.getSkillDesc(p)}</div>
               </div>
             </div>
           </div>
@@ -814,6 +815,7 @@
   function createUnitDOM(u) {
     const node = document.createElement('div');
     node.id = `unit-${u.id}`;
+    node.title = `${u.name}（${u.plant.habitat}·${u.plant.role}）\n技能「${u.plant.skillName}」：${DATA.getSkillDesc(u.plant)}`;
     node.className = `unit-node ${u.side} rarity-${u.plant.rarity} ${u.isBoss ? 'is-boss' : ''} ${u.hp <= 0 ? 'dead' : ''}`;
     const hpPct = Math.max(0, Math.min(100, (u.hp / u.maxHp) * 100));
     const shPct = Math.max(0, Math.min(100, ((u.shield || 0) / u.maxHp) * 100));
@@ -851,7 +853,7 @@
       const deployed = state.chessFormation.some((f) => f.plantId === pid);
       const selected = selectedBenchPlantId === pid;
       return `
-        <div class="bench-card rarity-${p.rarity} ${selected ? 'selected' : ''} ${deployed ? 'deployed' : ''}" data-bench="${pid}" title="${p.name}（${p.habitat}·${p.role}） 血${st.maxHp} 攻${st.atk} 技能：${p.skillName}">
+        <div class="bench-card rarity-${p.rarity} ${selected ? 'selected' : ''} ${deployed ? 'deployed' : ''}" data-bench="${pid}" title="${p.name}（${p.habitat}·${p.role}） 血${st.maxHp} 攻${st.atk}\n技能「${p.skillName}」：${DATA.getSkillDesc(p)}">
           ${deployed ? `<span class="bench-deployed-tag">上阵</span>` : ''}
           <div class="bench-art">
             <span class="bench-roman">${p.roman}</span>
@@ -860,6 +862,7 @@
           </div>
           <div class="bench-name">${p.name}</div>
           <div class="bench-meta">${p.habitat} · ${'★'.repeat(o.stars)}</div>
+          <div class="bench-meta" style="color:var(--gold);margin-top:1px;">✦ ${p.skillName}</div>
         </div>
       `;
     }).join('');
@@ -1513,6 +1516,10 @@
               <span>攻 <strong>${st.atk}</strong></span>
               <span><strong>${dew}</strong> 露/分</span>
             </div>
+            <div class="codex-skill-box">
+              <div class="codex-skill-title">✦ 技能 · ${p.skillName}</div>
+              <div class="codex-skill-desc">${DATA.getSkillDesc(p)}</div>
+            </div>
           </div>
         </div>
       `;
@@ -1550,7 +1557,10 @@
           <div class="stat-box"><div class="stat-box-lbl">定位</div><div class="stat-box-val">${p.role}</div></div>
           <div class="stat-box"><div class="stat-box-lbl">产露</div><div class="stat-box-val">${o ? DATA.getDewRateForOwned(p, o) : p.dewRate}/分</div></div>
         </div>
-        <p style="font-size:12px;color:var(--gold);margin:0 0 14px;">秘仪技能：<strong>${p.skillName}</strong>（自走棋能量满值释放）</p>
+        <div class="detail-skill-card">
+          <div class="detail-skill-head">✦ 秘仪技能 · ${p.skillName}</div>
+          <div class="detail-skill-body">${DATA.getSkillDesc(p)}（满能量时自动释放，受林冠羁绊技能威力加成）</div>
+        </div>
 
         ${o ? `
           <div class="detail-actions">

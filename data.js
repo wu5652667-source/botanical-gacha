@@ -589,6 +589,27 @@ window.BOTANICAL_DATA = (function () {
     }).sort((a, b) => (b.activeTier - a.activeTier) || (b.count - a.count));
   }
 
+  function getSkillDesc(plant) {
+    if (!plant) return '';
+    const m = plant.skillMult || 1.4;
+    switch (plant.skillType) {
+      case 'healAll':
+        return `为全体友军回复 ${Math.round(m * 110)}% 攻击力的生命`;
+      case 'shield':
+        return `为全体友军施加 24% 最大生命值的护盾`;
+      case 'aoe':
+        return `对至多 3 名敌人造成 ${Math.round(m * 78)}% 攻击力群伤`;
+      case 'multi':
+        return `对 2 名敌人各造成 ${Math.round(m * 92)}% 攻击力伤害`;
+      case 'drain':
+        return `造成 ${Math.round(m * 100)}% 攻击力伤害并回复自身 95% 攻击生命`;
+      case 'snipe':
+        return `锁定生命最低目标造成 ${Math.round(m * 100)}% 攻击力斩杀伤害`;
+      default:
+        return `释放秘仪造成 ${Math.round(m * 100)}% 攻击力伤害`;
+    }
+  }
+
   return {
     RARITY_ORDER,
     RARITY_CONFIG,
@@ -604,6 +625,7 @@ window.BOTANICAL_DATA = (function () {
     getPlantsByRarity,
     getDewRateForOwned,
     getUnitStats,
+    getSkillDesc,
     computeSynergies
   };
 })();
