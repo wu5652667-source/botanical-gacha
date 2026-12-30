@@ -320,6 +320,80 @@ window.BOTANICAL_DATA = (function () {
       description: '枝梢环绕着微缩的金色星环，每一片新叶都在低语着整个森屿花契的古老预言。',
       dewRate: 34, role: '守御', roleType: 'tank', range: 1, hpMod: 1.42, atkMod: 1.08,
       skillName: '星环庇佑', skillType: 'shield', skillMult: 2.05, isLimited: false
+    },
+
+    // === 扩展新植物 (021 ~ 028) ===
+    {
+      id: 'rosemary', no: '021', roman: 'XXI', arcana: '霜露迷迭',
+      name: '迷迭香', en: 'Frost Rosemary', rarity: 'N', habitat: '草木', season: '春',
+      image: 'assets/plants/021.svg',
+      flowerLanguage: '留住月夜下最温柔的记忆',
+      description: '修长松针叶片裹着微凉晨雾，指尖轻抚便沾染令人神清气爽的草木辛香。',
+      dewRate: 5, role: '飞蕊', roleType: 'ranger', range: 3, hpMod: 0.96, atkMod: 1.08,
+      skillName: '松针齐射', skillType: 'multi', skillMult: 1.4, isLimited: false
+    },
+    {
+      id: 'coin_grass', no: '022', roman: 'XXII', arcana: '翡翠铜钱',
+      name: '铜钱草', en: 'Jade Pennywort', rarity: 'N', habitat: '水泽', season: '春',
+      image: 'assets/plants/022.svg',
+      flowerLanguage: '圆圆满满，清水相伴',
+      description: '圆润碧绿的伞状小叶层层浮于浅池，水滴滚落叶心时会映出细碎银光。',
+      dewRate: 5, role: '守御', roleType: 'tank', range: 1, hpMod: 1.28, atkMod: 0.88,
+      skillName: '碧波圆盾', skillType: 'shield', skillMult: 1.62, isLimited: false
+    },
+    {
+      id: 'lithops', no: '023', roman: 'XXIII', arcana: '霜石秘语',
+      name: '生石花', en: 'Living Stones', rarity: 'R', habitat: '荒漠', season: '秋',
+      image: 'assets/plants/023.svg',
+      flowerLanguage: '拟态顽石，静候秋日花开',
+      description: '伪装成沙漠鹅卵石的玛瑙多肉，暮色降临时会从石缝间绽出一朵纯白星花。',
+      dewRate: 9, role: '守御', roleType: 'tank', range: 1, hpMod: 1.4, atkMod: 0.9,
+      skillName: '玛瑙石壁', skillType: 'shield', skillMult: 1.88, isLimited: false
+    },
+    {
+      id: 'lavender', no: '024', roman: 'XXIV', arcana: '紫雾薰衣',
+      name: '薰衣草', en: 'Moon Lavender', rarity: 'R', habitat: '草木', season: '夏',
+      image: 'assets/plants/024.svg',
+      flowerLanguage: '等待一场宁静的星夜好梦',
+      description: '紫罗兰花穗在夜风里轻晃，把助眠的幽香与南风星屑织成柔软的晚梦。',
+      dewRate: 9, role: '灵绽', roleType: 'mage', range: 3, hpMod: 0.98, atkMod: 1.12,
+      skillName: '紫梦安眠', skillType: 'aoe', skillMult: 1.48, isLimited: false
+    },
+    {
+      id: 'pitcher_plant', no: '025', roman: 'XXV', arcana: '绯壶蜜影',
+      name: '猪笼草', en: 'Crimson Pitcher', rarity: 'SR', habitat: '水泽', season: '夏',
+      image: 'assets/plants/025.svg',
+      flowerLanguage: '沉默猎手的优雅蜜露陷阱',
+      description: '垂挂着青铜与绯红渐变的精致小壶，壶口微光闪烁，诱捕误入雾泽的夜蛾。',
+      dewRate: 15, role: '袭叶', roleType: 'striker', range: 1, hpMod: 1.14, atkMod: 1.18,
+      skillName: '蜜露吞噬', skillType: 'drain', skillMult: 2.02, isLimited: false
+    },
+    {
+      id: 'plumbago', no: '026', roman: 'XXVI', arcana: '冰蓝雪影',
+      name: '蓝雪花', en: 'Sky Plumbago', rarity: 'SR', habitat: '荒漠', season: '夏',
+      image: 'assets/plants/026.svg',
+      flowerLanguage: '冷淡与温柔并存的星夜晴空',
+      description: '冰蓝色薄瓣聚成清冽花球，在干燥星夜里绽放如雪片般剔透的蓝雾微光。',
+      dewRate: 15, role: '飞蕊', roleType: 'ranger', range: 3, hpMod: 1.0, atkMod: 1.16,
+      skillName: '冰蓝花簇', skillType: 'multi', skillMult: 1.56, isLimited: false
+    },
+    {
+      id: 'witch_hazel', no: '027', roman: 'XXVII', arcana: '寒冬金缕',
+      name: '金缕梅', en: 'Winter Witch Hazel', rarity: 'SSR', habitat: '林冠', season: '冬',
+      image: 'assets/plants/027.svg',
+      flowerLanguage: '深冬寒夜里永不熄灭的炉火',
+      description: '在初雪纷飞的冬夜绽放琥珀金丝带花瓣，微苦而温暖的香气驱散漫长霜寒。',
+      dewRate: 30, role: '灵绽', roleType: 'mage', range: 3, hpMod: 1.08, atkMod: 1.22,
+      skillName: '琥珀金雪', skillType: 'aoe', skillMult: 1.78, isLimited: false
+    },
+    {
+      id: 'astral_fern', no: '028', roman: 'XXVIII', arcana: '幽蓝星蕨',
+      name: '琉璃星蕨', en: 'Astral Maidenhair', rarity: 'SSR', habitat: '幽夜', season: '春',
+      image: 'assets/plants/028.svg',
+      flowerLanguage: '静谧生机，映照月下星环',
+      description: '半透明碧玉羽叶在满月下流淌荧绿光脉，轻轻一颤便洒下治愈身心的星孢。',
+      dewRate: 32, role: '疗愈', roleType: 'healer', range: 3, hpMod: 1.18, atkMod: 1.06,
+      skillName: '星孢愈光', skillType: 'healAll', skillMult: 1.82, isLimited: true
     }
   ];
 
@@ -387,8 +461,8 @@ window.BOTANICAL_DATA = (function () {
       costTen: 900,
       currency: 'dew',
       ticketAllowed: true,
-      featuredSSR: ['moon_epiphyllum', 'ghost_orchid'],
-      featuredSR: ['star_rose'],
+      featuredSSR: ['moon_epiphyllum', 'ghost_orchid', 'astral_fern'],
+      featuredSR: ['star_rose', 'pitcher_plant'],
       themeClass: 'banner-moon',
       pitySR: 10,
       pitySSR: 40,
@@ -398,8 +472,8 @@ window.BOTANICAL_DATA = (function () {
     {
       id: 'standard_seasons',
       name: '森屿花庭',
-      subtitle: '常驻塔罗 · 全二十种收录',
-      description: '月色洒满玻璃穹顶，收录全部 20 张塔罗植物牌面。每 10 抽必出 SR 珍蕊以上，每 40 抽必出 SSR 神木！',
+      subtitle: '常驻塔罗 · 全二十八种收录',
+      description: '月色洒满玻璃穹顶，收录全部 28 张塔罗植物牌面。每 10 抽必出 SR 珍蕊以上，每 40 抽必出 SSR 神木！',
       costSingle: 100,
       costTen: 900,
       currency: 'dew',
@@ -455,7 +529,7 @@ window.BOTANICAL_DATA = (function () {
     { id: 'ten_pull', name: '星轨十连', desc: '累计占卜达到 10 次', rewardType: 'dew', amount: 300, check: (s) => s.stats.totalPulls >= 10 },
     { id: 'collect_8', name: '初窥秘仪', desc: '图鉴点亮 8 张植物塔罗', rewardType: 'dew', amount: 260, check: (s) => Object.keys(s.owned).length >= 8 },
     { id: 'collect_15', name: '月下馆长', desc: '图鉴点亮 15 张植物塔罗', rewardType: 'ticket', amount: 5, check: (s) => Object.keys(s.owned).length >= 15 },
-    { id: 'collect_20', name: '森屿全契', desc: '集齐全部 20 张植物塔罗', rewardType: 'dew', amount: 1200, check: (s) => Object.keys(s.owned).length >= 20 },
+    { id: 'collect_20', name: '森屿全契', desc: '集齐全部 28 张植物塔罗', rewardType: 'dew', amount: 1500, check: (s) => Object.keys(s.owned).length >= 28 },
     { id: 'get_ssr', name: '神木降临', desc: '首次抽到神木 SSR', rewardType: 'pollen', amount: 100, check: (s) => Object.keys(s.owned).some((id) => getPlantById(id)?.rarity === 'SSR') },
     { id: 'stage_1', name: '苔径破雾', desc: '通关自走棋第 1 关「苔径星门」', rewardType: 'dew', amount: 200, check: (s) => (s.clearedStages || []).includes(1) },
     { id: 'stage_2', name: '月庭试炼', desc: '通关自走棋第 2 关「雾泽月庭」', rewardType: 'ticket', amount: 3, check: (s) => (s.clearedStages || []).includes(2) },

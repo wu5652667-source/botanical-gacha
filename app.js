@@ -57,6 +57,12 @@
   let ritualOpening = false;
   let revealSplashQueue = [];
   let revealedSet = new Set();
+  let revealTimers = [];
+
+  function clearRevealTimers() {
+    revealTimers.forEach((id) => clearTimeout(id));
+    revealTimers = [];
+  }
 
   // Auto-chess runtime state
   let selectedBenchPlantId = null;
@@ -513,6 +519,7 @@
     cardsPhase.classList.add('hidden');
     splash.classList.add('hidden');
     overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
 
     AUDIO.playPullStart();
     startRevealParticles(cfg.color);
@@ -534,10 +541,10 @@
     }
     burstParticles(window.innerWidth / 2, window.innerHeight / 2, color, highest === 'SSR' ? 88 : 48);
 
-    setTimeout(() => {
+    revealTimers.push(setTimeout(() => {
       document.getElementById('ritualPhase').classList.add('hidden');
       showRevealCards();
-    }, 520);
+    }, 520));
   }
 
   function showRevealCards() {
@@ -552,6 +559,7 @@
 
     grid.innerHTML = lastPullResults.map((res, idx) => {
       const p = res.plant;
+      const syn = DATA.SYNERGIES[p.habitat];
       return `
         <div class="draw-card" data-idx="${idx}" style="--i:${idx}">
           <div class="draw-inner">
@@ -560,13 +568,21 @@
             </div>
             <div class="draw-face draw-front rarity-${p.rarity}">
               <div class="draw-front-crest">
-                <span>${p.roman}</span>
+                <span>${p.roman} · ${p.arcana}</span>
                 ${res.isNew ? `<span class="new-tag">NEW</span>` : `<span class="dupe-tag">+${res.pollenGained}花粉</span>`}
               </div>
-              <div class="draw-front-art">${ART.renderPlantArt(p)}</div>
+              <div class="draw-front-art">
+                <span class="tarot-corner-star tl">✦</span>
+                <span class="tarot-corner-star tr">✦</span>
+                ${ART.renderPlantArt(p)}
+                <div class="art-overlay-pills">
+                  <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
+                  <span class="art-mini-pill">${p.role}</span>
+                </div>
+              </div>
               <div class="draw-front-foot">
                 <div class="draw-front-name">${p.name}</div>
-                <div class="draw-front-sub">${p.rarity} · ${p.habitat}${res.isUpHit ? ' · UP' : ''}</div>
+                <div class="draw-front-sub">${p.rarity} · 技能「${p.skillName}」${res.isUpHit ? ' · UP' : ''}</div>
               </div>
             </div>
           </div>
@@ -579,11 +595,16 @@
     });
 
     if (lastPullResults.length === 1) {
-      setTimeout(() => {
+      revealTimers.push(setTimeout(() => {
         const c = grid.querySelector('.draw-card');
         if (c) flipRevealCard(0, c, true);
-      }, 240);
+      }, 240));
     }
+  }
+
+  function updateFlipAllBtnVisibility() {
+    const allFlipped = revealedSet.size >= lastPullResults.length;
+    document.getElementById('flipAllBtn').classList.toggle('hidden', allFlipped);
   }
 
   function flipRevealCard(idx, cardEl, allowSplash) {
@@ -593,6 +614,7 @@
     }
     revealedSet.add(idx);
     cardEl.classList.add('flipped');
+    updateFlipAllBtnVisibility();
     const res = lastPullResults[idx];
     const p = res.plant;
     AUDIO.playCardFlip(p.rarity);
@@ -610,15 +632,16 @@
     const cards = Array.from(document.querySelectorAll('#revealCardsGrid .draw-card'));
     const unflipped = cards.filter((c) => !revealedSet.has(Number(c.dataset.idx)));
     if (!unflipped.length) return;
+    document.getElementById('flipAllBtn').classList.add('hidden');
     unflipped.forEach((card, order) => {
-      setTimeout(() => {
+      revealTimers.push(setTimeout(() => {
         flipRevealCard(Number(card.dataset.idx), card, false);
         if (order === unflipped.length - 1) {
           const hits = lastPullResults.filter((r) => r.plant.rarity === 'SSR' || (r.plant.rarity === 'SR' && r.isNew))
             .sort((a, b) => DATA.RARITY_ORDER.indexOf(a.plant.rarity) - DATA.RARITY_ORDER.indexOf(b.plant.rarity));
-          if (hits.length) setTimeout(() => enqueueSplash(hits[0].plant), 380);
+          if (hits.length) revealTimers.push(setTimeout(() => enqueueSplash(hits[0].plant), 380));
         }
-      }, order * 115);
+      }, order * 115));
     });
   }
 
@@ -645,8 +668,11 @@
   }
 
   function closeRevealOverlay() {
+    clearRevealTimers();
+    revealSplashQueue = [];
     document.getElementById('revealOverlay').classList.add('hidden');
     document.getElementById('splashShowcase').classList.add('hidden');
+    document.body.style.overflow = '';
     renderTopBar();
     if (currentTab === 'almanac') renderAlmanacTab();
     if (currentTab === 'garden') renderGardenTab();
@@ -821,12 +847,17 @@
     bench.innerHTML = ownedIds.map((pid) => {
       const p = DATA.getPlantById(pid);
       const o = state.owned[pid];
+      const st = DATA.getUnitStats(p, o.stars);
       const deployed = state.chessFormation.some((f) => f.plantId === pid);
       const selected = selectedBenchPlantId === pid;
       return `
-        <div class="bench-card ${selected ? 'selected' : ''} ${deployed ? 'deployed' : ''}" data-bench="${pid}">
+        <div class="bench-card rarity-${p.rarity} ${selected ? 'selected' : ''} ${deployed ? 'deployed' : ''}" data-bench="${pid}" title="${p.name}（${p.habitat}·${p.role}） 血${st.maxHp} 攻${st.atk} 技能：${p.skillName}">
           ${deployed ? `<span class="bench-deployed-tag">上阵</span>` : ''}
-          <div class="bench-art">${ART.renderPlantArt(p)}</div>
+          <div class="bench-art">
+            <span class="bench-roman">${p.roman}</span>
+            ${ART.renderPlantArt(p)}
+            <span class="bench-role-pill">${p.role}</span>
+          </div>
           <div class="bench-name">${p.name}</div>
           <div class="bench-meta">${p.habitat} · ${'★'.repeat(o.stars)}</div>
         </div>
@@ -1450,24 +1481,37 @@
     const grid = document.getElementById('almanacGrid');
     grid.innerHTML = list.map((p) => {
       const o = state.owned[p.id];
+      const syn = DATA.SYNERGIES[p.habitat];
+      const st = DATA.getUnitStats(p, o ? o.stars : 1);
+      const dew = o ? DATA.getDewRateForOwned(p, o) : p.dewRate;
       return `
         <div class="tarot-codex-card rarity-${p.rarity}" data-detail="${p.id}">
           <div class="codex-crest">
-            <span>${p.roman} · NO.${p.no}</span>
-            <span class="rarity-pill ${p.rarity}">${p.rarity}</span>
+            <span>${p.roman} · <span class="codex-arcana-tag">${p.arcana}</span></span>
+            <span class="rarity-pill ${p.rarity}">${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}</span>
           </div>
           <div class="codex-art-frame">
+            <span class="tarot-corner-star tl">✦</span>
+            <span class="tarot-corner-star tr">✦</span>
             ${ART.renderPlantArt(p, { locked: !o })}
             ${!o ? `<div class="lock-overlay"><div class="lock-badge">${ART.icon('lock')}</div></div>` : ''}
+            <div class="art-overlay-pills">
+              <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
+              <span class="art-mini-pill">${p.role}</span>
+            </div>
           </div>
+          <div class="tarot-divider">✦</div>
           <div class="codex-foot">
             <div class="codex-row">
               <span class="codex-name">${o ? p.name : '未收录花契'}</span>
-              <span class="codex-stars">${o ? '★'.repeat(o.stars) : p.habitat}</span>
+              <span class="codex-stars">${o ? '★'.repeat(o.stars) : `NO.${p.no}`}</span>
             </div>
-            <div class="codex-row">
-              <span class="codex-en">${o ? p.en : 'LOCKED ARCANA'}</span>
-              <span style="font-size:10.5px;color:var(--gold);">${p.habitat}</span>
+            <div class="codex-en">${o ? p.en : 'LOCKED ARCANA'}</div>
+            <div class="codex-quote">“${p.flowerLanguage}”</div>
+            <div class="codex-stats-strip">
+              <span>血 <strong>${st.maxHp}</strong></span>
+              <span>攻 <strong>${st.atk}</strong></span>
+              <span><strong>${dew}</strong> 露/分</span>
             </div>
           </div>
         </div>

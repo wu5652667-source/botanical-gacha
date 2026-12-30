@@ -374,8 +374,9 @@ html, body {
 .stage-pill.locked { opacity: 0.45; }
 
 .chess-layout {
-  display: grid; grid-template-columns: 270px 1fr; gap: 18px; align-items: start;
+  display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 18px; align-items: start;
 }
+.chess-layout > * { min-width: 0; }
 .synergy-panel { padding: 18px; }
 .panel-head h3 { margin: 2px 0 14px; font-family: var(--font-serif); font-size: 17px; color: var(--gold-hi); }
 .synergy-list { display: flex; flex-direction: column; gap: 10px; }
@@ -403,7 +404,7 @@ html, body {
   font-size: 11.5px; line-height: 1.7; color: var(--faint);
 }
 
-.arena-panel { padding: 18px 20px 20px; }
+.arena-panel { padding: 18px 20px 20px; min-width: 0; overflow: hidden; }
 .arena-topbar {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   margin-bottom: 14px;
@@ -530,28 +531,43 @@ html, body {
 @keyframes skillPulse { 0%{opacity:0;transform:translate(-50%,-40%) scale(0.88)} 20%{opacity:1;transform:translate(-50%,-50%) scale(1.03)} 80%{opacity:1} 100%{opacity:0;transform:translate(-50%,-62%) scale(1)} }
 
 /* Bench */
-.bench-wrap { margin-top: 14px; }
+.bench-wrap { margin-top: 14px; min-width: 0; max-width: 100%; overflow: hidden; }
 .bench-head {
   display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
   font-size: 11.5px; color: var(--muted); margin-bottom: 10px;
 }
 .reward-preview { color: var(--gold); font-weight: 500; }
 .chess-bench {
-  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
+  display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px;
+  max-width: 100%; scrollbar-width: thin; scrollbar-color: rgba(232,201,135,0.38) transparent;
 }
+.chess-bench::-webkit-scrollbar { height: 6px; }
+.chess-bench::-webkit-scrollbar-thumb { background: rgba(232,201,135,0.35); border-radius: 999px; }
 .bench-card {
-  position: relative; flex: 0 0 90px; border-radius: 12px;
-  border: 1.5px solid var(--line); background: rgba(7, 24, 26, 0.9);
-  padding: 4px; cursor: pointer; transition: all 0.18s; text-align: center;
+  position: relative; flex: 0 0 96px; border-radius: 13px;
+  border: 1.5px solid var(--line); background: linear-gradient(170deg, rgba(16, 44, 42, 0.94), rgba(6, 20, 22, 0.98));
+  padding: 5px; cursor: pointer; transition: all 0.18s; text-align: center;
 }
+.bench-card.rarity-SSR { border-color: rgba(243,198,95,0.68); box-shadow: 0 0 14px -6px rgba(243,198,95,0.6); }
+.bench-card.rarity-SR { border-color: rgba(190,147,232,0.58); }
+.bench-card.rarity-R { border-color: rgba(124,184,221,0.48); }
 .bench-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.bench-card.selected { border-color: var(--gold); box-shadow: 0 0 20px -4px rgba(232, 201, 135, 0.8); transform: translateY(-4px); }
+.bench-card.selected { border-color: var(--gold); box-shadow: 0 0 22px -4px rgba(232, 201, 135, 0.85); transform: translateY(-4px); }
 .bench-card.deployed { opacity: 0.45; }
-.bench-art { width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; margin-bottom: 4px; }
-.bench-name { font-size: 11px; color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bench-art { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; margin-bottom: 4px; }
+.bench-roman {
+  position: absolute; top: 3px; left: 4px; font-family: var(--font-serif); font-size: 9px;
+  color: var(--gold-hi); background: rgba(5,16,18,0.72); padding: 0 4px; border-radius: 4px;
+}
+.bench-role-pill {
+  position: absolute; bottom: 3px; right: 3px; font-size: 8.5px;
+  padding: 1px 5px; border-radius: 999px; background: rgba(5,16,18,0.82); color: var(--gold);
+  border: 1px solid rgba(232,201,135,0.28);
+}
+.bench-name { font-family: var(--font-serif); font-size: 11.5px; color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bench-meta { font-size: 9.5px; color: var(--muted); }
 .bench-deployed-tag {
-  position: absolute; top: 6px; left: 6px; font-size: 9px;
+  position: absolute; top: 6px; right: 6px; z-index: 3; font-size: 9px;
   padding: 1px 5px; border-radius: 999px; background: var(--gold); color: #18261f; font-weight: 700;
 }
 
@@ -632,35 +648,83 @@ html, body {
   font-size: 12px; font-family: var(--font-sans);
 }
 
-.codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 18px; }
 .tarot-codex-card {
   position: relative; border-radius: 20px; overflow: hidden;
-  border: 1px solid rgba(232, 201, 135, 0.16);
-  background: linear-gradient(170deg, rgba(17, 46, 44, 0.88), rgba(7, 24, 26, 0.96));
-  padding: 10px 10px 12px; cursor: pointer;
+  border: 1px solid rgba(232, 201, 135, 0.22);
+  background: linear-gradient(170deg, rgba(17, 46, 44, 0.9), rgba(6, 20, 22, 0.98));
+  padding: 11px 11px 13px; cursor: pointer;
   display: flex; flex-direction: column; gap: 8px;
   transition: transform 0.24s var(--ease-tarot), border-color 0.24s, box-shadow 0.24s;
 }
 .tarot-codex-card::before {
   content: ""; position: absolute; inset: 5px; border-radius: 15px;
-  border: 1px solid rgba(232, 201, 135, 0.14); pointer-events: none; z-index: 2;
+  border: 1px solid rgba(232, 201, 135, 0.18); pointer-events: none; z-index: 2;
+}
+.tarot-codex-card.rarity-SSR::after,
+.tarot-codex-card.rarity-SR::after {
+  content: ""; position: absolute; inset: -40%; pointer-events: none; z-index: 3;
+  background: linear-gradient(118deg, transparent 42%, rgba(255, 245, 208, 0.16) 50%, transparent 58%);
+  animation: sheen 4.8s ease-in-out infinite;
 }
 .tarot-codex-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(232, 201, 135, 0.48);
-  box-shadow: 0 26px 44px -26px rgba(0,0,0,0.88), 0 0 38px -22px rgba(232,201,135,0.42);
+  border-color: rgba(232, 201, 135, 0.56);
+  box-shadow: 0 26px 44px -26px rgba(0,0,0,0.88), 0 0 38px -20px rgba(232,201,135,0.45);
 }
 .tarot-codex-card:hover .plant-artwork-img { transform: scale(1.045); }
-.tarot-codex-card.rarity-SSR { border-color: rgba(243,198,95,0.48); }
-.tarot-codex-card.rarity-SR { border-color: rgba(190,147,232,0.38); }
+.tarot-codex-card.rarity-SSR { border-color: rgba(243,198,95,0.58); box-shadow: 0 12px 32px -18px rgba(243,198,95,0.35); }
+.tarot-codex-card.rarity-SR { border-color: rgba(190,147,232,0.46); }
 
 .codex-crest {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 0 4px; font-family: var(--font-serif); font-size: 11px; color: var(--gold); letter-spacing: 0.1em;
+  padding: 0 5px; font-family: var(--font-serif); font-size: 10.5px; color: var(--gold); letter-spacing: 0.08em;
 }
+.codex-arcana-tag { font-size: 10px; color: var(--muted); font-family: var(--font-sans); }
 .codex-art-frame {
   position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 13px; overflow: hidden; background: #07191b;
+  border: 1px solid rgba(232, 201, 135, 0.22);
 }
+.codex-art-frame::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 16, 18, 0.78) 100%);
+  pointer-events: none;
+}
+.tarot-corner-star {
+  position: absolute; z-index: 4; font-size: 9px; color: rgba(248, 232, 191, 0.78);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85); pointer-events: none;
+}
+.tarot-corner-star.tl { top: 5px; left: 7px; }
+.tarot-corner-star.tr { top: 5px; right: 7px; }
+.art-overlay-pills {
+  position: absolute; left: 7px; right: 7px; bottom: 7px; z-index: 4;
+  display: flex; justify-content: space-between; align-items: center; gap: 4px; pointer-events: none;
+}
+.art-mini-pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 600;
+  background: rgba(6, 19, 21, 0.82); backdrop-filter: blur(6px);
+  border: 1px solid rgba(232, 201, 135, 0.34); color: var(--gold-hi);
+}
+.art-mini-pill .ui-ico { width: 11px; height: 11px; }
+.tarot-divider {
+  display: flex; align-items: center; gap: 6px; padding: 0 4px;
+  font-size: 9px; color: rgba(232, 201, 135, 0.55);
+}
+.tarot-divider::before, .tarot-divider::after {
+  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,201,135,0.32), transparent);
+}
+.codex-quote {
+  font-family: var(--font-serif); font-size: 11px; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.codex-stats-strip {
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  padding: 4px 7px; margin-top: 2px; border-radius: 9px;
+  background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.06);
+  font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.codex-stats-strip strong { color: var(--gold-hi); font-weight: 600; }
 .lock-overlay {
   position: absolute; inset: 0; display: grid; place-items: center;
   background: linear-gradient(180deg, rgba(8,22,24,0.35), rgba(5,17,19,0.86));
