@@ -1571,12 +1571,15 @@
     });
   }
 
-  // --- Plant Detail Modal (3D Tarot Tilt + Upgrade) ---
+  // --- Plant Detail Modal (True 360° WebGL 3D Botanical Sculpture + 2D Flash Card Toggle) ---
+  let detailViewMode = '3d'; // '3d' | '2d'
+
   function openDetailModal(plantId, fromGardenSlot = null) {
     const p = DATA.getPlantById(plantId);
     if (!p) return;
     const o = state.owned[plantId];
     const cfg = DATA.RARITY_CONFIG[p.rarity];
+    const syn = DATA.SYNERGIES[p.habitat];
     const stats = DATA.getUnitStats(p, o ? o.stars : 1);
     const upgradeCost = o ? getStarUpgradeCost(p, o.stars) : 0;
     const isPlanted = state.planted.includes(plantId);
@@ -1584,10 +1587,35 @@
 
     document.getElementById('detailContent').innerHTML = `
       <div class="tilt-stage">
-        <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
-          <div class="tilt-tarot-art volumetric-stage">${ART.render3DVolumetricPlant(p, { locked: !o })}</div>
+        ${detailViewMode === '3d' ? `
+          <div class="webgl-tarot-card rarity-${p.rarity}" style="background:${cfg.bg};border-color:${cfg.border};">
+            <div class="webgl-stage-inner">
+              <div class="webgl-sky-backdrop">
+                <img src="assets/plants/bg/${p.no}.svg" alt="" class="plant-artwork-img ${!o ? 'is-locked' : ''}" draggable="false" />
+              </div>
+              <canvas id="plant3dCanvas" class="plant-3d-canvas ${!o ? 'is-locked' : ''}"></canvas>
+              <span class="tarot-corner-star tl">✦</span>
+              <span class="tarot-corner-star tr">✦</span>
+              <div class="art-overlay-pills" style="z-index:6;">
+                <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
+                <span class="art-mini-pill">${p.role}</span>
+              </div>
+              ${!o ? `<div class="lock-overlay" style="z-index:7;"><div class="lock-badge">${ART.icon('lock')}</div></div>` : ''}
+            </div>
+          </div>
+        ` : `
+          <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
+            <div class="codex-card-surface" style="width:100%;height:100%;">${ART.render3DPlantWindow(p, { locked: !o })}</div>
+          </div>
+        `}
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <div class="detail-view-switcher">
+            <button class="view-mode-btn ${detailViewMode === '3d' ? 'active' : ''}" id="switchMode3d">3D 立体模型</button>
+            <button class="view-mode-btn ${detailViewMode === '2d' ? 'active' : ''}" id="switchMode2d">原画闪卡</button>
+          </div>
+          ${detailViewMode === '3d' ? `<button class="btn-ghost btn-sm" id="reset3dCamBtn" style="padding:4px 10px;font-size:11px;">↺ 复位</button>` : ''}
         </div>
-        <div class="tilt-drag-hint">✦ 按住卡面左右拖动（±75°）观察植物真实侧面立体结构</div>
+        <div class="tilt-drag-hint">${detailViewMode === '3d' ? '✦ 按住 360° 自由旋转 · 滚轮缩放观察立体枝叶' : '✦ 移动光标欣赏全息闪卡与分层景深'}</div>
       </div>
       <div>
         <div class="detail-roman">ARCANA ${p.roman} · ${p.arcana} · ${p.habitat}</div>
@@ -1619,51 +1647,29 @@
       </div>
     `;
 
-    const tilt = document.getElementById('tiltCardEl');
-    if (tilt) {
-      // Manual interactive 3D inspection only (no auto-orbit): hover tilts gently, drag rotates ±75° Y / ±40° X to view true botanical side profile
-      let dragging = false, startX = 0, startY = 0, baseRx = 0, baseRy = 0;
-      const applyAngles = (rx, ry, nx = 0.5, ny = 0.5) => {
-        const crx = Math.max(-40, Math.min(40, rx));
-        const cry = Math.max(-75, Math.min(75, ry));
-        tilt.style.setProperty('--rx', `${crx.toFixed(2)}deg`);
-        tilt.style.setProperty('--ry', `${cry.toFixed(2)}deg`);
-        tilt.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
-        tilt.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-        tilt.style.setProperty('--px', `${((cry / 75) * 16).toFixed(2)}px`);
-        tilt.style.setProperty('--py', `${((-crx / 40) * 12).toFixed(2)}px`);
-      };
+    document.getElementById('switchMode3d').addEventListener('click', () => {
+      if (detailViewMode === '3d') return;
+      detailViewMode = '3d';
+      AUDIO.playClick();
+      openDetailModal(p.id, fromGardenSlot);
+    });
+    document.getElementById('switchMode2d').addEventListener('click', () => {
+      if (detailViewMode === '2d') return;
+      detailViewMode = '2d';
+      AUDIO.playClick();
+      openDetailModal(p.id, fromGardenSlot);
+    });
 
-      tilt.addEventListener('pointerdown', (e) => {
-        dragging = true; startX = e.clientX; startY = e.clientY;
-        baseRx = parseFloat(tilt.style.getPropertyValue('--rx')) || 0;
-        baseRy = parseFloat(tilt.style.getPropertyValue('--ry')) || 0;
-        tilt.setPointerCapture && tilt.setPointerCapture(e.pointerId);
-      });
-      tilt.addEventListener('pointermove', (e) => {
-        const r = tilt.getBoundingClientRect();
-        const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-        if (dragging) {
-          applyAngles(baseRx - (e.clientY - startY) * 0.45, baseRy + (e.clientX - startX) * 0.55, nx, ny);
-        } else {
-          applyAngles(-(ny - 0.5) * 26, (nx - 0.5) * 34, nx, ny);
-        }
-      });
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        baseRx = parseFloat(tilt.style.getPropertyValue('--rx')) || 0;
-        baseRy = parseFloat(tilt.style.getPropertyValue('--ry')) || 0;
-      };
-      tilt.addEventListener('pointerup', endDrag);
-      tilt.addEventListener('pointercancel', endDrag);
-      tilt.addEventListener('mouseleave', () => {
-        if (dragging) return;
-        baseRx = 0; baseRy = 0;
-        applyAngles(0, 0, 0.5, 0.5);
-      });
+    const canvas3d = document.getElementById('plant3dCanvas');
+    if (canvas3d && window.BotanicalModel3D) {
+      // Show modal first so clientWidth/clientHeight are accurate on initial frame
+      document.getElementById('detailModal').classList.remove('hidden');
+      const viewer = window.BotanicalModel3D.mountViewer(canvas3d, p);
+      const rst = document.getElementById('reset3dCamBtn');
+      if (rst && viewer) rst.addEventListener('click', () => viewer.resetView());
     }
+    const tilt = document.getElementById('tiltCardEl');
+    if (tilt) bind3DTilt(tilt, 18);
 
     if (o) {
       const sBtn = document.getElementById('starUpBtn');
