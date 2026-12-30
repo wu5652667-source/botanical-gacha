@@ -1180,43 +1180,43 @@ html, body {
 }
 .vol-card-rim {
   position: absolute; inset: -11px; border-radius: 21px; pointer-events: none;
-  background: linear-gradient(135deg, #c69b58, #6b5028 50%, #e8c987);
-  opacity: 0.72;
+  background: linear-gradient(135deg, #d8b26a, #5c431f 48%, #f2d99b 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 200, 0.3);
 }
-.vol-rim-1 { transform: translateZ(-5px); }
-.vol-rim-2 { transform: translateZ(-10px); opacity: 0.45; }
 .vol-bg-plane {
   position: absolute; inset: 0; border-radius: 13px; overflow: hidden;
   transform: translateZ(0px);
-  box-shadow: inset 0 12px 30px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 12px 30px rgba(0, 0, 0, 0.62);
 }
 .vol-shadow-plane {
   position: absolute; inset: 0; pointer-events: none;
-  transform: translate3d(calc(var(--px, 0px) * -0.9), calc(8px - var(--py, 0px) * 0.7), 3px) scale(1);
-  filter: brightness(0) blur(8px); opacity: 0.54;
-  transition: transform 0.12s ease-out;
+  transform: translate3d(calc(var(--px, 0px) * -1.05), calc(7px - var(--py, 0px) * 0.8), 2px) scale(1);
+  filter: brightness(0) blur(7px); opacity: 0.56;
+  transition: transform 0.1s ease-out;
 }
 .vol-plant-stack {
   position: absolute; inset: 0; pointer-events: none;
   transform-style: preserve-3d;
-  animation: volFloatZ 4.4s ease-in-out infinite;
-}
-@keyframes volFloatZ {
-  0%, 100% { transform: translateZ(0px); }
-  50% { transform: translateZ(8px); }
 }
 .vol-slice {
   position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none;
+  backface-visibility: hidden;
+}
+.vol-bevel-rim {
+  filter: brightness(1.06) sepia(0.24) saturate(1.2) !important;
 }
 .vol-front-face {
-  filter: drop-shadow(0 0 10px rgba(248, 232, 191, 0.28));
+  filter: drop-shadow(0 0 7px rgba(248, 232, 191, 0.24));
 }
 .vol-fg-crest {
   position: absolute; inset: 0; pointer-events: none; z-index: 7;
-  transform: translateZ(52px);
+  transform: translateZ(40px);
+}
+.tilt-controls-row {
+  display: flex; align-items: center; gap: 10px;
 }
 .tilt-drag-hint {
-  font-size: 11px; color: var(--faint); letter-spacing: 0.08em;
+  font-size: 11px; color: var(--faint); letter-spacing: 0.06em;
 }
 .detail-roman { font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 4px; }
 .detail-en { margin: 2px 0 12px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }

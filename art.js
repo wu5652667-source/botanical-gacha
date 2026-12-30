@@ -144,7 +144,7 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // Volumetric XYZ 3D sculpted relief for the Detail Modal (multi-slice Z-extrusion + thick gold card rim)
+  // High-density seamless XYZ volumetric 3D relief for Detail Modal (15 tight 2px Z-slices + tapered bevel + gold card edge)
   function render3DVolumetricPlant(plant, opts = {}) {
     if (!plant) return '';
     const locked = !!opts.locked;
@@ -156,25 +156,31 @@ window.BotanicalArt = (function () {
     const lockCls = locked ? 'is-locked' : '';
     const alt = locked ? '未收录植物' : plant.name;
 
-    // 7 stacked Z-slices creating genuine sculptural X/Y/Z plant thickness when rotated
-    const slices = [
-      { z: 10, b: 0.36, o: 0.88 },
-      { z: 16, b: 0.46, o: 0.90 },
-      { z: 22, b: 0.58, o: 0.92 },
-      { z: 28, b: 0.70, o: 0.94 },
-      { z: 34, b: 0.82, o: 0.96 },
-      { z: 40, b: 0.92, o: 0.98 }
-    ];
+    // 14 tight 2px extrusion slices (z = 6..32px) with sculpted bevel scale & smooth shadow-to-highlight lighting
+    const depthSlices = [];
+    const total = 14;
+    for (let i = 0; i < total; i++) {
+      const t = i / (total - 1); // 0 (back) -> 1 (near front)
+      const z = 6 + i * 2;
+      // Subtle rounded bevel profile: slightly narrower at base, full body in middle, gentle chamfer at top
+      const sc = (0.988 + Math.sin(t * Math.PI) * 0.016).toFixed(4);
+      const br = (0.28 + t * 0.68).toFixed(2);
+      const sat = (1.12 + (1 - t) * 0.16).toFixed(2);
+      const isRim = i === total - 1;
+      depthSlices.push(`
+        <div class="vol-slice ${isRim ? 'vol-bevel-rim' : ''}" style="transform:translateZ(${z}px) scale(${sc});filter:brightness(${br}) saturate(${sat});">
+          <img src="${fgSrc}" alt="" class="plant-cutout-img ${lockCls}" draggable="false" />
+        </div>
+      `);
+    }
 
-    const sliceMarkup = slices.map((s) => `
-      <div class="vol-slice" style="transform:translateZ(${s.z}px);filter:brightness(${s.b}) saturate(1.18);opacity:${s.o};">
-        <img src="${fgSrc}" alt="" class="plant-cutout-img ${lockCls}" draggable="false" />
-      </div>
+    // 5 tight solid brass-gold edge layers for physical tarot card thickness
+    const cardEdges = [-2, -4, -6, -8, -10].map((z, idx) => `
+      <div class="vol-card-rim" style="transform:translateZ(${z}px);opacity:${(0.86 - idx * 0.11).toFixed(2)};"></div>
     `).join('');
 
     return `
-      <div class="vol-card-rim vol-rim-1"></div>
-      <div class="vol-card-rim vol-rim-2"></div>
+      ${cardEdges}
       <div class="vol-bg-plane">
         <img src="${bgSrc}" alt="" class="plant-artwork-img ${lockCls}" draggable="false" />
       </div>
@@ -182,8 +188,8 @@ window.BotanicalArt = (function () {
         <img src="${fgSrc}" alt="" class="plant-cutout-img" draggable="false" />
       </div>
       <div class="vol-plant-stack">
-        ${sliceMarkup}
-        <div class="vol-slice vol-front-face" style="transform:translateZ(46px);">
+        ${depthSlices.join('')}
+        <div class="vol-slice vol-front-face" style="transform:translateZ(34px);">
           <img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" draggable="false" />
         </div>
       </div>
@@ -198,9 +204,9 @@ window.BotanicalArt = (function () {
         ` : ''}
       </div>
       ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
-      ${isFlash ? `<div class="holo-foil" style="transform:translateZ(54px);"></div>` : ''}
-      ${isSSR ? `<div class="holo-sparkles" style="transform:translateZ(56px);"></div>` : ''}
-      <div class="card-glare" style="transform:translateZ(58px);"></div>
+      ${isFlash ? `<div class="holo-foil" style="transform:translateZ(42px);"></div>` : ''}
+      ${isSSR ? `<div class="holo-sparkles" style="transform:translateZ(44px);"></div>` : ''}
+      <div class="card-glare" style="transform:translateZ(46px);"></div>
     `;
   }
 
