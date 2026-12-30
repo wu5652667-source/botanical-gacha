@@ -23,9 +23,9 @@
       pendingDew: [6, 4, 0, 0, 0, 0],
       waterCooldownUntil: 0,
       pity: {
-        limited_moon: { sr: 0, ssr: 0, guaranteedSSR: false, guaranteedSR: false },
-        standard_seasons: { sr: 0, ssr: 0, guaranteedSSR: false, guaranteedSR: false },
-        sprout_pollen: { sr: 0, ssr: 0, guaranteedSSR: false, guaranteedSR: false }
+        limited_moon: { sr: 0, ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false },
+        standard_seasons: { sr: 0, ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false },
+        sprout_pollen: { sr: 0, ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false }
       },
       // Auto-chess progression & saved board placement
       selectedStageId: 1,
@@ -276,10 +276,10 @@
     });
 
     const banner = getActiveBanner();
-    const pity = state.pity[banner.id] || { sr: 0, ssr: 0, guaranteedSSR: false };
-    const displayPlant = banner.featuredSSR.length
-      ? DATA.getPlantById(banner.featuredSSR[0])
-      : (DATA.getPlantById(state.featuredPlantId) || DATA.getPlantById('moon_epiphyllum'));
+    const pity = state.pity[banner.id] || { sr: 0, ssr: 0, ur: 0, guaranteedUR: false, guaranteedSSR: false };
+    const displayPlant = (banner.featuredUR && banner.featuredUR.length)
+      ? DATA.getPlantById(banner.featuredUR[0])
+      : (banner.featuredSSR.length ? DATA.getPlantById(banner.featuredSSR[0]) : (DATA.getPlantById(state.featuredPlantId) || DATA.getPlantById('moon_epiphyllum')));
 
     const useT1 = banner.ticketAllowed && state.sunTickets >= 1;
     const useT10 = banner.ticketAllowed && state.sunTickets >= 10;
@@ -287,13 +287,13 @@
     const cost1Text = useT1 ? '星契 ×1' : `${unitLabel} ×${banner.costSingle}`;
     const cost10Text = useT10 ? '星契 ×10' : `${unitLabel} ×${banner.costTen}`;
 
-    const upPlants = [...banner.featuredSSR, ...banner.featuredSR].map((id) => DATA.getPlantById(id)).filter(Boolean);
+    const upPlants = [...(banner.featuredUR || []), ...banner.featuredSSR, ...banner.featuredSR].map((id) => DATA.getPlantById(id)).filter(Boolean);
 
     document.getElementById('summonStage').innerHTML = `
       <div>
         <p class="eyebrow">${banner.tag} · CELESTIAL TAROT</p>
         <h2 class="hero-title">${banner.name} · <em>月下占卜</em></h2>
-        <p class="hero-sub">${banner.subtitle}${pity.guaranteedSSR && banner.id === 'limited_moon' ? ' · 下次 SSR 必中 UP！' : ''}</p>
+        <p class="hero-sub">${banner.subtitle}${pity.guaranteedUR && banner.id === 'limited_moon' ? ' · 下次 UR 必中 UP！' : (pity.guaranteedSSR && banner.id === 'limited_moon' ? ' · 下次 SSR 必中 UP！' : '')}</p>
         <p class="hero-desc">${banner.description}</p>
 
         ${upPlants.length ? `
@@ -307,17 +307,17 @@
           </div>
         ` : ''}
 
-        ${banner.pitySSR > 0 ? `
+        ${banner.pityUR > 0 ? `
           <div class="pity-card">
             <div class="pity-row">
-              <span class="pity-label">SR 珍蕊保底</span>
-              <div class="pity-bar"><div class="pity-fill sr" style="width:${Math.min(100, (pity.sr / banner.pitySR) * 100)}%"></div></div>
-              <span class="pity-num">${pity.sr}/${banner.pitySR}</span>
+              <span class="pity-label">SSR 神木保底</span>
+              <div class="pity-bar"><div class="pity-fill ssr" style="width:${Math.min(100, ((pity.ssr || 0) / banner.pitySSR) * 100)}%"></div></div>
+              <span class="pity-num">${pity.ssr || 0}/${banner.pitySSR}</span>
             </div>
             <div class="pity-row">
-              <span class="pity-label">SSR 神木保底</span>
-              <div class="pity-bar"><div class="pity-fill ssr" style="width:${Math.min(100, (pity.ssr / banner.pitySSR) * 100)}%"></div></div>
-              <span class="pity-num">${pity.ssr}/${banner.pitySSR}</span>
+              <span class="pity-label">UR 星穹保底</span>
+              <div class="pity-bar"><div class="pity-fill ur" style="width:${Math.min(100, ((pity.ur || 0) / banner.pityUR) * 100)}%"></div></div>
+              <span class="pity-num">${pity.ur || 0}/${banner.pityUR}</span>
             </div>
           </div>
         ` : ''}
@@ -399,16 +399,22 @@
 
   function rollSinglePlant(banner, forceMinSR = false) {
     const pity = state.pity[banner.id];
+    pity.ur = pity.ur || 0;
+    pity.ssr = pity.ssr || 0;
+    pity.sr = pity.sr || 0;
     let rarity = 'N';
 
-    if (banner.pitySSR > 0 && pity.ssr >= banner.pitySSR - 1) {
-      rarity = 'SSR';
+    if (banner.pityUR > 0 && pity.ur >= banner.pityUR - 1) {
+      rarity = 'UR';
+    } else if (banner.pitySSR > 0 && pity.ssr >= banner.pitySSR - 1) {
+      rarity = Math.random() < 0.14 ? 'UR' : 'SSR';
     } else if (banner.pitySR > 0 && pity.sr >= banner.pitySR - 1) {
-      rarity = Math.random() < 0.08 ? 'SSR' : 'SR';
+      const r2 = Math.random();
+      rarity = r2 < 0.02 ? 'UR' : r2 < 0.09 ? 'SSR' : 'SR';
     } else {
       const r = Math.random();
       let acc = 0;
-      for (const code of ['SSR', 'SR', 'R', 'N']) {
+      for (const code of ['UR', 'SSR', 'SR', 'R', 'N']) {
         acc += banner.rates[code] || 0;
         if (r < acc) { rarity = code; break; }
       }
@@ -417,7 +423,17 @@
 
     let plant = null;
     let isUpHit = false;
-    if (banner.id === 'limited_moon' && rarity === 'SSR') {
+    if (banner.id === 'limited_moon' && rarity === 'UR' && banner.featuredUR.length) {
+      if (pity.guaranteedUR || Math.random() < 0.5) {
+        plant = DATA.getPlantById(pickRandom(banner.featuredUR));
+        pity.guaranteedUR = false;
+        isUpHit = true;
+      } else {
+        const off = DATA.getPlantsByRarity('UR').filter((p) => !banner.featuredUR.includes(p.id));
+        plant = pickRandom(off.length ? off : DATA.getPlantsByRarity('UR'));
+        pity.guaranteedUR = true;
+      }
+    } else if (banner.id === 'limited_moon' && rarity === 'SSR' && banner.featuredSSR.length) {
       if (pity.guaranteedSSR || Math.random() < 0.5) {
         plant = DATA.getPlantById(pickRandom(banner.featuredSSR));
         pity.guaranteedSSR = false;
@@ -427,7 +443,7 @@
         plant = pickRandom(off.length ? off : DATA.getPlantsByRarity('SSR'));
         pity.guaranteedSSR = true;
       }
-    } else if (banner.id === 'limited_moon' && rarity === 'SR') {
+    } else if (banner.id === 'limited_moon' && rarity === 'SR' && banner.featuredSR.length) {
       if (Math.random() < 0.5) {
         plant = DATA.getPlantById(pickRandom(banner.featuredSR));
         isUpHit = true;
@@ -438,10 +454,11 @@
       plant = pickRandom(DATA.getPlantsByRarity(rarity));
     }
 
-    if (banner.pitySSR > 0) {
-      if (rarity === 'SSR') { pity.ssr = 0; pity.sr = 0; }
-      else if (rarity === 'SR') { pity.ssr += 1; pity.sr = 0; }
-      else { pity.ssr += 1; pity.sr += 1; }
+    if (banner.pityUR > 0) {
+      if (rarity === 'UR') { pity.ur = 0; pity.ssr = 0; pity.sr = 0; }
+      else if (rarity === 'SSR') { pity.ur += 1; pity.ssr = 0; pity.sr = 0; }
+      else if (rarity === 'SR') { pity.ur += 1; pity.ssr += 1; pity.sr = 0; }
+      else { pity.ur += 1; pity.ssr += 1; pity.sr += 1; }
     }
 
     const isNew = !state.owned[plant.id];
@@ -493,7 +510,7 @@
 
     const results = [];
     for (let i = 0; i < count; i++) {
-      const needSR = isTen && i === count - 1 && banner.pitySSR > 0 && !results.some((r) => r.plant.rarity === 'SR' || r.plant.rarity === 'SSR');
+      const needSR = isTen && i === count - 1 && banner.pityUR > 0 && !results.some((r) => ['SR', 'SSR', 'UR'].includes(r.plant.rarity));
       results.push(rollSinglePlant(banner, needSR));
     }
 
@@ -530,7 +547,8 @@
     const cfg = DATA.RARITY_CONFIG[highest];
 
     overlay.className = 'draw-overlay';
-    if (highest === 'SSR') overlay.classList.add('has-ssr');
+    if (highest === 'UR') overlay.classList.add('has-ur');
+    else if (highest === 'SSR') overlay.classList.add('has-ssr');
     else if (highest === 'SR') overlay.classList.add('has-sr');
 
     document.getElementById('magicCircleMount').innerHTML = ART.renderMagicCircleSVG(cfg.color);
@@ -541,6 +559,7 @@
     `).join('');
 
     document.getElementById('ritualHint').textContent =
+      highest === 'UR' ? '✦ 虹彩星穹降临 · 传说级大阿卡纳苏醒！' :
       highest === 'SSR' ? '✦ 金色星轨降临 · 塔罗回应了神木的呼唤！' :
       highest === 'SR' ? '✦ 紫罗兰星辉凝聚 · 珍蕊牌面正在苏醒' :
       '✦ 星阵凝聚中 · 轻触牌阵启封命运';
@@ -563,13 +582,13 @@
     document.getElementById('ritualPhase').classList.add('opening');
     AUDIO.playSeedOpen(highest);
 
-    if (highest === 'SSR' || highest === 'SR') {
+    if (highest === 'UR' || highest === 'SSR' || highest === 'SR') {
       const flash = document.getElementById('ssrFlash');
       flash.classList.remove('fire');
       void flash.offsetWidth;
       flash.classList.add('fire');
     }
-    burstParticles(window.innerWidth / 2, window.innerHeight / 2, color, highest === 'SSR' ? 88 : 48);
+    burstParticles(window.innerWidth / 2, window.innerHeight / 2, color, highest === 'UR' ? 115 : highest === 'SSR' ? 88 : 48);
 
     revealTimers.push(setTimeout(() => {
       document.getElementById('ritualPhase').classList.add('hidden');
@@ -646,10 +665,10 @@
     AUDIO.playCardFlip(p.rarity);
 
     const rect = cardEl.getBoundingClientRect();
-    if (p.rarity === 'SSR' || p.rarity === 'SR') {
-      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, DATA.RARITY_CONFIG[p.rarity].color, p.rarity === 'SSR' ? 50 : 28);
+    if (p.rarity === 'UR' || p.rarity === 'SSR' || p.rarity === 'SR') {
+      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, DATA.RARITY_CONFIG[p.rarity].color, p.rarity === 'UR' ? 75 : p.rarity === 'SSR' ? 50 : 28);
     }
-    if (allowSplash && (p.rarity === 'SSR' || (p.rarity === 'SR' && res.isNew))) {
+    if (allowSplash && (p.rarity === 'UR' || p.rarity === 'SSR' || (p.rarity === 'SR' && res.isNew))) {
       enqueueSplash(p);
     }
   }
@@ -663,7 +682,7 @@
       revealTimers.push(setTimeout(() => {
         flipRevealCard(Number(card.dataset.idx), card, false);
         if (order === unflipped.length - 1) {
-          const hits = lastPullResults.filter((r) => r.plant.rarity === 'SSR' || (r.plant.rarity === 'SR' && r.isNew))
+          const hits = lastPullResults.filter((r) => r.plant.rarity === 'UR' || r.plant.rarity === 'SSR' || (r.plant.rarity === 'SR' && r.isNew))
             .sort((a, b) => DATA.RARITY_ORDER.indexOf(a.plant.rarity) - DATA.RARITY_ORDER.indexOf(b.plant.rarity));
           if (hits.length) revealTimers.push(setTimeout(() => enqueueSplash(hits[0].plant), 380));
         }
@@ -868,7 +887,7 @@
 
   function renderChessBench() {
     const bench = document.getElementById('chessBench');
-    const rarityRank = { SSR: 4, SR: 3, R: 2, N: 1 };
+    const rarityRank = { UR: 5, SSR: 4, SR: 3, R: 2, N: 1 };
     const ownedIds = Object.keys(state.owned).sort((a, b) => {
       const pa = DATA.getPlantById(a), pb = DATA.getPlantById(b);
       return (rarityRank[pb.rarity] - rarityRank[pa.rarity]) || (state.owned[b].stars - state.owned[a].stars);
@@ -974,7 +993,7 @@
   function autoDeployBestSquad() {
     if (battleRunning) return;
     const stage = getActiveStage();
-    const rScore = { SSR: 400, SR: 260, R: 160, N: 90 };
+    const rScore = { UR: 560, SSR: 400, SR: 260, R: 160, N: 90 };
     const candidates = Object.keys(state.owned).map((pid) => {
       const p = DATA.getPlantById(pid);
       const o = state.owned[pid];
@@ -1571,15 +1590,12 @@
     });
   }
 
-  // --- Plant Detail Modal (True 360° WebGL 3D Botanical Sculpture + 2D Flash Card Toggle) ---
-  let detailViewMode = '3d'; // '3d' | '2d'
-
+  // --- Plant Detail Modal (2D Layered Parallax & Holographic Flash Tarot Card) ---
   function openDetailModal(plantId, fromGardenSlot = null) {
     const p = DATA.getPlantById(plantId);
     if (!p) return;
     const o = state.owned[plantId];
     const cfg = DATA.RARITY_CONFIG[p.rarity];
-    const syn = DATA.SYNERGIES[p.habitat];
     const stats = DATA.getUnitStats(p, o ? o.stars : 1);
     const upgradeCost = o ? getStarUpgradeCost(p, o.stars) : 0;
     const isPlanted = state.planted.includes(plantId);
@@ -1587,35 +1603,10 @@
 
     document.getElementById('detailContent').innerHTML = `
       <div class="tilt-stage">
-        ${detailViewMode === '3d' ? `
-          <div class="webgl-tarot-card rarity-${p.rarity}" style="background:${cfg.bg};border-color:${cfg.border};">
-            <div class="webgl-stage-inner">
-              <div class="webgl-sky-backdrop">
-                <img src="assets/plants/bg/${p.no}.svg" alt="" class="plant-artwork-img ${!o ? 'is-locked' : ''}" draggable="false" />
-              </div>
-              <canvas id="plant3dCanvas" class="plant-3d-canvas ${!o ? 'is-locked' : ''}"></canvas>
-              <span class="tarot-corner-star tl">✦</span>
-              <span class="tarot-corner-star tr">✦</span>
-              <div class="art-overlay-pills" style="z-index:6;">
-                <span class="art-mini-pill" style="color:${syn.color}">${ART.icon(syn.icon)}${p.habitat}</span>
-                <span class="art-mini-pill">${p.role}</span>
-              </div>
-              ${!o ? `<div class="lock-overlay" style="z-index:7;"><div class="lock-badge">${ART.icon('lock')}</div></div>` : ''}
-            </div>
-          </div>
-        ` : `
-          <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
-            <div class="codex-card-surface" style="width:100%;height:100%;">${ART.render3DPlantWindow(p, { locked: !o })}</div>
-          </div>
-        `}
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
-          <div class="detail-view-switcher">
-            <button class="view-mode-btn ${detailViewMode === '3d' ? 'active' : ''}" id="switchMode3d">3D 立体模型</button>
-            <button class="view-mode-btn ${detailViewMode === '2d' ? 'active' : ''}" id="switchMode2d">原画闪卡</button>
-          </div>
-          ${detailViewMode === '3d' ? `<button class="btn-ghost btn-sm" id="reset3dCamBtn" style="padding:4px 10px;font-size:11px;">↺ 复位</button>` : ''}
+        <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
+          <div class="codex-card-surface" style="width:100%;height:100%;">${ART.render3DPlantWindow(p, { locked: !o })}</div>
         </div>
-        <div class="tilt-drag-hint">${detailViewMode === '3d' ? '✦ 按住 360° 自由旋转 · 滚轮缩放观察立体枝叶' : '✦ 移动光标欣赏全息闪卡与分层景深'}</div>
+        <div class="tilt-drag-hint">✦ 移动光标欣赏分层景深与 ${p.rarity === 'UR' ? 'UR 七彩棱镜闪卡' : p.rarity === 'SSR' ? 'SSR 鎏金星砂闪卡' : p.rarity === 'SR' ? 'SR 紫晶丝绸闪卡' : '塔罗卡面'}</div>
       </div>
       <div>
         <div class="detail-roman">ARCANA ${p.roman} · ${p.arcana} · ${p.habitat}</div>
@@ -1647,27 +1638,6 @@
       </div>
     `;
 
-    document.getElementById('switchMode3d').addEventListener('click', () => {
-      if (detailViewMode === '3d') return;
-      detailViewMode = '3d';
-      AUDIO.playClick();
-      openDetailModal(p.id, fromGardenSlot);
-    });
-    document.getElementById('switchMode2d').addEventListener('click', () => {
-      if (detailViewMode === '2d') return;
-      detailViewMode = '2d';
-      AUDIO.playClick();
-      openDetailModal(p.id, fromGardenSlot);
-    });
-
-    const canvas3d = document.getElementById('plant3dCanvas');
-    if (canvas3d && window.BotanicalModel3D) {
-      // Show modal first so clientWidth/clientHeight are accurate on initial frame
-      document.getElementById('detailModal').classList.remove('hidden');
-      const viewer = window.BotanicalModel3D.mountViewer(canvas3d, p);
-      const rst = document.getElementById('reset3dCamBtn');
-      if (rst && viewer) rst.addEventListener('click', () => viewer.resetView());
-    }
     const tilt = document.getElementById('tiltCardEl');
     if (tilt) bind3DTilt(tilt, 18);
 
@@ -1823,7 +1793,7 @@
     `).join('');
     document.getElementById('ratesModalContent').innerHTML = `
       <table class="rates-table"><thead><tr><th>稀有度</th><th>基础概率</th><th>包含植物</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="rates-note">${banner.pitySSR > 0 ? '十连必出 SR 珍蕊以上；最多 40 抽必出 SSR 神木；限定池享 50/50 UP 保护，歪一次下次必中当期 UP。' : '花粉池用于快速扩充与升星基础植物。'}</div>
+      <div class="rates-note">${banner.pityUR > 0 ? '十连必出 SR 珍蕊以上；最多 40 抽必出 SSR 神木以上；最多 80 抽必出 UR 星穹；限定池享 50/50 UP 保护，歪一次下次必中当期 UP。' : '花粉池用于快速扩充与升星基础植物。'}</div>
     `;
     document.getElementById('ratesModal').classList.remove('hidden');
   }

@@ -51,13 +51,14 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // Multi-layer 3D shadowbox window using true separated sky background + transparent plant cutout + SSR/SR holo foil
+  // Multi-layer parallax Tarot card window with distinct SR / SSR / UR holographic flash foil effects
   function render3DPlantWindow(plant, opts = {}) {
     if (!plant) return '';
     const locked = !!opts.locked;
     const syn = window.BOTANICAL_DATA && window.BOTANICAL_DATA.SYNERGIES[plant.habitat];
-    const isFlash = !locked && (plant.rarity === 'SSR' || plant.rarity === 'SR');
+    const isUR = !locked && plant.rarity === 'UR';
     const isSSR = !locked && plant.rarity === 'SSR';
+    const isSR = !locked && plant.rarity === 'SR';
     const showPills = opts.showPills !== false;
     const bgSrc = `assets/plants/bg/${plant.no}.svg`;
     const fgSrc = `assets/plants/fg/${plant.no}.svg`;
@@ -81,8 +82,9 @@ window.BotanicalArt = (function () {
         ` : ''}
       </div>
       ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
-      ${isFlash ? `<div class="holo-foil"></div>` : ''}
-      ${isSSR ? `<div class="holo-sparkles"></div>` : ''}
+      ${isSR ? `<div class="holo-foil foil-sr"></div>` : ''}
+      ${isSSR ? `<div class="holo-foil foil-ssr"></div><div class="holo-sparkles sparkles-gold"></div>` : ''}
+      ${isUR ? `<div class="holo-foil foil-ur"></div><div class="holo-prism-beam"></div><div class="holo-sparkles sparkles-prism"></div>` : ''}
       <div class="card-glare"></div>
     `;
   }
@@ -337,7 +339,6 @@ window.BotanicalArt = (function () {
     renderPlantArt,
     renderPlantSVG,
     render3DPlantWindow,
-    render3DVolumetricPlant,
     renderTarotBackSVG,
     renderMagicCircleSVG
   };

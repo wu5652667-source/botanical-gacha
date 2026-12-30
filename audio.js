@@ -60,7 +60,12 @@ window.BotanicalAudio = (function () {
     });
   }
   function playSeedOpen(rarity) {
-    if (rarity === 'SSR') {
+    if (rarity === 'UR') {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) => {
+        tone(f, 0.95, 'triangle', 0.085, i * 0.062);
+        tone(f * 1.5, 0.55, 'sine', 0.032, i * 0.062 + 0.04);
+      });
+    } else if (rarity === 'SSR') {
       [440, 554.37, 659.25, 880, 1108.73, 1318.5].forEach((f, i) => {
         tone(f, 0.85, 'triangle', 0.085, i * 0.068);
         tone(f * 2, 0.45, 'sine', 0.035, i * 0.068 + 0.04);
@@ -79,7 +84,9 @@ window.BotanicalAudio = (function () {
   }
   function playCardFlip(rarity) {
     tone(290, 0.09, 'triangle', 0.04, 0, 590);
-    if (rarity === 'SSR') {
+    if (rarity === 'UR') {
+      [659.25, 880, 1174.66, 1567.98, 2093.0].forEach((f, i) => tone(f, 0.78, 'sine', 0.07, 0.03 + i * 0.05));
+    } else if (rarity === 'SSR') {
       [587.33, 783.99, 1046.5, 1567.98].forEach((f, i) => tone(f, 0.65, 'sine', 0.065, 0.04 + i * 0.055));
     } else if (rarity === 'SR') {
       [523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.4, 'triangle', 0.055, 0.04 + i * 0.05));

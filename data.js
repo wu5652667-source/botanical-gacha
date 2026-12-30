@@ -2,26 +2,39 @@
 // 20 官方矢量植物插画 (assets/plants/001.svg ~ 020.svg) + 塔罗牌序 + 五大植物羁绊 + 3 大单机关卡
 
 window.BOTANICAL_DATA = (function () {
-  const RARITY_ORDER = ['SSR', 'SR', 'R', 'N'];
+  const RARITY_ORDER = ['UR', 'SSR', 'SR', 'R', 'N'];
 
   const RARITY_CONFIG = {
+    UR: {
+      label: '星穹',
+      code: 'UR',
+      rate: 0.012,
+      color: '#ffdf85',
+      accent: '#7df5e0',
+      border: 'rgba(255, 224, 145, 0.96)',
+      glow: 'rgba(255, 206, 112, 0.85)',
+      bg: 'linear-gradient(155deg, rgba(66, 42, 72, 0.94), rgba(14, 42, 46, 0.96), rgba(54, 44, 20, 0.95))',
+      pollenValue: 220,
+      starCostBase: 165,
+      badgeText: '星穹 · 传说阿卡纳'
+    },
     SSR: {
       label: '神木',
       code: 'SSR',
-      rate: 0.04,
+      rate: 0.048,
       color: '#f3c65f',
       accent: '#f8e09b',
       border: 'rgba(245, 204, 112, 0.9)',
       glow: 'rgba(243, 198, 95, 0.72)',
       bg: 'linear-gradient(155deg, rgba(64, 50, 24, 0.92), rgba(14, 28, 28, 0.96))',
-      pollenValue: 120,
-      starCostBase: 110,
+      pollenValue: 110,
+      starCostBase: 105,
       badgeText: '神木 · 大阿卡纳'
     },
     SR: {
       label: '珍蕊',
       code: 'SR',
-      rate: 0.15,
+      rate: 0.14,
       color: '#be93e8',
       accent: '#d8bdf5',
       border: 'rgba(190, 147, 232, 0.78)',
@@ -34,7 +47,7 @@ window.BOTANICAL_DATA = (function () {
     R: {
       label: '灵叶',
       code: 'R',
-      rate: 0.31,
+      rate: 0.30,
       color: '#7cb8dd',
       accent: '#b6dff7',
       border: 'rgba(124, 184, 221, 0.65)',
@@ -126,6 +139,7 @@ window.BOTANICAL_DATA = (function () {
   const HABITATS = Object.keys(SYNERGIES);
 
   const RARITY_COMBAT = {
+    UR:  { hp: 660, atk: 92, def: 26, speed: 1.12, crit: 0.20 },
     SSR: { hp: 560, atk: 76, def: 22, speed: 1.06, crit: 0.16 },
     SR:  { hp: 440, atk: 58, def: 16, speed: 1.00, crit: 0.12 },
     R:   { hp: 355, atk: 45, def: 12, speed: 0.94, crit: 0.08 },
@@ -275,15 +289,15 @@ window.BOTANICAL_DATA = (function () {
       skillName: '紫雾星雨', skillType: 'aoe', skillMult: 1.58, isLimited: false
     },
 
-    // === SSR · 神木 (5) ===
+    // === UR · 星穹 & SSR · 神木 ===
     {
       id: 'moon_epiphyllum', no: '016', roman: 'XVI', arcana: '月下瞬华',
-      name: '月下昙', en: 'Queen of the Night', rarity: 'SSR', habitat: '幽夜', season: '夏',
+      name: '月下昙', en: 'Queen of the Night', rarity: 'UR', habitat: '幽夜', season: '夏',
       image: 'assets/plants/016.svg',
       flowerLanguage: '一生只为一夜盛放',
       description: '只在满月升至正中时倾尽光华舒展雪白花瓣，黎明前便悄然合拢，将永恒锁入梦境。',
-      dewRate: 30, role: '灵绽', roleType: 'mage', range: 3, hpMod: 1.04, atkMod: 1.24,
-      skillName: '月蚀星穹', skillType: 'aoe', skillMult: 1.82, isLimited: true
+      dewRate: 42, role: '灵绽', roleType: 'mage', range: 3, hpMod: 1.06, atkMod: 1.26,
+      skillName: '月蚀星穹', skillType: 'aoe', skillMult: 1.9, isLimited: true
     },
     {
       id: 'gilded_ginkgo', no: '017', roman: 'XVII', arcana: '鎏金年轮',
@@ -314,12 +328,12 @@ window.BOTANICAL_DATA = (function () {
     },
     {
       id: 'world_tree', no: '020', roman: 'XX', arcana: '万木之始',
-      name: '世界树幼苗', en: 'World Tree Sapling', rarity: 'SSR', habitat: '林冠', season: '四季',
+      name: '世界树幼苗', en: 'World Tree Sapling', rarity: 'UR', habitat: '林冠', season: '四季',
       image: 'assets/plants/020.svg',
       flowerLanguage: '所有森林与命运的起点',
       description: '枝梢环绕着微缩的金色星环，每一片新叶都在低语着整个森屿花契的古老预言。',
-      dewRate: 34, role: '守御', roleType: 'tank', range: 1, hpMod: 1.42, atkMod: 1.08,
-      skillName: '星环庇佑', skillType: 'shield', skillMult: 2.05, isLimited: false
+      dewRate: 45, role: '守御', roleType: 'tank', range: 1, hpMod: 1.46, atkMod: 1.1,
+      skillName: '星环庇佑', skillType: 'shield', skillMult: 2.15, isLimited: false
     },
 
     // === 扩展新植物 (021 ~ 028) ===
@@ -450,40 +464,44 @@ window.BOTANICAL_DATA = (function () {
     }
   ];
 
-  // 两大塔罗卡池
+  // 塔罗卡池（支持 UR 星穹 80抽大保底 + SSR 神木 40抽小保底）
   const BANNERS = [
     {
       id: 'limited_moon',
       name: '星月秘仪',
-      subtitle: '限定塔罗 UP · 幽夜神木',
-      description: '神木 SSR「月下昙」「幽灵兰」与珍蕊 SR「星辉玫瑰」概率大幅提升！触发金光时 50% 概率为当期 UP，若未中则下次必得。',
+      subtitle: '限定塔罗 UP · 星穹月昙',
+      description: '星穹 UR「月下昙」与神木 SSR「幽灵兰」「琉璃星蕨」概率大幅提升！触发虹光/金光时 50% 概率为当期 UP，若未中则下次必得。',
       costSingle: 100,
       costTen: 900,
       currency: 'dew',
       ticketAllowed: true,
-      featuredSSR: ['moon_epiphyllum', 'ghost_orchid', 'astral_fern'],
+      featuredUR: ['moon_epiphyllum'],
+      featuredSSR: ['ghost_orchid', 'astral_fern'],
       featuredSR: ['star_rose', 'pitcher_plant'],
       themeClass: 'banner-moon',
       pitySR: 10,
       pitySSR: 40,
-      rates: { SSR: 0.04, SR: 0.15, R: 0.31, N: 0.50 },
+      pityUR: 80,
+      rates: { UR: 0.012, SSR: 0.048, SR: 0.14, R: 0.30, N: 0.50 },
       tag: '当期限定'
     },
     {
       id: 'standard_seasons',
       name: '森屿花庭',
       subtitle: '常驻塔罗 · 全二十八种收录',
-      description: '月色洒满玻璃穹顶，收录全部 28 张塔罗植物牌面。每 10 抽必出 SR 珍蕊以上，每 40 抽必出 SSR 神木！',
+      description: '月色洒满玻璃穹顶，收录全部 28 张塔罗植物牌面。每 40 抽必出 SSR 神木以上，每 80 抽必出 UR 星穹！',
       costSingle: 100,
       costTen: 900,
       currency: 'dew',
       ticketAllowed: true,
-      featuredSSR: ['world_tree', 'gilded_ginkgo', 'wisteria'],
+      featuredUR: ['world_tree'],
+      featuredSSR: ['gilded_ginkgo', 'wisteria', 'witch_hazel'],
       featuredSR: ['water_lily', 'sakura'],
       themeClass: 'banner-standard',
       pitySR: 10,
       pitySSR: 40,
-      rates: { SSR: 0.04, SR: 0.15, R: 0.31, N: 0.50 },
+      pityUR: 80,
+      rates: { UR: 0.012, SSR: 0.048, SR: 0.14, R: 0.30, N: 0.50 },
       tag: '常驻卡池'
     },
     {
@@ -495,12 +513,14 @@ window.BOTANICAL_DATA = (function () {
       costTen: 220,
       currency: 'pollen',
       ticketAllowed: false,
+      featuredUR: [],
       featuredSSR: [],
       featuredSR: [],
       themeClass: 'banner-sprout',
       pitySR: 0,
       pitySSR: 0,
-      rates: { SSR: 0, SR: 0.10, R: 0.35, N: 0.55 },
+      pityUR: 0,
+      rates: { UR: 0, SSR: 0, SR: 0.10, R: 0.35, N: 0.55 },
       tag: '花粉池'
     }
   ];
@@ -520,8 +540,8 @@ window.BOTANICAL_DATA = (function () {
     { id: 'shop_t1', name: '星契 ×1', desc: '可抵扣 1 次塔罗占卜', cost: 22, rewardType: 'ticket', amount: 1, icon: 'sparkle' },
     { id: 'shop_t5', name: '星契礼袋 ×5', desc: '助力冲刺神木保底', cost: 95, rewardType: 'ticket', amount: 5, icon: 'cards' },
     { id: 'shop_star_rose', name: 'XI · 星辉玫瑰', desc: 'SR 幽夜袭叶 · 直接领养', cost: 130, rewardType: 'plant', plantId: 'star_rose', icon: 'moon' },
-    { id: 'shop_moon', name: 'XVI · 月下昙', desc: 'SSR 神木灵绽 · 保底兑换', cost: 360, rewardType: 'plant', plantId: 'moon_epiphyllum', icon: 'crown' },
-    { id: 'shop_world', name: 'XX · 世界树幼苗', desc: 'SSR 终极前排守御', cost: 420, rewardType: 'plant', plantId: 'world_tree', icon: 'leaf' }
+    { id: 'shop_moon', name: 'XVI · 月下昙', desc: 'UR 星穹灵绽 · 传说保底兑换', cost: 480, rewardType: 'plant', plantId: 'moon_epiphyllum', icon: 'crown' },
+    { id: 'shop_world', name: 'XX · 世界树幼苗', desc: 'UR 星穹守御 · 终极前排', cost: 520, rewardType: 'plant', plantId: 'world_tree', icon: 'leaf' }
   ];
 
   const ACHIEVEMENTS = [
@@ -531,6 +551,7 @@ window.BOTANICAL_DATA = (function () {
     { id: 'collect_15', name: '月下馆长', desc: '图鉴点亮 15 张植物塔罗', rewardType: 'ticket', amount: 5, check: (s) => Object.keys(s.owned).length >= 15 },
     { id: 'collect_20', name: '森屿全契', desc: '集齐全部 28 张植物塔罗', rewardType: 'dew', amount: 1500, check: (s) => Object.keys(s.owned).length >= 28 },
     { id: 'get_ssr', name: '神木降临', desc: '首次抽到神木 SSR', rewardType: 'pollen', amount: 100, check: (s) => Object.keys(s.owned).some((id) => getPlantById(id)?.rarity === 'SSR') },
+    { id: 'get_ur', name: '星穹加冕', desc: '首次抽到星穹 UR 传说植物', rewardType: 'ticket', amount: 5, check: (s) => Object.keys(s.owned).some((id) => getPlantById(id)?.rarity === 'UR') },
     { id: 'stage_1', name: '苔径破雾', desc: '通关自走棋第 1 关「苔径星门」', rewardType: 'dew', amount: 200, check: (s) => (s.clearedStages || []).includes(1) },
     { id: 'stage_2', name: '月庭试炼', desc: '通关自走棋第 2 关「雾泽月庭」', rewardType: 'ticket', amount: 3, check: (s) => (s.clearedStages || []).includes(2) },
     { id: 'stage_3', name: '蚀月加冕', desc: '击败第 3 关终章 BOSS「蚀月世界树」', rewardType: 'dew', amount: 600, check: (s) => (s.clearedStages || []).includes(3) },

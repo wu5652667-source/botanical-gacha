@@ -230,6 +230,18 @@ html, body {
   border: 1px solid rgba(255,246,217,0.85);
   box-shadow: 0 4px 14px -4px rgba(243,198,95,0.6);
 }
+.rarity-pill.UR {
+  color: #161826; font-weight: 800;
+  background: linear-gradient(125deg, #fff3be 0%, #8ff7e5 32%, #e6b8ff 66%, #ffd97d 100%);
+  background-size: 220% 220%;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 18px -2px rgba(143, 247, 229, 0.72), 0 0 14px -2px rgba(255, 217, 125, 0.72);
+  animation: urBadgeFlow 4s ease-in-out infinite;
+}
+@keyframes urBadgeFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 
 /* === TAROT CARD SHARED CHROME === */
 .plant-artwork-img {
@@ -291,6 +303,7 @@ html, body {
 .pity-fill { height: 100%; border-radius: 999px; transition: width 0.35s var(--ease-tarot); }
 .pity-fill.sr { background: linear-gradient(90deg, #9f7ad4, #d7bbf5); }
 .pity-fill.ssr { background: linear-gradient(90deg, #c69b58, #f8e09b); }
+.pity-fill.ur { background: linear-gradient(90deg, #f8e09b, #7df5e0, #d8a8ff, #f8e09b); background-size: 200% 100%; animation: urBadgeFlow 4s linear infinite; }
 .pity-num { width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: var(--gold-hi); font-weight: 600; }
 
 .pull-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -468,6 +481,7 @@ html, body {
   transition: transform 0.18s, opacity 0.25s;
 }
 .unit-node.enemy { border-color: rgba(227, 154, 139, 0.65); }
+.unit-node.rarity-UR { box-shadow: 0 0 22px -2px rgba(143, 247, 229, 0.75), 0 0 16px -3px rgba(255, 217, 125, 0.75); border-color: #a6f7e8; }
 .unit-node.rarity-SSR { box-shadow: 0 0 18px -4px rgba(243, 198, 95, 0.7); border-color: var(--ssr); }
 .unit-node.rarity-SR { box-shadow: 0 0 15px -4px rgba(190, 147, 232, 0.6); border-color: var(--sr); }
 .unit-node.rarity-R { border-color: var(--r); }
@@ -558,6 +572,7 @@ html, body {
   border: 1.5px solid var(--line); background: linear-gradient(170deg, rgba(16, 44, 42, 0.94), rgba(6, 20, 22, 0.98));
   padding: 5px; cursor: pointer; transition: all 0.18s; text-align: center;
 }
+.bench-card.rarity-UR { border-color: rgba(166, 247, 232, 0.85); box-shadow: 0 0 18px -4px rgba(143, 247, 229, 0.55), 0 0 14px -5px rgba(243, 198, 95, 0.6); }
 .bench-card.rarity-SSR { border-color: rgba(243,198,95,0.68); box-shadow: 0 0 14px -6px rgba(243,198,95,0.6); }
 .bench-card.rarity-SR { border-color: rgba(190,147,232,0.58); }
 .bench-card.rarity-R { border-color: rgba(124,184,221,0.48); }
@@ -729,18 +744,32 @@ html, body {
   border-color: rgba(232, 201, 135, 0.62);
   box-shadow: 0 28px 50px -24px rgba(0,0,0,0.92), 0 0 42px -18px rgba(232,201,135,0.48);
 }
+.tarot-codex-card.rarity-UR {
+  border-color: rgba(180, 250, 236, 0.9);
+  animation: urAuraPrism 4.2s ease-in-out infinite;
+}
 .tarot-codex-card.rarity-SSR {
-  border-color: rgba(245, 204, 112, 0.72);
-  box-shadow: 0 14px 36px -16px rgba(243, 198, 95, 0.42), inset 0 0 22px -10px rgba(243, 198, 95, 0.28);
+  border-color: rgba(245, 204, 112, 0.78);
+  box-shadow: 0 14px 36px -16px rgba(243, 198, 95, 0.45), inset 0 0 22px -10px rgba(243, 198, 95, 0.28);
   animation: ssrAuraBreath 3.6s ease-in-out infinite;
 }
 .tarot-codex-card.rarity-SR {
-  border-color: rgba(190, 147, 232, 0.62);
-  box-shadow: 0 14px 32px -18px rgba(190, 147, 232, 0.36);
+  border-color: rgba(190, 147, 232, 0.64);
+  box-shadow: 0 12px 28px -18px rgba(190, 147, 232, 0.36);
+}
+@keyframes urAuraPrism {
+  0%, 100% {
+    border-color: rgba(255, 225, 138, 0.92);
+    box-shadow: 0 18px 46px -14px rgba(255, 214, 112, 0.56), 0 0 26px -8px rgba(132, 245, 226, 0.5);
+  }
+  50% {
+    border-color: rgba(145, 247, 230, 0.95);
+    box-shadow: 0 20px 52px -12px rgba(145, 247, 230, 0.62), 0 0 32px -6px rgba(218, 166, 255, 0.58);
+  }
 }
 @keyframes ssrAuraBreath {
-  0%, 100% { box-shadow: 0 14px 36px -16px rgba(243,198,95,0.38), inset 0 0 18px -10px rgba(243,198,95,0.22); }
-  50% { box-shadow: 0 18px 46px -14px rgba(243,198,95,0.62), inset 0 0 26px -8px rgba(243,198,95,0.38); }
+  0%, 100% { box-shadow: 0 14px 36px -16px rgba(243,198,95,0.4), inset 0 0 18px -10px rgba(243,198,95,0.22); }
+  50% { box-shadow: 0 18px 46px -14px rgba(243,198,95,0.68), inset 0 0 26px -8px rgba(243,198,95,0.4); }
 }
 
 /* === 3D SHADOWBOX DEPTH & INDEPENDENT PLANT MODEL LAYER === */
@@ -804,57 +833,99 @@ html, body {
 }
 .depth-fg-layer::after { display: none; }
 
-/* === COLLECTOR HOLOGRAPHIC FOIL (FLASH CARD SHADER) FOR SSR & SR === */
+/* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
 .holo-foil {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
-  opacity: 0; transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease;
 }
-.rarity-SSR .holo-foil,
-.rarity-SR .holo-foil { opacity: 0.78; }
-.rarity-SSR:hover .holo-foil,
-.rarity-SR:hover .holo-foil { opacity: 1; }
 
-.rarity-SSR .holo-foil {
+/* 1. SR · 珍蕊：清雅紫晶丝绸单向光泽（克制高级，无星砂、无七彩） */
+.foil-sr {
+  opacity: 0.48;
   background:
-    radial-gradient(circle 140px at var(--mx, 50%) var(--my, 50%), rgba(255, 250, 224, 0.52), transparent 68%),
+    radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(226, 200, 255, 0.38), transparent 66%),
     linear-gradient(
-      115deg,
-      transparent 12%,
-      rgba(255, 215, 110, 0.34) 30%,
-      rgba(130, 245, 220, 0.28) 46%,
-      rgba(232, 155, 255, 0.32) 60%,
-      rgba(255, 232, 145, 0.38) 76%,
-      transparent 92%
+      128deg,
+      transparent 28%,
+      rgba(190, 147, 232, 0.32) 47%,
+      rgba(150, 212, 245, 0.24) 55%,
+      transparent 72%
     );
-  background-size: 220% 220%;
+  background-size: 200% 200%;
   background-position: var(--mx, 50%) var(--my, 50%);
-  mix-blend-mode: color-dodge;
-  animation: holoShimmer 4.5s ease-in-out infinite;
+  mix-blend-mode: screen;
 }
-.rarity-SR .holo-foil {
+.rarity-SR:hover .foil-sr { opacity: 0.86; }
+
+/* 2. SSR · 神木：纯正鎏金金属拉丝光膜 + 暖金星砂闪点 */
+.foil-ssr {
+  opacity: 0.78;
   background:
-    radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), rgba(236, 214, 255, 0.42), transparent 68%),
+    radial-gradient(circle 145px at var(--mx, 50%) var(--my, 50%), rgba(255, 247, 214, 0.54), transparent 64%),
     linear-gradient(
-      120deg,
-      transparent 18%,
-      rgba(190, 147, 232, 0.34) 38%,
-      rgba(135, 216, 255, 0.26) 56%,
-      rgba(230, 184, 255, 0.3) 72%,
-      transparent 90%
+      112deg,
+      transparent 16%,
+      rgba(246, 198, 92, 0.36) 36%,
+      rgba(255, 244, 198, 0.48) 50%,
+      rgba(222, 168, 66, 0.34) 64%,
+      transparent 84%
     );
   background-size: 220% 220%;
   background-position: var(--mx, 50%) var(--my, 50%);
   mix-blend-mode: color-dodge;
-  animation: holoShimmer 5.6s ease-in-out infinite;
+  animation: holoShimmer 4.2s ease-in-out infinite;
+}
+.rarity-SSR:hover .foil-ssr { opacity: 1; }
+
+/* 3. UR · 星穹：全光谱七彩棱镜流光 + 周期扫射虹光束 + 双层星钻细闪 */
+.foil-ur {
+  opacity: 0.92;
+  background:
+    radial-gradient(circle 165px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.62), transparent 62%),
+    linear-gradient(
+      118deg,
+      rgba(255, 214, 110, 0.36) 8%,
+      rgba(122, 247, 224, 0.4) 26%,
+      rgba(136, 188, 255, 0.38) 44%,
+      rgba(228, 152, 255, 0.42) 62%,
+      rgba(255, 174, 206, 0.38) 78%,
+      rgba(255, 232, 148, 0.42) 94%
+    );
+  background-size: 260% 260%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: color-dodge;
+  animation: urPrismShift 3.6s ease-in-out infinite;
+}
+@keyframes urPrismShift {
+  0%, 100% { filter: hue-rotate(0deg) brightness(1.06) saturate(1.22); }
+  50% { filter: hue-rotate(28deg) brightness(1.28) saturate(1.4); }
+}
+.holo-prism-beam {
+  position: absolute; inset: -45%; pointer-events: none; z-index: 9;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(138, 250, 230, 0.36) 46%,
+    rgba(255, 252, 232, 0.68) 50%,
+    rgba(232, 162, 255, 0.38) 54%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  animation: prismBeamSweep 3.2s ease-in-out infinite;
+}
+@keyframes prismBeamSweep {
+  0%, 35% { transform: translateX(-115%); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translateX(115%); opacity: 0; }
 }
 @keyframes holoShimmer {
-  0%, 100% { filter: brightness(0.95) contrast(1.05); }
-  50% { filter: brightness(1.22) contrast(1.15); }
+  0%, 100% { filter: brightness(0.95) contrast(1.04); }
+  50% { filter: brightness(1.2) contrast(1.14); }
 }
 
 /* Specular light glint for ALL cards on hover */
 .card-glare {
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 9;
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 10;
   background: radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), rgba(255, 248, 224, 0.22), transparent 64%);
   opacity: 0; transition: opacity 0.2s;
 }
@@ -862,21 +933,33 @@ html, body {
 .tilt-tarot:hover .card-glare,
 .draw-front:hover .card-glare { opacity: 1; }
 
-/* Sparkle diamond dust overlay for SSR flash cards */
+/* Sparkle layers: warm gold for SSR, dual cyan+gold prism stars for UR */
 .holo-sparkles {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 9;
+  mix-blend-mode: screen;
+  animation: sparkleDrift 5.5s linear infinite;
+}
+.sparkles-gold {
   background-image:
-    radial-gradient(circle, rgba(255,248,210,0.9) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(255,232,165,0.75) 1px, transparent 1.5px);
-  background-size: 44px 44px, 62px 62px;
+    radial-gradient(circle, rgba(255,244,195,0.92) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(248,208,112,0.78) 1px, transparent 1.5px);
+  background-size: 46px 46px, 64px 64px;
   background-position: 0 0, 22px 18px;
-  opacity: 0.26; mix-blend-mode: screen;
-  animation: sparkleDrift 6s linear infinite;
+  opacity: 0.34;
+}
+.sparkles-prism {
+  background-image:
+    radial-gradient(circle, rgba(255,252,226,0.98) 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(132,247,230,0.92) 1.1px, transparent 1.9px),
+    radial-gradient(circle, rgba(235,172,255,0.88) 1px, transparent 1.7px);
+  background-size: 38px 38px, 52px 52px, 68px 68px;
+  background-position: 0 0, 18px 14px, 34px 28px;
+  opacity: 0.56;
 }
 @keyframes sparkleDrift {
-  0% { background-position: 0 0, 22px 18px; opacity: 0.2; }
-  50% { opacity: 0.48; }
-  100% { background-position: 44px -44px, -40px 18px; opacity: 0.2; }
+  0% { background-position: 0 0, 22px 18px; opacity: 0.28; }
+  50% { opacity: 0.62; }
+  100% { background-position: 44px -44px, -40px 18px; opacity: 0.28; }
 }
 
 .tarot-corner-star {
@@ -996,6 +1079,12 @@ html, body {
 }
 .draw-overlay.has-sr { background: radial-gradient(circle at 50% 42%, #2c2852 0%, #131d33 55%, #050c15 100%); }
 .draw-overlay.has-ssr { background: radial-gradient(circle at 50% 42%, #503e1d 0%, #202321 55%, #070d10 100%); }
+.draw-overlay.has-ur {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(122, 245, 224, 0.24), transparent 50%),
+    radial-gradient(circle at 68% 36%, rgba(232, 162, 255, 0.24), transparent 52%),
+    radial-gradient(circle at 50% 44%, #4e3b28 0%, #162430 52%, #050c12 100%);
+}
 
 .ssr-flash {
   position: fixed; inset: 0; pointer-events: none; z-index: 810; opacity: 0;
@@ -1088,6 +1177,7 @@ html, body {
 @keyframes sheen { 0%{transform:translateX(-110%)} 100%{transform:translateX(110%)} }
 .tarot-back-svg { width: 100%; height: 100%; display: block; }
 
+.draw-back.glow-UR { border-color: rgba(166,247,232,0.96); box-shadow: 0 0 42px -4px rgba(143,247,229,0.82), 0 0 32px -4px rgba(255,214,112,0.72); }
 .draw-back.glow-SSR { border-color: rgba(245,204,112,0.92); box-shadow: 0 0 38px -6px rgba(243,198,95,0.75); }
 .draw-back.glow-SR { border-color: rgba(190,147,232,0.85); box-shadow: 0 0 26px -6px rgba(190,147,232,0.65); }
 
@@ -1097,6 +1187,7 @@ html, body {
   border: 1.5px solid rgba(232, 201, 135, 0.45);
   display: flex; flex-direction: column; gap: 5px;
 }
+.draw-front.rarity-UR { border-color: rgba(166,247,232,0.96); box-shadow: 0 0 44px -4px rgba(143,247,229,0.75), 0 0 34px -4px rgba(255,217,125,0.72); }
 .draw-front.rarity-SSR { border-color: rgba(245,204,112,0.95); box-shadow: 0 0 38px -6px rgba(243,198,95,0.78); }
 .draw-front.rarity-SR { border-color: rgba(190,147,232,0.85); box-shadow: 0 0 26px -6px rgba(190,147,232,0.6); }
 .draw-front.rarity-R { border-color: rgba(124,184,221,0.7); }
@@ -1169,6 +1260,10 @@ html, body {
   cursor: grab; user-select: none;
 }
 .tilt-tarot:active { cursor: grabbing; }
+.tilt-tarot.rarity-UR {
+  border-color: rgba(166, 247, 232, 0.94);
+  animation: urAuraPrism 4.2s ease-in-out infinite;
+}
 .tilt-tarot.rarity-SSR { border-color: rgba(245, 204, 112, 0.9); box-shadow: 0 0 54px -10px rgba(243, 198, 95, 0.65); }
 .tilt-tarot.rarity-SR { border-color: rgba(190, 147, 232, 0.8); box-shadow: 0 0 42px -10px rgba(190, 147, 232, 0.52); }
 
