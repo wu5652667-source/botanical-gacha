@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="suBgAtlas007" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#fbe7b6" stop-opacity="1"/><stop offset="0.45" stop-color="#f7cc86" stop-opacity="1"/><stop offset="1" stop-color="#dd8c5a" stop-opacity="1"/></linearGradient><radialGradient id="suSunAtlas007" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe9" stop-opacity="1"/><stop offset="0.4" stop-color="#fff0b7" stop-opacity="0.65"/><stop offset="1" stop-color="#ffe9a5" stop-opacity="0"/></radialGradient><radialGradient id="suDiscAtlas007" cx="0.4" cy="0.36" r="0.68"><stop offset="0" stop-color="#7f4b28" stop-opacity="1"/><stop offset="0.65" stop-color="#4f2b1b" stop-opacity="1"/><stop offset="1" stop-color="#2e180f" stop-opacity="1"/></radialGradient><linearGradient id="suStemAtlas007" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#8eaa54" stop-opacity="1"/><stop offset="1" stop-color="#426c3d" stop-opacity="1"/></linearGradient><linearGradient id="suLeafAtlas007" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#93b15a" stop-opacity="1"/><stop offset="1" stop-color="#35643e" stop-opacity="1"/></linearGradient></defs>
+<rect width="360" height="480" fill="url(#suBgAtlas007)"/>
+<circle cx="292" cy="78" r="118" fill="url(#suSunAtlas007)"/>
+<circle cx="292" cy="78" r="43" fill="#fff6cf" opacity=".9"/>
+<path d="M0 372 C 80 342 140 364 206 352 C 272 340 302 356 360 342 L 360 480 L 0 480 Z" fill="#c18459" opacity=".3"/>
+<path d="M0 410 C 70 388 142 408 214 394 C 274 384 320 396 360 384 L 360 480 L 0 480 Z" fill="#9d6a49" opacity=".35"/>
+<g fill="none" stroke="#df9a61" stroke-width="2" opacity=".6">
+<path d="M46 390 Q 42 382 36 386"/><path d="M280 380 Q 286 370 292 376"/><path d="M316 398 Q 322 388 328 394"/><path d="M94 404 Q 90 394 84 400"/>
+</g>
+<g fill="none" stroke="#a56d4c" stroke-width="1.8" stroke-linecap="round" opacity=".5">
+<path d="M42 82 Q 49 73 56 82 Q 63 73 70 82"/>
+<path d="M72 62 Q 77 56 82 62 Q 87 56 92 62"/>
+</g>
+<ellipse cx="176" cy="470" rx="150" ry="20" fill="#694638" opacity=".28"/>
+</svg>

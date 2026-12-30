@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="clBgAtlas002" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#f8f1d8" stop-opacity="1"/><stop offset="0.5" stop-color="#e3e8bf" stop-opacity="1"/><stop offset="1" stop-color="#9dc28e" stop-opacity="1"/></linearGradient><radialGradient id="clSunAtlas002" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf0" stop-opacity="0.95"/><stop offset="0.45" stop-color="#fff7c9" stop-opacity="0.5"/><stop offset="1" stop-color="#fff7c9" stop-opacity="0"/></radialGradient><radialGradient id="clGlowAtlas002" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffe0" stop-opacity="0.85"/><stop offset="1" stop-color="#ffffe0" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="480" fill="url(#clBgAtlas002)"/>
+<circle cx="278" cy="96" r="128" fill="url(#clSunAtlas002)"/>
+<circle cx="278" cy="96" r="42" fill="#fffbe9" opacity=".75"/>
+<circle cx="172" cy="255" r="176" fill="url(#clGlowAtlas002)"/>
+<g opacity=".2">
+<g transform="translate(18 490) rotate(-10)">
+<path d="M0 0 C -94.60000000000001 -46.2, -107.5 -138.6, -64.5 -184.8 C -38.7 -214.20000000000002, -8.6 -205.79999999999998, 0 -159.6 C 8.6 -205.79999999999998, 38.7 -214.20000000000002, 64.5 -184.8 C 107.5 -138.6, 94.60000000000001 -46.2, 0 0Z" fill="#4f8a65"/>
+<path d="M0 -25.2 L -41.28 -115.50000000000001 L 0 -90.3 L 41.28 -115.50000000000001 Z" fill="#e4f1b3" opacity=".4"/>
+<path d="M0 -25.2 Q 5.16 -105 0 -159.6" stroke="#f6ffe1" stroke-opacity=".38" stroke-width="1.5" fill="none"/>
+</g>
+<g transform="translate(343 492) rotate(166)">
+<path d="M0 0 C -99.00000000000001 -48.4, -112.5 -145.20000000000002, -67.5 -193.6 C -40.5 -224.4, -9 -215.6, 0 -167.2 C 9 -215.6, 40.5 -224.4, 67.5 -193.6 C 112.5 -145.20000000000002, 99.00000000000001 -48.4, 0 0Z" fill="#3f7d5d"/>
+<path d="M0 -26.4 L -43.199999999999996 -121.00000000000001 L 0 -94.6 L 43.199999999999996 -121.00000000000001 Z" fill="#e4f1b3" opacity=".4"/>
+<path d="M0 -26.4 Q 5.3999999999999995 -110 0 -167.2" stroke="#f6ffe1" stroke-opacity=".38" stroke-width="1.5" fill="none"/>
+</g>
+<g transform="translate(40 140) rotate(-34)">
+<path d="M0 0 C -55.00000000000001 -26.4, -62.5 -79.2, -37.5 -105.6 C -22.5 -122.4, -5 -117.6, 0 -91.2 C 5 -117.6, 22.5 -122.4, 37.5 -105.6 C 62.5 -79.2, 55.00000000000001 -26.4, 0 0Z" fill="#7aaa7d"/>
+<path d="M0 -14.399999999999999 L -24 -66 L 0 -51.6 L 24 -66 Z" fill="#e9f3b3" opacity=".4"/>
+<path d="M0 -14.399999999999999 Q 3 -60 0 -91.2" stroke="#f6ffe1" stroke-opacity=".38" stroke-width="1.5" fill="none"/>
+</g>
+<g transform="translate(322 270) rotate(126)">
+<path d="M0 0 C -59.400000000000006 -28.16, -67.5 -84.48, -40.5 -112.64 C -24.3 -130.56, -5.4 -125.44, 0 -97.28 C 5.4 -125.44, 24.3 -130.56, 40.5 -112.64 C 67.5 -84.48, 59.400000000000006 -28.16, 0 0Z" fill="#70a17d"/>
+<path d="M0 -15.36 L -25.919999999999998 -70.4 L 0 -55.04 L 25.919999999999998 -70.4 Z" fill="#e4f1b3" opacity=".4"/>
+<path d="M0 -15.36 Q 3.2399999999999998 -64 0 -97.28" stroke="#f6ffe1" stroke-opacity=".38" stroke-width="1.5" fill="none"/>
+</g>
+</g>
+<path d="M0 360 C 70 330 132 348 190 342 C 250 336 306 318 360 336 L 360 480 L 0 480 Z" fill="#7aa979" opacity=".24"/>
+<ellipse cx="182" cy="470" rx="155" ry="19" fill="#4d7d5f" opacity=".3"/>
+</svg>

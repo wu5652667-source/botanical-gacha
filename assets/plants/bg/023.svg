@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="bg23" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0%" stop-color="#f6e0c9"/><stop offset="50%" stop-color="#d7a89a"/><stop offset="100%" stop-color="#6b4b59"/>
+      </linearGradient>
+    </defs>
+<rect width="360" height="480" fill="url(#bg23)"/>
+<circle cx="272" cy="98" r="46" fill="#fff7e2" opacity="0.84"/>
+<path d="M0 370 Q110 330 220 356 T360 344 L360 480 L0 480 Z" fill="#5e414c" opacity="0.55"/>
+<ellipse cx="180" cy="408" rx="135" ry="30" fill="#3a242c" opacity="0.42"/>
+</svg>

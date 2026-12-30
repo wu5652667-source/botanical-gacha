@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="bg27" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#17232c"/><stop offset="52%" stop-color="#2a2d28"/><stop offset="100%" stop-color="#0d1719"/>
+      </linearGradient>
+      <radialGradient id="moon27" cx=".5" cy=".5" r=".5">
+        <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.95"/><stop offset="60%" stop-color="#f3c65f" stop-opacity="0.28"/><stop offset="100%" stop-color="#f3c65f" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+<rect width="360" height="480" fill="url(#bg27)"/>
+<circle cx="180" cy="176" r="142" fill="url(#moon27)"/>
+<circle cx="180" cy="176" r="76" fill="#fae5a8" opacity="0.85"/>
+</svg>

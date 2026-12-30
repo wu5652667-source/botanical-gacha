@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="bg28" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0%" stop-color="#071e24"/><stop offset="50%" stop-color="#0e3a38"/><stop offset="100%" stop-color="#051417"/>
+      </linearGradient>
+      <radialGradient id="glow28" cx=".5" cy=".45" r=".5">
+        <stop offset="0%" stop-color="#7df5cf" stop-opacity="0.55"/><stop offset="55%" stop-color="#2ca88e" stop-opacity="0.18"/><stop offset="100%" stop-color="#0a2826" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="leaf28" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#147a63"/><stop offset="60%" stop-color="#38d39f"/><stop offset="100%" stop-color="#ccfbed"/>
+      </linearGradient>
+    </defs>
+<rect width="360" height="480" fill="url(#bg28)"/>
+<circle cx="180" cy="198" r="160" fill="url(#glow28)"/>
+<circle cx="180" cy="168" r="68" fill="#e8fff6" opacity="0.22"/>
+<circle cx="180" cy="168" r="88" fill="none" stroke="#e8c987" stroke-width="1" stroke-dasharray="4 6" opacity="0.45"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="mintBgAtlas001" x1="0.1" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#eef3df" stop-opacity="1"/><stop offset="0.55" stop-color="#c9dfc6" stop-opacity="1"/><stop offset="1" stop-color="#8ab79e" stop-opacity="1"/></linearGradient><radialGradient id="mintSunAtlas001" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbea" stop-opacity="0.95"/><stop offset="0.45" stop-color="#fff4d0" stop-opacity="0.45"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></radialGradient><radialGradient id="mintFogAtlas001" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="480" fill="url(#mintBgAtlas001)"/>
+<circle cx="284" cy="94" r="112" fill="url(#mintSunAtlas001)"/>
+<circle cx="284" cy="94" r="48" fill="#fff9e6" opacity=".72"/>
+<circle cx="78" cy="250" r="120" fill="url(#mintFogAtlas001)"/>
+<g opacity=".22">
+<g transform="translate(22 478) rotate(-8)"><path d="M0 0 C -76 -70, -69.92 -180, 0 -250 C 69.92 -180, 76 -70, 0 0Z" fill="#2c6b58"/><path d="M0 -2 Q 6.84 -125 0 -232.5" fill="none" stroke="#c6e9d2" stroke-opacity="0.26" stroke-width="4.56" stroke-linecap="round"/></g>
+<g transform="translate(342 488) rotate(-172)"><path d="M0 0 C -80 -72.80000000000001, -73.60000000000001 -187.2, 0 -260 C 73.60000000000001 -187.2, 80 -72.80000000000001, 0 0Z" fill="#245a50"/><path d="M0 -2 Q 7.199999999999999 -130 0 -241.8" fill="none" stroke="#c6e9d2" stroke-opacity="0.26" stroke-width="4.8" stroke-linecap="round"/></g>
+<g transform="translate(352 118) rotate(128)"><path d="M0 0 C -46 -42.00000000000001, -42.32 -108, 0 -150 C 42.32 -108, 46 -42.00000000000001, 0 0Z" fill="#407f6d"/></g>
+<g transform="translate(10 186) rotate(-42)"><path d="M0 0 C -40 -36.400000000000006, -36.800000000000004 -93.6, 0 -130 C 36.800000000000004 -93.6, 40 -36.400000000000006, 0 0Z" fill="#5a9681"/></g>
+</g>
+<ellipse cx="180" cy="466" rx="156" ry="20" fill="#315f52" opacity=".24"/>
+</svg>

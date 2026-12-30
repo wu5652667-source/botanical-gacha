@@ -710,27 +710,40 @@ html, body {
   transform-style: preserve-3d;
   transform: translateZ(12px);
 }
-/* Recessed background vignette inside the 3D window */
+/* Recessed background sky/moon/hills inside the 3D window (moves opposite to cursor) */
 .depth-bg-layer {
-  position: absolute; inset: -6%;
-  transform: translate3d(calc(var(--px, 0px) * -0.45), calc(var(--py, 0px) * -0.45), 0) scale(1.12);
-  filter: blur(5px) brightness(0.58) saturate(1.15);
-  opacity: 0.85;
-  transition: transform 0.14s ease-out;
+  position: absolute; inset: -7%;
+  transform: translate3d(calc(var(--px, 0px) * -0.85), calc(var(--py, 0px) * -0.85), 0) scale(1.14);
+  filter: brightness(0.94) saturate(1.06);
+  transition: transform 0.14s ease-out, filter 0.2s;
   pointer-events: none;
 }
-/* Independent floating sculpted plant model layer */
+.tarot-codex-card:hover .depth-bg-layer,
+.tilt-tarot:hover .depth-bg-layer,
+.hero-arch:hover .depth-bg-layer {
+  filter: blur(1.2px) brightness(0.86) saturate(1.08);
+}
+/* Independent transparent-background plant cutout floating in 3D foreground with dynamic cast shadow */
 .depth-plant-layer {
-  position: absolute; inset: 4%;
-  border-radius: 11px; overflow: hidden;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 24px) scale(1.03);
-  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(248, 232, 191, 0.28);
-  transition: transform 0.14s ease-out, box-shadow 0.2s;
+  position: absolute; inset: -1%;
+  transform: translate3d(calc(var(--px, 0px) * 1.15), calc(var(--py, 0px) * 1.15), 32px) scale(1.02);
+  filter: drop-shadow(calc(var(--px, 0px) * -0.85) calc(10px - var(--py, 0px) * 0.65) 12px rgba(0, 0, 0, 0.72));
+  transition: transform 0.14s ease-out, filter 0.18s ease-out;
+  pointer-events: none;
 }
 .tarot-codex-card:hover .depth-plant-layer,
-.tilt-tarot:hover .depth-plant-layer {
-  transform: translate3d(calc(var(--px, 0px) * 1.45), calc(var(--py, 0px) * 1.45), 34px) scale(1.055);
-  box-shadow: 0 24px 36px -6px rgba(0, 0, 0, 0.86), 0 0 22px -6px rgba(232, 201, 135, 0.45), 0 0 0 1px rgba(248, 232, 191, 0.48);
+.tilt-tarot:hover .depth-plant-layer,
+.hero-arch:hover .depth-plant-layer,
+.draw-front:hover .depth-plant-layer {
+  transform: translate3d(calc(var(--px, 0px) * 1.65), calc(var(--py, 0px) * 1.65), 46px) scale(1.075);
+  filter: drop-shadow(calc(var(--px, 0px) * -1.2) calc(16px - var(--py, 0px) * 0.9) 18px rgba(0, 0, 0, 0.84))
+          drop-shadow(0 0 10px rgba(248, 232, 191, 0.22));
+}
+.plant-cutout-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.plant-cutout-img.is-locked {
+  filter: brightness(0) saturate(0) opacity(0.55);
 }
 /* Floating foreground depth stardust layer */
 .depth-fg-layer {

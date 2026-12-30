@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="roBgAtlas011" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#0d122c" stop-opacity="1"/><stop offset="0.48" stop-color="#2c1e52" stop-opacity="1"/><stop offset="0.82" stop-color="#5d2f6c" stop-opacity="1"/><stop offset="1" stop-color="#8c4d7a" stop-opacity="1"/></linearGradient><radialGradient id="roGlowAtlas011" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9cc8" stop-opacity="0.55"/><stop offset="0.45" stop-color="#d66ab2" stop-opacity="0.2"/><stop offset="1" stop-color="#d66ab2" stop-opacity="0"/></radialGradient><radialGradient id="roHaloAtlas011" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c9" stop-opacity="0.16"/><stop offset="0.7" stop-color="#ffdc9a" stop-opacity="0.05"/><stop offset="1" stop-color="#ffdc9a" stop-opacity="0"/></radialGradient><linearGradient id="roOuterAtlas011" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e292b7" stop-opacity="1"/><stop offset="0.48" stop-color="#ae4e86" stop-opacity="1"/><stop offset="1" stop-color="#59205a" stop-opacity="1"/></linearGradient><linearGradient id="roMidAtlas011" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c6d4" stop-opacity="1"/><stop offset="0.5" stop-color="#dd82a8" stop-opacity="1"/><stop offset="1" stop-color="#8f3874" stop-opacity="1"/></linearGradient><linearGradient id="roInnerAtlas011" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6eb" stop-opacity="1"/><stop offset="0.5" stop-color="#f3adc0" stop-opacity="1"/><stop offset="1" stop-color="#b95d8e" stop-opacity="1"/></linearGradient><linearGradient id="roCoreAtlas011" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3f1" stop-opacity="1"/><stop offset="0.55" stop-color="#f6bcc8" stop-opacity="1"/><stop offset="1" stop-color="#cd7597" stop-opacity="1"/></linearGradient><linearGradient id="roLeafAtlas011" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#5a9b96" stop-opacity="1"/><stop offset="0.5" stop-color="#25636b" stop-opacity="1"/><stop offset="1" stop-color="#102f43" stop-opacity="1"/></linearGradient><radialGradient id="roCoreGlowAtlas011" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe6a3" stop-opacity="0.95"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/></radialGradient></defs>
+<!-- 叶与枝 -->
+<path d="M192 476 C 176 408 194 320 178 242" fill="none" stroke="#275e60" stroke-width="9" stroke-linecap="round"/>
+<path d="M191 474 C 176 408 193 322 178 244" fill="none" stroke="#6ab3a1" stroke-width="2" stroke-opacity=".5" stroke-linecap="round"/>
+<g transform="translate(193 398) rotate(64)"><path d="M0 0 C -34 -28.560000000000002, -31.28 -73.44, 0 -102 C 31.28 -73.44, 34 -28.560000000000002, 0 0Z" fill="url(#roLeafAtlas011)"/><path d="M0 -2 Q 3.06 -51 0 -94.86" fill="none" stroke="#c8f0e1" stroke-opacity="0.42" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(188 336) rotate(-62)"><path d="M0 0 C -31 -25.76, -28.52 -66.24, 0 -92 C 28.52 -66.24, 31 -25.76, 0 0Z" fill="url(#roLeafAtlas011)"/><path d="M0 -2 Q 2.79 -46 0 -85.56" fill="none" stroke="#c8f0e1" stroke-opacity="0.42" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(192 442) rotate(-48)"><path d="M0 0 C -29 -22.96, -26.68 -59.04, 0 -82 C 26.68 -59.04, 29 -22.96, 0 0Z" fill="url(#roLeafAtlas011)"/><path d="M0 -2 Q 2.61 -41 0 -76.26" fill="none" stroke="#c8f0e1" stroke-opacity="0.36" stroke-width="2" stroke-linecap="round"/></g>
+<g fill="#c98bb0" opacity=".75">
+<path d="M181 374 l 9 -3 l -7 -7 Z"/><path d="M186 302 l -9 2 l 8 7 Z"/><path d="M190 424 l 9 -2 l -7 -7 Z"/>
+</g>
+<!-- 玫瑰 -->
+<circle cx="176" cy="238" r="128" fill="url(#roGlowAtlas011)" opacity=".55"/>
+<g transform="translate(176 238)">
+<g transform="rotate(10)" opacity="1">
+<path d="M0 0 C -56 -13.92, -64.96 -71.92, -30.800000000000004 -104.4 C -11.200000000000001 -120.64, 17.92 -114.84, 35.84 -95.11999999999999 C 62.720000000000006 -63.800000000000004, 48.16 -15.08, 0 0 Z" fill="url(#roOuterAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -28 -29 C -43.68 -60.32, -30.800000000000004 -85.84, -14 -95.11999999999999" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 19.040000000000003 -39.440000000000005 C 34.72 -58, 29.12 -78.88000000000001, 17.92 -90.48" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(70)" opacity="1">
+<path d="M0 0 C -56 -13.44, -64.96 -69.44, -30.800000000000004 -100.8 C -11.200000000000001 -116.48, 17.92 -110.88, 35.84 -91.83999999999999 C 62.720000000000006 -61.60000000000001, 48.16 -14.56, 0 0 Z" fill="url(#roOuterAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -28 -28 C -43.68 -58.24, -30.800000000000004 -82.88, -14 -91.83999999999999" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 19.040000000000003 -38.080000000000005 C 34.72 -56, 29.12 -76.16000000000001, 17.92 -87.36" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(130)" opacity="1">
+<path d="M0 0 C -56 -13.92, -64.96 -71.92, -30.800000000000004 -104.4 C -11.200000000000001 -120.64, 17.92 -114.84, 35.84 -95.11999999999999 C 62.720000000000006 -63.800000000000004, 48.16 -15.08, 0 0 Z" fill="url(#roOuterAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -28 -29 C -43.68 -60.32, -30.800000000000004 -85.84, -14 -95.11999999999999" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 19.040000000000003 -39.440000000000005 C 34.72 -58, 29.12 -78.88000000000001, 17.92 -90.48" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(190)" opacity="1">
+<path d="M0 0 C -56 -13.44, -64.96 -69.44, -30.800000000000004 -100.8 C -11.200000000000001 -116.48, 17.92 -110.88, 35.84 -91.83999999999999 C 62.720000000000006 -61.60000000000001, 48.16 -14.56, 0 0 Z" fill="url(#roOuterAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -28 -28 C -43.68 -58.24, -30.800000000000004 -82.88, -14 -91.83999999999999" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 19.040000000000003 -38.080000000000005 C 34.72 -56, 29.12 -76.16000000000001, 17.92 -87.36" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(250)" opacity="1">
+<path d="M0 0 C -56 -13.92, -64.96 -71.92, -30.800000000000004 -104.4 C -11.200000000000001 -120.64, 17.92 -114.84, 35.84 -95.11999999999999 C 62.720000000000006 -63.800000000000004, 48.16 -15.08, 0 0 Z" fill="url(#roOuterAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -28 -29 C -43.68 -60.32, -30.800000000000004 -85.84, -14 -95.11999999999999" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 19.040000000000003 -39.440000000000005 C 34.72 -58, 29.12 -78.88000000000001, 17.92 -90.48" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(310)" opacity="1">
+<path d="M0 0 C -56 -13.44, -64.96 -69.44, -30.800000000000004 -100.8 C -11.200000000000001 -116.48, 17.92 -110.88, 35.84 -91.83999999999999 C 62.720000000000006 -61.60000000000001, 48.16 -14.56, 0 0 Z" fill="url(#roOuterAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -28 -28 C -43.68 -58.24, -30.800000000000004 -82.88, -14 -91.83999999999999" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 19.040000000000003 -38.080000000000005 C 34.72 -56, 29.12 -76.16000000000001, 17.92 -87.36" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(38)" opacity="1">
+<path d="M0 0 C -47 -11.04, -54.519999999999996 -57.04, -25.85 -82.8 C -9.4 -95.68, 15.040000000000001 -91.08, 30.080000000000002 -75.44 C 52.64000000000001 -50.6, 40.42 -11.96, 0 0 Z" fill="url(#roMidAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -23.5 -23 C -36.660000000000004 -47.84, -25.85 -68.08, -11.75 -75.44" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 15.98 -31.28 C 29.14 -46, 24.44 -62.56, 15.040000000000001 -71.76" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(98)" opacity="1">
+<path d="M0 0 C -47 -10.559999999999999, -54.519999999999996 -54.56, -25.85 -79.2 C -9.4 -91.52000000000001, 15.040000000000001 -87.12, 30.080000000000002 -72.16 C 52.64000000000001 -48.400000000000006, 40.42 -11.440000000000001, 0 0 Z" fill="url(#roMidAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -23.5 -22 C -36.660000000000004 -45.760000000000005, -25.85 -65.12, -11.75 -72.16" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 15.98 -29.92 C 29.14 -44, 24.44 -59.84, 15.040000000000001 -68.64" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(158)" opacity="1">
+<path d="M0 0 C -47 -11.04, -54.519999999999996 -57.04, -25.85 -82.8 C -9.4 -95.68, 15.040000000000001 -91.08, 30.080000000000002 -75.44 C 52.64000000000001 -50.6, 40.42 -11.96, 0 0 Z" fill="url(#roMidAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -23.5 -23 C -36.660000000000004 -47.84, -25.85 -68.08, -11.75 -75.44" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 15.98 -31.28 C 29.14 -46, 24.44 -62.56, 15.040000000000001 -71.76" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(218)" opacity="1">
+<path d="M0 0 C -47 -10.559999999999999, -54.519999999999996 -54.56, -25.85 -79.2 C -9.4 -91.52000000000001, 15.040000000000001 -87.12, 30.080000000000002 -72.16 C 52.64000000000001 -48.400000000000006, 40.42 -11.440000000000001, 0 0 Z" fill="url(#roMidAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -23.5 -22 C -36.660000000000004 -45.760000000000005, -25.85 -65.12, -11.75 -72.16" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 15.98 -29.92 C 29.14 -44, 24.44 -59.84, 15.040000000000001 -68.64" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(278)" opacity="1">
+<path d="M0 0 C -47 -11.04, -54.519999999999996 -57.04, -25.85 -82.8 C -9.4 -95.68, 15.040000000000001 -91.08, 30.080000000000002 -75.44 C 52.64000000000001 -50.6, 40.42 -11.96, 0 0 Z" fill="url(#roMidAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -23.5 -23 C -36.660000000000004 -47.84, -25.85 -68.08, -11.75 -75.44" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 15.98 -31.28 C 29.14 -46, 24.44 -62.56, 15.040000000000001 -71.76" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(338)" opacity="1">
+<path d="M0 0 C -47 -10.559999999999999, -54.519999999999996 -54.56, -25.85 -79.2 C -9.4 -91.52000000000001, 15.040000000000001 -87.12, 30.080000000000002 -72.16 C 52.64000000000001 -48.400000000000006, 40.42 -11.440000000000001, 0 0 Z" fill="url(#roMidAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -23.5 -22 C -36.660000000000004 -45.760000000000005, -25.85 -65.12, -11.75 -72.16" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 15.98 -29.92 C 29.14 -44, 24.44 -59.84, 15.040000000000001 -68.64" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(8)" opacity="1">
+<path d="M0 0 C -37 -8.16, -42.919999999999995 -42.16, -20.35 -61.2 C -7.4 -70.72, 11.84 -67.32, 23.68 -55.76 C 41.440000000000005 -37.400000000000006, 31.82 -8.84, 0 0 Z" fill="url(#roInnerAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -18.5 -17 C -28.86 -35.36, -20.35 -50.32, -9.25 -55.76" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 12.58 -23.12 C 22.94 -34, 19.240000000000002 -46.24, 11.84 -53.04" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(78)" opacity="1">
+<path d="M0 0 C -37 -7.8, -42.919999999999995 -40.3, -20.35 -58.5 C -7.4 -67.60000000000001, 11.84 -64.35, 23.68 -53.3 C 41.440000000000005 -35.75, 31.82 -8.450000000000001, 0 0 Z" fill="url(#roInnerAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -18.5 -16.25 C -28.86 -33.800000000000004, -20.35 -48.1, -9.25 -53.3" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 12.58 -22.1 C 22.94 -32.5, 19.240000000000002 -44.2, 11.84 -50.7" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(148)" opacity="1">
+<path d="M0 0 C -37 -8.16, -42.919999999999995 -42.16, -20.35 -61.2 C -7.4 -70.72, 11.84 -67.32, 23.68 -55.76 C 41.440000000000005 -37.400000000000006, 31.82 -8.84, 0 0 Z" fill="url(#roInnerAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -18.5 -17 C -28.86 -35.36, -20.35 -50.32, -9.25 -55.76" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 12.58 -23.12 C 22.94 -34, 19.240000000000002 -46.24, 11.84 -53.04" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(218)" opacity="1">
+<path d="M0 0 C -37 -7.8, -42.919999999999995 -40.3, -20.35 -58.5 C -7.4 -67.60000000000001, 11.84 -64.35, 23.68 -53.3 C 41.440000000000005 -35.75, 31.82 -8.450000000000001, 0 0 Z" fill="url(#roInnerAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -18.5 -16.25 C -28.86 -33.800000000000004, -20.35 -48.1, -9.25 -53.3" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 12.58 -22.1 C 22.94 -32.5, 19.240000000000002 -44.2, 11.84 -50.7" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(288)" opacity="1">
+<path d="M0 0 C -37 -8.16, -42.919999999999995 -42.16, -20.35 -61.2 C -7.4 -70.72, 11.84 -67.32, 23.68 -55.76 C 41.440000000000005 -37.400000000000006, 31.82 -8.84, 0 0 Z" fill="url(#roInnerAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -18.5 -17 C -28.86 -35.36, -20.35 -50.32, -9.25 -55.76" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 12.58 -23.12 C 22.94 -34, 19.240000000000002 -46.24, 11.84 -53.04" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<circle r="40" fill="url(#roCoreGlowAtlas011)"/>
+<g transform="rotate(36)" opacity="1">
+<path d="M0 0 C -28 -5.64, -32.48 -29.14, -15.400000000000002 -42.300000000000004 C -5.6000000000000005 -48.88, 8.96 -46.53, 17.92 -38.54 C 31.360000000000003 -25.85, 24.08 -6.11, 0 0 Z" fill="url(#roCoreAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -14 -11.75 C -21.84 -24.44, -15.400000000000002 -34.78, -7 -38.54" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 9.520000000000001 -15.98 C 17.36 -23.5, 14.56 -31.96, 8.96 -36.660000000000004" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(126)" opacity="1">
+<path d="M0 0 C -28 -5.279999999999999, -32.48 -27.28, -15.400000000000002 -39.6 C -5.6000000000000005 -45.760000000000005, 8.96 -43.56, 17.92 -36.08 C 31.360000000000003 -24.200000000000003, 24.08 -5.720000000000001, 0 0 Z" fill="url(#roCoreAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -14 -11 C -21.84 -22.880000000000003, -15.400000000000002 -32.56, -7 -36.08" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 9.520000000000001 -14.96 C 17.36 -22, 14.56 -29.92, 8.96 -34.32" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(216)" opacity="1">
+<path d="M0 0 C -28 -5.64, -32.48 -29.14, -15.400000000000002 -42.300000000000004 C -5.6000000000000005 -48.88, 8.96 -46.53, 17.92 -38.54 C 31.360000000000003 -25.85, 24.08 -6.11, 0 0 Z" fill="url(#roCoreAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -14 -11.75 C -21.84 -24.44, -15.400000000000002 -34.78, -7 -38.54" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 9.520000000000001 -15.98 C 17.36 -23.5, 14.56 -31.96, 8.96 -36.660000000000004" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g><g transform="rotate(306)" opacity="1">
+<path d="M0 0 C -28 -5.279999999999999, -32.48 -27.28, -15.400000000000002 -39.6 C -5.6000000000000005 -45.760000000000005, 8.96 -43.56, 17.92 -36.08 C 31.360000000000003 -24.200000000000003, 24.08 -5.720000000000001, 0 0 Z" fill="url(#roCoreAtlas011)" stroke="#ffd9e3" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M -14 -11 C -21.84 -22.880000000000003, -15.400000000000002 -32.56, -7 -36.08" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M 9.520000000000001 -14.96 C 17.36 -22, 14.56 -29.92, 8.96 -34.32" stroke="#5b1c49" stroke-opacity=".26" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M-4 -6 C 18 -18 28 4 12 16 C 0 24 -18 14 -12 -2 C -8 -12 8 -14 12 -4 C 15 3 6 9 0 6" fill="none" stroke="#ffe3e8" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+<circle r="9" fill="#ffd988" opacity=".9"/>
+<path d="M0 -15 C 1.7999999999999998 -1.7999999999999998, 1.7999999999999998 -1.7999999999999998, 15 0 C 1.7999999999999998 1.7999999999999998, 1.7999999999999998 1.7999999999999998, 0 15 C -1.7999999999999998 1.7999999999999998, -1.7999999999999998 1.7999999999999998, -15 0 C -1.7999999999999998 -1.7999999999999998, -1.7999999999999998 -1.7999999999999998, 0 -15Z" transform="translate(0 0)" fill="#fff5d5" opacity="1"/>
+</g>
+<!-- 星屑与飘瓣 -->
+<g transform="translate(74 306) rotate(-52) scale(.42)">
+<path d="M0 0 C -56 -14 -66 -72 -30 -104 C -4 -120 38 -104 44 -72 C 60 -40 24 -6 0 0Z" fill="#d77fa6" opacity=".72"/>
+</g>
+<g transform="translate(294 366) rotate(124) scale(.32)">
+<path d="M0 0 C -56 -14 -66 -72 -30 -104 C -4 -120 38 -104 44 -72 C 60 -40 24 -6 0 0Z" fill="#f0b2c6" opacity=".62"/>
+</g>
+<path d="M0 -7 C 0.84 -0.84, 0.84 -0.84, 7 0 C 0.84 0.84, 0.84 0.84, 0 7 C -0.84 0.84, -0.84 0.84, -7 0 C -0.84 -0.84, -0.84 -0.84, 0 -7Z" transform="translate(66 282)" fill="#ffdfeb" opacity="0.85"/><path d="M0 -6 C 0.72 -0.72, 0.72 -0.72, 6 0 C 0.72 0.72, 0.72 0.72, 0 6 C -0.72 0.72, -0.72 0.72, -6 0 C -0.72 -0.72, -0.72 -0.72, 0 -6Z" transform="translate(300 240)" fill="#ffdfeb" opacity="0.75"/><path d="M0 -5 C 0.6 -0.6, 0.6 -0.6, 5 0 C 0.6 0.6, 0.6 0.6, 0 5 C -0.6 0.6, -0.6 0.6, -5 0 C -0.6 -0.6, -0.6 -0.6, 0 -5Z" transform="translate(244 70)" fill="#fff3da" opacity="0.8"/><path d="M0 -5 C 0.6 -0.6, 0.6 -0.6, 5 0 C 0.6 0.6, 0.6 0.6, 0 5 C -0.6 0.6, -0.6 0.6, -5 0 C -0.6 -0.6, -0.6 -0.6, 0 -5Z" transform="translate(96 386)" fill="#ffe8d5" opacity="0.65"/>
+<circle cx="42" cy="224" r="2" fill="#ffe4ef" opacity="0.75"/><circle cx="320" cy="208" r="2.2" fill="#ffe4ef" opacity="0.65"/><circle cx="286" cy="402" r="2" fill="#ffe4ef" opacity="0.6"/><circle cx="132" cy="54" r="2" fill="#fff4de" opacity="0.7"/>
+</svg>

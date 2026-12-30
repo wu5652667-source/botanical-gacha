@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="bg22" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#e3f1ec"/><stop offset="55%" stop-color="#a8d2c6"/><stop offset="100%" stop-color="#4e8983"/>
+      </linearGradient>
+      <radialGradient id="sun22" cx=".5" cy=".5" r=".5">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+<rect width="360" height="480" fill="url(#bg22)"/>
+<circle cx="96" cy="96" r="102" fill="url(#sun22)"/>
+<circle cx="96" cy="96" r="40" fill="#fffdf2" opacity="0.72"/>
+<ellipse cx="180" cy="430" rx="165" ry="34" fill="#2d6c6b" opacity="0.32"/>
+<ellipse cx="180" cy="430" rx="120" ry="20" fill="none" stroke="#d8f5ee" stroke-width="2" opacity="0.45"/>
+</svg>

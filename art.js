@@ -51,7 +51,7 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // Multi-layer 3D shadowbox window with independent floating plant model + SSR/SR holo flash foil
+  // Multi-layer 3D shadowbox window using true separated sky background + transparent plant cutout + SSR/SR holo foil
   function render3DPlantWindow(plant, opts = {}) {
     if (!plant) return '';
     const locked = !!opts.locked;
@@ -59,9 +59,17 @@ window.BotanicalArt = (function () {
     const isFlash = !locked && (plant.rarity === 'SSR' || plant.rarity === 'SR');
     const isSSR = !locked && plant.rarity === 'SSR';
     const showPills = opts.showPills !== false;
+    const bgSrc = `assets/plants/bg/${plant.no}.svg`;
+    const fgSrc = `assets/plants/fg/${plant.no}.svg`;
+    const lockCls = locked ? 'is-locked' : '';
+    const alt = locked ? '未收录植物' : plant.name;
     return `
-      <div class="depth-bg-layer">${renderPlantArt(plant, { locked })}</div>
-      <div class="depth-plant-layer">${renderPlantArt(plant, { locked })}</div>
+      <div class="depth-bg-layer">
+        <img src="${bgSrc}" alt="" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
+      </div>
+      <div class="depth-plant-layer">
+        <img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />
+      </div>
       <div class="depth-fg-layer">
         <span class="tarot-corner-star tl">✦</span>
         <span class="tarot-corner-star tr">✦</span>
