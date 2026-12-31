@@ -105,7 +105,7 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // UR Exclusive: Multi-layer Etched Laser Holographic 闪纹 (Diamond Cross-Hatch + Concentric Relief + Crystal Facets)
+  // UR Exclusive: Refined Airy Laser Holographic 闪纹 (Sparse Concentric Relief + Wide Laser Sheen + Minimal Prism Accents)
   function renderURFlashPatternHTML() {
     return `
       <div class="ur-foil-moire" aria-hidden="true"></div>
@@ -113,33 +113,23 @@ window.BotanicalArt = (function () {
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-foil-shards" aria-hidden="true">
         <defs>
           <linearGradient id="urShardA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7ef9f2" stop-opacity="0.55"/>
-            <stop offset="50%" stop-color="#d89eff" stop-opacity="0.22"/>
+            <stop offset="0%" stop-color="#7ef9f2" stop-opacity="0.38"/>
+            <stop offset="55%" stop-color="#d89eff" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#ff9ed6" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="urShardB" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.45"/>
-            <stop offset="48%" stop-color="#7df7ee" stop-opacity="0.26"/>
+            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.32"/>
+            <stop offset="50%" stop-color="#7df7ee" stop-opacity="0.16"/>
             <stop offset="100%" stop-color="#8bb8ff" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <!-- Geometric crystalline prism facets -->
-        <polygon points="0,0 112,0 38,148 0,94" fill="url(#urShardA)" opacity="0.5"/>
-        <polygon points="300,0 202,0 264,132 300,82" fill="url(#urShardB)" opacity="0.46"/>
-        <polygon points="0,248 64,174 118,262 0,322" fill="url(#urShardB)" opacity="0.34"/>
-        <polygon points="300,214 226,158 192,254 300,304" fill="url(#urShardA)" opacity="0.38"/>
-        <!-- Fine diagonal laser refraction hairlines -->
-        <g stroke="#d8fcff" stroke-width="0.7" opacity="0.38">
-          <line x1="-10" y1="78" x2="132" y2="-10"/>
-          <line x1="-10" y1="126" x2="188" y2="-10"/>
-          <line x1="120" y1="410" x2="310" y2="250"/>
-          <line x1="176" y1="410" x2="310" y2="298"/>
-        </g>
-        <!-- Crisp starlight cross glints -->
-        <g fill="#ffffff" opacity="0.75">
-          <path d="M52 72 l1.4 6.5 6.5 1.4-6.5 1.4-1.4 6.5-1.4-6.5-6.5-1.4 6.5-1.4z"/>
-          <path d="M248 86 l1.1 5.2 5.2 1.1-5.2 1.1-1.1 5.2-1.1-5.2-5.2-1.1 5.2-1.1z"/>
-          <path d="M238 242 l1.2 5.6 5.6 1.2-5.6 1.2-1.2 5.6-1.2-5.6-5.6-1.2 5.6-1.2z"/>
+        <!-- Two clean diagonal corner prism facets -->
+        <polygon points="0,0 104,0 32,126 0,84" fill="url(#urShardA)" opacity="0.45"/>
+        <polygon points="300,224 236,176 208,262 300,308" fill="url(#urShardB)" opacity="0.36"/>
+        <!-- Two crisp starlight cross glints -->
+        <g fill="#ffffff" opacity="0.68">
+          <path d="M52 72 l1.2 5.5 5.5 1.2-5.5 1.2-1.2 5.5-1.2-5.5-5.5-1.2 5.5-1.2z"/>
+          <path d="M244 92 l1.0 4.4 4.4 1.0-4.4 1.0-1.0 4.4-1.0-4.4-4.4-1.0 4.4-1.0z"/>
         </g>
       </svg>
     `;

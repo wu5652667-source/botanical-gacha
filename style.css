@@ -930,58 +930,47 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 6. UR Signature Etched Holographic 闪纹 (Laser Diamond Cross-Hatch + Concentric Relief + Prism Shards) */
+/* 6. UR Signature Etched Holographic 闪纹 (Refined & Airy: Wide Concentric Rings + Clean Diagonal Laser Lines) */
 .ur-foil-moire {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
   background-image:
     repeating-radial-gradient(
       circle at var(--mx, 50%) var(--my, 42%),
-      rgba(120, 248, 242, 0.22) 0px,
-      rgba(120, 248, 242, 0.22) 1.2px,
-      transparent 1.2px,
-      transparent 6.5px,
-      rgba(224, 152, 255, 0.18) 6.5px,
-      rgba(224, 152, 255, 0.18) 7.6px,
-      transparent 7.6px,
-      transparent 13px
+      rgba(128, 248, 242, 0.16) 0px,
+      rgba(128, 248, 242, 0.16) 1px,
+      transparent 1px,
+      transparent 26px
     );
   mix-blend-mode: color-dodge;
-  opacity: 0.62;
-  animation: urMoirePulse 4.6s ease-in-out infinite;
+  opacity: 0.34;
+  animation: urMoirePulse 5.2s ease-in-out infinite;
 }
 @keyframes urMoirePulse {
-  0%, 100% { opacity: 0.48; filter: hue-rotate(0deg); }
-  50% { opacity: 0.84; filter: hue-rotate(36deg); }
+  0%, 100% { opacity: 0.22; filter: hue-rotate(0deg); }
+  50% { opacity: 0.46; filter: hue-rotate(28deg); }
 }
 
 .ur-foil-etch {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
   background-image:
     repeating-linear-gradient(
-      45deg,
-      rgba(126, 250, 244, 0.24) 0px,
-      rgba(126, 250, 244, 0.24) 1px,
+      132deg,
+      rgba(138, 250, 244, 0.2) 0px,
+      rgba(138, 250, 244, 0.2) 1px,
       transparent 1px,
-      transparent 7px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(232, 160, 255, 0.22) 0px,
-      rgba(232, 160, 255, 0.22) 1px,
-      transparent 1px,
-      transparent 7px
+      transparent 22px
     );
   background-size: 200% 200%;
   background-position: var(--mx, 50%) var(--my, 50%);
   mix-blend-mode: screen;
-  opacity: 0.56;
-  -webkit-mask-image: linear-gradient(120deg, transparent 10%, rgba(0,0,0,0.95) 42%, rgba(0,0,0,0.95) 58%, transparent 90%);
-  mask-image: linear-gradient(120deg, transparent 10%, rgba(0,0,0,0.95) 42%, rgba(0,0,0,0.95) 58%, transparent 90%);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(120deg, transparent 22%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.92) 54%, transparent 78%);
+  mask-image: linear-gradient(120deg, transparent 22%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.92) 54%, transparent 78%);
   -webkit-mask-size: 240% 240%;
   mask-size: 240% 240%;
-  animation: urEtchSweep 4.2s ease-in-out infinite;
+  animation: urEtchSweep 4.6s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-foil-etch { opacity: 0.92; }
+.rarity-UR:hover .ur-foil-etch { opacity: 0.68; }
 @keyframes urEtchSweep {
   0%, 100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; }
   50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; }
@@ -990,13 +979,13 @@ html, body {
 .ur-foil-shards {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: 8;
-  mix-blend-mode: screen; opacity: 0.68;
-  animation: urShardsShimmer 3.8s ease-in-out infinite;
+  mix-blend-mode: screen; opacity: 0.42;
+  animation: urShardsShimmer 4.2s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-foil-shards { opacity: 0.96; }
+.rarity-UR:hover .ur-foil-shards { opacity: 0.72; }
 @keyframes urShardsShimmer {
-  0%, 100% { opacity: 0.52; filter: hue-rotate(0deg) brightness(1); }
-  50% { opacity: 0.88; filter: hue-rotate(24deg) brightness(1.24); }
+  0%, 100% { opacity: 0.32; filter: hue-rotate(0deg); }
+  50% { opacity: 0.62; filter: hue-rotate(20deg); }
 }
 
 /* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
