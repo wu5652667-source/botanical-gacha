@@ -112,10 +112,10 @@ window.BotanicalArt = (function () {
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
-    const pA1 = isCrimson ? '#ff6a78' : '#c4f4f2', pA2 = isCrimson ? '#ffd2b8' : '#d2ccfa';
-    const pB1 = isCrimson ? '#ffe6c8' : '#faf0d8', pB2 = isCrimson ? '#ff4a62' : '#e5d0f8';
-    const pC1 = isCrimson ? '#e32642' : '#d4c6f7', pC2 = isCrimson ? '#ffa6ae' : '#bcefed';
-    const bevelStroke = isCrimson ? '#ffe6e0' : '#f4fbfc';
+    const pA1 = isCrimson ? '#e88b92' : '#c4f4f2', pA2 = isCrimson ? '#f4dac8' : '#d2ccfa';
+    const pB1 = isCrimson ? '#faf0e0' : '#faf0d8', pB2 = isCrimson ? '#d95c6c' : '#e5d0f8';
+    const pC1 = isCrimson ? '#b83248' : '#d4c6f7', pC2 = isCrimson ? '#f0c4bc' : '#bcefed';
+    const bevelStroke = isCrimson ? '#faece4' : '#f4fbfc';
     return `
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true">
         <defs>

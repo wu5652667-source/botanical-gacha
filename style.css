@@ -976,75 +976,75 @@ html, body {
   62% { transform: scale(0.7) rotate(36deg); opacity: 0.45; }
 }
 
-/* === CRIMSON RUBY-GOLD UR THEME (彼岸花 · 绯月星穹) === */
+/* === ARISTOCRATIC CINNABAR & CHAMPAGNE-ROSE UR THEME (彼岸花 · 绯月星穹) === */
 .rarity-pill.UR.theme-crimson {
-  color: #29070d;
-  background: linear-gradient(125deg, #ffe8d6 0%, #ff8b94 38%, #e02844 72%, #ffd4a8 100%);
-  border: 1px solid rgba(255, 224, 214, 0.92);
-  box-shadow: 0 3px 14px -3px rgba(235, 58, 84, 0.72), 0 0 12px -2px rgba(255, 168, 148, 0.55);
+  color: #24090f;
+  background: linear-gradient(125deg, #f9efe2 0%, #f0b8b6 36%, #cc4154 72%, #f4dfc4 100%);
+  border: 1px solid rgba(250, 232, 224, 0.9);
+  box-shadow: 0 3px 14px -4px rgba(196, 56, 76, 0.56), 0 0 10px -2px rgba(244, 210, 192, 0.44);
 }
 .tarot-codex-card.rarity-UR.theme-crimson,
 .tilt-tarot.rarity-UR.theme-crimson {
-  border-color: rgba(255, 128, 140, 0.88);
-  animation: urAuraCrimson 4.4s ease-in-out infinite;
+  border-color: rgba(232, 148, 152, 0.82);
+  animation: urAuraCrimson 5.2s ease-in-out infinite;
 }
 @keyframes urAuraCrimson {
   0%, 100% {
-    border-color: rgba(255, 126, 138, 0.88);
-    box-shadow: 0 18px 46px -14px rgba(214, 34, 62, 0.56), 0 0 26px -8px rgba(255, 152, 136, 0.42);
+    border-color: rgba(226, 134, 142, 0.82);
+    box-shadow: 0 18px 44px -16px rgba(182, 38, 60, 0.46), 0 0 24px -8px rgba(242, 198, 184, 0.34);
   }
   50% {
-    border-color: rgba(255, 206, 168, 0.92);
-    box-shadow: 0 22px 54px -12px rgba(236, 48, 74, 0.68), 0 0 32px -6px rgba(255, 192, 156, 0.48);
+    border-color: rgba(246, 216, 194, 0.88);
+    box-shadow: 0 20px 50px -14px rgba(204, 52, 74, 0.54), 0 0 28px -8px rgba(246, 212, 190, 0.4);
   }
 }
 .tarot-codex-card.rarity-UR.theme-crimson::after,
 .tilt-tarot.rarity-UR.theme-crimson::after,
 .draw-front.rarity-UR.theme-crimson::after {
-  background: linear-gradient(125deg, #ffe2cc, #ff6b7a, #c41834, #ffb09c, #ff4d64, #ffe2cc);
+  background: linear-gradient(125deg, #f8ecdc, #e27d86, #9e2236, #ecc2b8, #d45264, #f8ecdc);
   background-size: 280% 280%;
 }
 .ur-aurora-veil.theme-crimson {
   background:
-    radial-gradient(ellipse 64% 48% at 50% 38%, rgba(255, 76, 98, 0.28), transparent 72%),
-    radial-gradient(ellipse 52% 42% at 64% 48%, rgba(214, 24, 56, 0.24), transparent 70%),
-    radial-gradient(ellipse 48% 38% at 36% 46%, rgba(255, 196, 156, 0.2), transparent 70%);
+    radial-gradient(ellipse 62% 46% at 52% 38%, rgba(214, 68, 86, 0.18), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 66% 48%, rgba(164, 34, 56, 0.16), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 36% 44%, rgba(246, 218, 190, 0.14), transparent 70%);
 }
 .ur-astro-backdrop.theme-crimson .ur-astro-svg {
-  filter: drop-shadow(0 0 7px rgba(255, 92, 112, 0.45));
+  filter: drop-shadow(0 0 5px rgba(235, 138, 146, 0.35));
 }
 .ur-emboss-bevel.theme-crimson {
   box-shadow:
-    inset 1.4px 1.4px 1px rgba(255, 224, 214, 0.36),
-    inset -1.6px -1.8px 1.8px rgba(26, 2, 8, 0.78),
-    inset 0 0 0 2.5px rgba(255, 94, 114, 0.12);
+    inset 1.4px 1.4px 1px rgba(252, 234, 224, 0.32),
+    inset -1.6px -1.8px 1.8px rgba(20, 4, 9, 0.74),
+    inset 0 0 0 2.5px rgba(226, 118, 128, 0.08);
 }
 .ur-glitter-dust.theme-crimson {
   background-image:
-    radial-gradient(circle, rgba(255, 246, 232, 0.94) 0.85px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 112, 128, 0.9) 0.95px, transparent 1.65px),
-    radial-gradient(circle, rgba(255, 194, 158, 0.88) 0.85px, transparent 1.5px),
-    radial-gradient(circle, rgba(235, 52, 82, 0.85) 0.85px, transparent 1.5px);
+    radial-gradient(circle, rgba(255, 248, 238, 0.92) 0.85px, transparent 1.5px),
+    radial-gradient(circle, rgba(244, 152, 160, 0.86) 0.9px, transparent 1.6px),
+    radial-gradient(circle, rgba(246, 216, 186, 0.86) 0.85px, transparent 1.5px),
+    radial-gradient(circle, rgba(214, 72, 92, 0.8) 0.8px, transparent 1.45px);
 }
 .foil-ur.theme-crimson {
   background:
-    radial-gradient(circle 155px at var(--mx, 50%) var(--my, 50%), rgba(255, 232, 220, 0.54), transparent 62%),
+    radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), rgba(255, 242, 232, 0.48), transparent 62%),
     linear-gradient(
       122deg,
-      rgba(255, 96, 114, 0.3) 10%,
-      rgba(218, 28, 58, 0.28) 36%,
-      rgba(255, 168, 148, 0.3) 62%,
-      rgba(255, 222, 178, 0.28) 84%,
-      rgba(242, 68, 92, 0.28) 96%
+      rgba(224, 96, 112, 0.24) 12%,
+      rgba(176, 42, 66, 0.2) 38%,
+      rgba(240, 186, 174, 0.26) 64%,
+      rgba(248, 230, 198, 0.24) 84%,
+      rgba(210, 78, 96, 0.22) 96%
     );
 }
 .holo-prism-beam.theme-crimson {
   background: linear-gradient(
     118deg,
     transparent 40%,
-    rgba(255, 108, 124, 0.26) 47%,
-    rgba(255, 242, 228, 0.52) 50%,
-    rgba(255, 168, 148, 0.26) 53%,
+    rgba(242, 148, 154, 0.2) 47%,
+    rgba(255, 248, 238, 0.46) 50%,
+    rgba(244, 200, 184, 0.2) 53%,
     transparent 60%
   );
 }
