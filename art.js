@@ -105,7 +105,7 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // UR Exclusive: Crushed-Crystal Prismatic Glitter (碎闪)
+  // UR Exclusive: Embossed Prismatic Polygons (棱镜多边形 + 浮雕压纹) + Crushed-Crystal Glitter (碎闪)
   function renderURFlashPatternHTML() {
     const flecks = [
       { l: 14, t: 18, s: 7, d: 0.2, dur: 2.3, c: '#ffffff' },
@@ -122,6 +122,54 @@ window.BotanicalArt = (function () {
       { l: 56, t: 14, s: 4, d: 1.5, dur: 2.2, c: '#ffffff' }
     ];
     return `
+      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets" aria-hidden="true">
+        <defs>
+          <linearGradient id="urPolyA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#84faf2" stop-opacity="0.46"/>
+            <stop offset="52%" stop-color="#a8c2ff" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#e29eff" stop-opacity="0.04"/>
+          </linearGradient>
+          <linearGradient id="urPolyB" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.4"/>
+            <stop offset="48%" stop-color="#ff9fd6" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#7ef8ee" stop-opacity="0.04"/>
+          </linearGradient>
+          <linearGradient id="urPolyC" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d89eff" stop-opacity="0.38"/>
+            <stop offset="55%" stop-color="#7cf7ee" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <!-- Embossed shadow offset (gives carved 3D relief depth to polygon edges) -->
+        <g transform="translate(1.4 1.8)" fill="none" stroke="#031018" stroke-width="1.25" opacity="0.55">
+          <polygon points="0,0 116,0 54,88 0,124"/>
+          <polygon points="116,0 198,0 144,44 54,88"/>
+          <polygon points="300,0 198,0 246,96 300,132"/>
+          <polygon points="0,124 54,88 28,218 0,256"/>
+          <polygon points="300,132 246,96 272,228 300,268"/>
+          <polygon points="0,256 28,218 104,316 0,342"/>
+          <polygon points="300,268 272,228 198,322 300,348"/>
+        </g>
+        <!-- Cut-crystal prismatic polygon fills -->
+        <polygon points="0,0 116,0 54,88 0,124" fill="url(#urPolyA)"/>
+        <polygon points="116,0 198,0 144,44 54,88" fill="url(#urPolyB)" opacity="0.72"/>
+        <polygon points="300,0 198,0 246,96 300,132" fill="url(#urPolyC)"/>
+        <polygon points="0,124 54,88 28,218 0,256" fill="url(#urPolyB)" opacity="0.62"/>
+        <polygon points="300,132 246,96 272,228 300,268" fill="url(#urPolyA)" opacity="0.65"/>
+        <polygon points="0,256 28,218 104,316 0,342" fill="url(#urPolyC)" opacity="0.52"/>
+        <polygon points="300,268 272,228 198,322 300,348" fill="url(#urPolyB)" opacity="0.56"/>
+        <!-- Raised embossed top-left highlight bevel edges -->
+        <g fill="none" stroke="#f0feff" stroke-width="0.95" opacity="0.58">
+          <polygon points="0,0 116,0 54,88 0,124"/>
+          <polygon points="116,0 198,0 144,44 54,88"/>
+          <polygon points="300,0 198,0 246,96 300,132"/>
+          <polygon points="0,124 54,88 28,218 0,256"/>
+          <polygon points="300,132 246,96 272,228 300,268"/>
+          <polygon points="0,256 28,218 104,316 0,342"/>
+          <polygon points="300,268 272,228 198,322 300,348"/>
+        </g>
+      </svg>
+      <div class="ur-emboss-bevel" aria-hidden="true"></div>
       <div class="ur-glitter-dust" aria-hidden="true"></div>
       <div class="ur-glitter-stars" aria-hidden="true">
         ${flecks.map((f) => `<span class="ur-glitter-fleck" style="left:${f.l}%;top:${f.t}%;font-size:${f.s}px;color:${f.c};animation-duration:${f.dur}s;animation-delay:-${f.d}s;">✦</span>`).join('')}
