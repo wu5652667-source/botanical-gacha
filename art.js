@@ -172,6 +172,43 @@ window.BotanicalArt = (function () {
     `;
   }
 
+  // UR Exclusive: Weightless Drifting Silk Petals Animation (花瓣飘落动态)
+  function renderURPetalsHTML(plant) {
+    const isCrimson = plant && plant.urTheme === 'crimson';
+    const cTop = isCrimson ? '#ff6a76' : '#fffdf4';
+    const cMid = isCrimson ? '#d4223a' : '#d8f2ee';
+    const cDeep = isCrimson ? '#7d0c1e' : '#96c8c4';
+    const cRim = isCrimson ? '#ffd8ce' : '#ffffff';
+    const petals = [
+      { l: 12, s: 16, d: 0.4, dur: 7.8, sway: 3.4, rot: -18 },
+      { l: 28, s: 12, d: 3.2, dur: 9.2, sway: 4.1, rot: 24 },
+      { l: 46, s: 15, d: 1.7, dur: 8.4, sway: 3.7, rot: -12 },
+      { l: 64, s: 11, d: 5.1, dur: 9.8, sway: 4.3, rot: 32 },
+      { l: 78, s: 17, d: 2.5, dur: 7.4, sway: 3.2, rot: -26 },
+      { l: 88, s: 13, d: 6.3, dur: 8.9, sway: 3.9, rot: 16 },
+      { l: 36, s: 10, d: 4.6, dur: 10.4, sway: 4.5, rot: -8 }
+    ];
+    return `
+      <div class="ur-falling-petals" aria-hidden="true">
+        ${petals.map((pt, idx) => `
+          <span class="ur-petal-wrap" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
+            <svg viewBox="0 0 28 16" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
+              <defs>
+                <linearGradient id="upet${isCrimson ? 'C' : 'M'}${idx}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="${cTop}"/>
+                  <stop offset="55%" stop-color="${cMid}"/>
+                  <stop offset="100%" stop-color="${cDeep}"/>
+                </linearGradient>
+              </defs>
+              <path d="M2 10 C 7 2, 18 1, 26 6 C 20 13, 10 15, 2 10 Z" fill="url(#upet${isCrimson ? 'C' : 'M'}${idx})" stroke="${cRim}" stroke-opacity="0.48" stroke-width="0.6"/>
+              <path d="M4 9.5 Q 14 5.5 23 6.5" fill="none" stroke="${cRim}" stroke-opacity="0.42" stroke-width="0.55" stroke-linecap="round"/>
+            </svg>
+          </span>
+        `).join('')}
+      </div>
+    `;
+  }
+
   // Multi-layer parallax Tarot card window with distinct SR / SSR / UR dynamic flash & etched foil effects
   function render3DPlantWindow(plant, opts = {}) {
     if (!plant) return '';
@@ -192,6 +229,7 @@ window.BotanicalArt = (function () {
           <img src="${plant.image}" alt="${alt}" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
         </div>
         ${isUR ? renderURAstrolabeSVG(plant) : ''}
+        ${isUR ? renderURPetalsHTML(plant) : ''}
         <div class="depth-fg-layer">
           <span class="tarot-corner-star tl">✦</span>
           <span class="tarot-corner-star tr">✦</span>
@@ -219,6 +257,7 @@ window.BotanicalArt = (function () {
           ? `<div class="ur-plant-bob ${isCrimson ? 'theme-crimson' : ''}"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
           : `<img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />`}
       </div>
+      ${isUR ? renderURPetalsHTML(plant) : ''}
       <div class="depth-fg-layer">
         <span class="tarot-corner-star tl">✦</span>
         <span class="tarot-corner-star tr">✦</span>

@@ -989,6 +989,38 @@ html, body {
   62% { transform: scale(0.7) rotate(36deg); opacity: 0.45; }
 }
 
+/* 6. UR Drifting Silk Petals Animation (花瓣飘落动态) */
+.ur-falling-petals {
+  position: absolute; inset: 0; pointer-events: none; z-index: 7; overflow: hidden;
+}
+.ur-petal-wrap {
+  position: absolute; top: -12%;
+  opacity: 0;
+  animation-name: urPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+.ur-petal-svg {
+  display: block; height: auto;
+  filter: drop-shadow(0 2px 4px rgba(10, 2, 6, 0.45));
+  animation-name: urPetalSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes urPetalFall {
+  0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
+  12%  { opacity: 0.88; }
+  82%  { opacity: 0.82; }
+  100% { transform: translate3d(-24px, 430px, 0); opacity: 0; }
+}
+@keyframes urPetalSway {
+  0%   { transform: translateX(-14px) rotate(calc(var(--p-rot, 0deg) - 24deg)) rotateY(0deg); }
+  50%  { transform: translateX(6px) rotate(calc(var(--p-rot, 0deg) + 12deg)) rotateY(42deg); }
+  100% { transform: translateX(18px) rotate(calc(var(--p-rot, 0deg) + 36deg)) rotateY(-28deg); }
+}
+
 /* === ARISTOCRATIC CINNABAR & CHAMPAGNE-ROSE UR THEME (彼岸花 · 绯月星穹) === */
 .rarity-pill.UR.theme-crimson {
   color: #24090f;
