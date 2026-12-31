@@ -51,7 +51,142 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // Multi-layer parallax Tarot card window with distinct SR / SSR / UR holographic flash foil effects
+  // Ornate Art Nouveau Botanical Tarot Filigree Frame (rarity-tiered precision linework)
+  function renderCardFiligreeSVG(plant, locked) {
+    const r = locked ? 'N' : plant.rarity;
+    const stroke =
+      r === 'UR'  ? '#a6f7e8' :
+      r === 'SSR' ? '#f5cf78' :
+      r === 'SR'  ? '#d2b0f6' :
+      r === 'R'   ? '#9cd0ee' :
+                    '#a9cbb8';
+    const accent =
+      r === 'UR'  ? '#ffe394' :
+      r === 'SSR' ? '#fff2c2' :
+      r === 'SR'  ? '#f0dcff' :
+      r === 'R'   ? '#d9f0ff' :
+                    '#dfeee4';
+    const isHigh = r === 'SSR' || r === 'UR';
+    const isUR = r === 'UR';
+    const isSR = r === 'SR';
+
+    return `
+      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="card-filigree-svg rarity-${r}" aria-hidden="true">
+        <!-- Ultra-fine outer & inner tarot hairlines -->
+        <rect x="6.5" y="6.5" width="287" height="387" rx="11" fill="none" stroke="${stroke}" stroke-width="${isHigh ? '1.05' : '0.8'}" opacity="${isHigh ? '0.68' : '0.42'}"/>
+        <rect x="11.5" y="11.5" width="277" height="377" rx="8" fill="none" stroke="${stroke}" stroke-width="0.6" stroke-dasharray="${isUR ? '4 3' : isHigh ? '5 4' : '2 5'}" opacity="${isHigh ? '0.48' : '0.26'}"/>
+
+        <!-- Upper cathedral / celestial botanical arch framing the plant -->
+        <path d="M16 112 L16 56 Q16 18 54 18 L246 18 Q284 18 284 56 L284 112" fill="none" stroke="${accent}" stroke-width="${isHigh ? '0.9' : '0.65'}" opacity="${isHigh ? '0.52' : '0.28'}"/>
+        ${isHigh || isSR ? `
+          <path d="M32 42 Q150 6 268 42" fill="none" stroke="${accent}" stroke-width="0.8" opacity="${isUR ? '0.66' : '0.44'}"/>
+          <circle cx="150" cy="21" r="2.2" fill="${accent}" opacity="0.88"/>
+          <circle cx="136" cy="23.5" r="1.1" fill="${stroke}" opacity="0.72"/>
+          <circle cx="164" cy="23.5" r="1.1" fill="${stroke}" opacity="0.72"/>
+        ` : ''}
+
+        <!-- Art Nouveau botanical corner vine flourishes -->
+        <g fill="none" stroke="${accent}" stroke-width="${isHigh ? '1.1' : '0.85'}" stroke-linecap="round" opacity="${isHigh ? '0.82' : '0.5'}">
+          <!-- Top-Left -->
+          <path d="M12 34 L12 16 Q12 12 16 12 L34 12"/>
+          <path d="M15 26 C18 19 21 17 28 15"/>
+          <circle cx="16" cy="16" r="1.4" fill="${accent}" stroke="none"/>
+          <!-- Top-Right -->
+          <path d="M288 34 L288 16 Q288 12 284 12 L266 12"/>
+          <path d="M285 26 C282 19 279 17 272 15"/>
+          <circle cx="284" cy="16" r="1.4" fill="${accent}" stroke="none"/>
+          <!-- Bottom-Left -->
+          <path d="M12 366 L12 384 Q12 388 16 388 L34 388"/>
+          <path d="M15 374 C18 381 21 383 28 385"/>
+          <circle cx="16" cy="384" r="1.4" fill="${accent}" stroke="none"/>
+          <!-- Bottom-Right -->
+          <path d="M288 366 L288 384 Q288 388 284 388 L266 388"/>
+          <path d="M285 374 C282 381 279 383 272 385"/>
+          <circle cx="284" cy="384" r="1.4" fill="${accent}" stroke="none"/>
+        </g>
+
+        <!-- Mid-edge herbarium specimen ticks & diamond studs -->
+        <g stroke="${stroke}" stroke-width="0.7" opacity="${isHigh ? '0.62' : '0.35'}">
+          <line x1="6.5" y1="168" x2="12" y2="168"/>
+          <line x1="6.5" y1="184" x2="10.5" y2="184"/>
+          <line x1="6.5" y1="200" x2="13.5" y2="200"/>
+          <line x1="6.5" y1="216" x2="10.5" y2="216"/>
+          <line x1="6.5" y1="232" x2="12" y2="232"/>
+          <line x1="293.5" y1="168" x2="288" y2="168"/>
+          <line x1="293.5" y1="184" x2="289.5" y2="184"/>
+          <line x1="293.5" y1="200" x2="286.5" y2="200"/>
+          <line x1="293.5" y1="216" x2="289.5" y2="216"/>
+          <line x1="293.5" y1="232" x2="288" y2="232"/>
+        </g>
+        <polygon points="10,200 13,196.5 16,200 13,203.5" fill="${accent}" opacity="${isHigh ? '0.82' : '0.45'}"/>
+        <polygon points="290,200 287,196.5 284,200 287,203.5" fill="${accent}" opacity="${isHigh ? '0.82' : '0.45'}"/>
+
+        ${isUR ? `
+          <!-- UR Celestial Starburst Corner Emblems -->
+          <g fill="${accent}" opacity="0.88" class="ur-filigree-pulse">
+            <path d="M24 44 l1.4 3.4 3.4 1.4-3.4 1.4L24 53.6l-1.4-3.4-3.4-1.4 3.4-1.4z"/>
+            <path d="M276 44 l1.4 3.4 3.4 1.4-3.4 1.4L276 53.6l-1.4-3.4-3.4-1.4 3.4-1.4z"/>
+          </g>
+        ` : ''}
+      </svg>
+    `;
+  }
+
+  // UR Exclusive: Counter-rotating Celestial Astrolabe Ring sitting BEHIND the plant cutout
+  function renderURAstrolabeSVG() {
+    return `
+      <div class="ur-aurora-veil" aria-hidden="true"></div>
+      <div class="ur-astro-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-outer">
+          <defs>
+            <linearGradient id="urRingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe28a"/>
+              <stop offset="45%" stop-color="#84f7e4"/>
+              <stop offset="100%" stop-color="#d8a2ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="130" cy="130" r="108" fill="none" stroke="url(#urRingGrad)" stroke-width="1.15" stroke-dasharray="6 7" opacity="0.72"/>
+          <circle cx="130" cy="130" r="94" fill="none" stroke="url(#urRingGrad)" stroke-width="0.75" opacity="0.5"/>
+          ${[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+            const rad = deg * Math.PI / 180;
+            const x = (130 + Math.cos(rad) * 108).toFixed(1);
+            const y = (130 + Math.sin(rad) * 108).toFixed(1);
+            return `<circle cx="${x}" cy="${y}" r="${deg % 90 === 0 ? 3.2 : 1.8}" fill="${deg % 90 === 0 ? '#fff4cf' : '#8cf7e6'}" opacity="0.9"/>`;
+          }).join('')}
+        </svg>
+        <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-inner">
+          <polygon points="130,44 146,114 216,130 146,146 130,216 114,146 44,130 114,114" fill="none" stroke="#ffe7a8" stroke-width="0.8" opacity="0.52"/>
+          <circle cx="130" cy="130" r="68" fill="none" stroke="#9cf6ea" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.58"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  // UR Exclusive: Floating Bioluminescent Starlight Motes & Twinkling Star-Glints
+  function renderURMotesHTML() {
+    const motes = [
+      { l: 14, d: 0.0, dur: 4.8, s: 4.5, c: '#ffe79e' },
+      { l: 28, d: 1.4, dur: 5.6, s: 3.5, c: '#8df7e8' },
+      { l: 44, d: 2.6, dur: 4.4, s: 5.0, c: '#fff8de' },
+      { l: 60, d: 0.8, dur: 5.2, s: 3.8, c: '#e3b0ff' },
+      { l: 74, d: 2.1, dur: 4.9, s: 4.2, c: '#9cf5ff' },
+      { l: 86, d: 3.2, dur: 5.4, s: 3.6, c: '#ffe292' }
+    ];
+    const glints = [
+      { l: 20, t: 24, d: 0.3, s: 12 },
+      { l: 79, t: 20, d: 1.5, s: 11 },
+      { l: 84, t: 54, d: 2.4, s: 9 },
+      { l: 16, t: 58, d: 1.9, s: 10 }
+    ];
+    return `
+      <div class="ur-floating-motes" aria-hidden="true">
+        ${motes.map((m) => `<span class="ur-mote" style="left:${m.l}%;width:${m.s}px;height:${m.s}px;background:${m.c};box-shadow:0 0 ${m.s * 2.2}px ${m.c};animation-duration:${m.dur}s;animation-delay:-${m.d}s;"></span>`).join('')}
+        ${glints.map((g) => `<span class="ur-star-glint" style="left:${g.l}%;top:${g.t}%;font-size:${g.s}px;animation-delay:-${g.d}s;">✦</span>`).join('')}
+      </div>
+    `;
+  }
+
+  // Multi-layer parallax Tarot card window with refined filigree & distinct SR / SSR / UR dynamic flash effects
   function render3DPlantWindow(plant, opts = {}) {
     if (!plant) return '';
     const locked = !!opts.locked;
@@ -68,12 +203,16 @@ window.BotanicalArt = (function () {
       <div class="depth-bg-layer">
         <img src="${bgSrc}" alt="" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
       </div>
+      ${isUR ? renderURAstrolabeSVG() : ''}
       <div class="depth-plant-layer">
-        <img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />
+        ${isUR
+          ? `<div class="ur-plant-bob"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
+          : `<img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />`}
       </div>
+      ${isUR ? renderURMotesHTML() : ''}
+      <div class="card-vignette-polish"></div>
       <div class="depth-fg-layer">
-        <span class="tarot-corner-star tl">✦</span>
-        <span class="tarot-corner-star tr">✦</span>
+        ${renderCardFiligreeSVG(plant, locked)}
         ${showPills && syn ? `
           <div class="art-overlay-pills">
             <span class="art-mini-pill" style="color:${syn.color}">${icon(syn.icon)}${plant.habitat}</span>

@@ -719,25 +719,45 @@ html, body {
 /* Seamless flush-bottom dark-glass lore panel — sits cleanly in front of plant with zero bottom gap */
 .codex-face-overlay {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 22;
-  padding: 24px 12px 11px;
-  background: linear-gradient(180deg, rgba(5, 16, 18, 0) 0%, rgba(5, 16, 18, 0.84) 24%, rgba(5, 16, 18, 0.96) 62%, rgba(4, 14, 16, 0.99) 100%);
+  padding: 22px 13px 11px;
+  background: linear-gradient(180deg, rgba(5, 16, 18, 0) 0%, rgba(5, 16, 18, 0.86) 22%, rgba(5, 16, 18, 0.96) 58%, rgba(4, 14, 16, 0.99) 100%);
   transform: translateZ(16px);
-  display: flex; flex-direction: column; gap: 4px;
+  display: flex; flex-direction: column; gap: 3.5px;
 }
 .tarot-codex-card.rarity-N .codex-face-overlay {
-  background: linear-gradient(180deg, rgba(6, 20, 20, 0) 0%, rgba(7, 22, 22, 0.86) 24%, rgba(6, 18, 19, 0.97) 64%, rgba(5, 15, 16, 0.99) 100%);
+  background: linear-gradient(180deg, rgba(6, 20, 20, 0) 0%, rgba(7, 22, 22, 0.86) 22%, rgba(6, 18, 19, 0.97) 60%, rgba(5, 15, 16, 0.99) 100%);
 }
 .codex-face-pills {
   display: flex; justify-content: space-between; align-items: center; gap: 4px;
 }
+.codex-en-sub {
+  font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(232, 201, 135, 0.62); line-height: 1.1; margin-top: -1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.codex-filigree-divider {
+  display: flex; align-items: center; gap: 6px; margin: 1px 0;
+  font-size: 7px; color: rgba(232, 201, 135, 0.68); line-height: 1;
+}
+.codex-filigree-divider::before,
+.codex-filigree-divider::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 201, 135, 0.42), transparent);
+}
+.codex-skill-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 9.5px; color: var(--gold-hi);
+  background: rgba(232, 201, 135, 0.1); border: 1px solid rgba(232, 201, 135, 0.28);
+  padding: 1px 6px; border-radius: 999px; white-space: nowrap;
+}
 .codex-face-desc {
-  margin: 0; font-size: 10.5px; line-height: 1.48; color: #d4e2da; font-weight: 300;
+  margin: 0; font-size: 10px; line-height: 1.44; color: #d4e2da; font-weight: 300;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .codex-face-meta {
   display: flex; justify-content: space-between; align-items: center; gap: 4px;
-  padding-top: 5px; margin-top: 2px; border-top: 1px solid rgba(232, 201, 135, 0.18);
-  font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  padding-top: 4px; margin-top: 1px; border-top: 1px solid rgba(232, 201, 135, 0.18);
+  font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .codex-face-meta strong { color: var(--gold-hi); }
 .tarot-codex-card:hover {
@@ -825,13 +845,151 @@ html, body {
 .plant-cutout-img.is-locked {
   filter: brightness(0) saturate(0) opacity(0.55);
 }
-/* Floating foreground depth stardust layer */
+/* Floating foreground depth filigree & emblem layer */
 .depth-fg-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 12;
   transform: translate3d(calc(var(--px, 0px) * 1.15), calc(var(--py, 0px) * 1.15), 12px);
   transition: transform 0.14s ease-out;
 }
 .depth-fg-layer::after { display: none; }
+
+/* Fine Botanical Tarot Filigree Frame & Inner Vignette Polish */
+.card-filigree-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.72));
+}
+.card-filigree-svg.rarity-UR {
+  filter: drop-shadow(0 0 4px rgba(154, 248, 232, 0.55)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+.card-filigree-svg.rarity-SSR {
+  filter: drop-shadow(0 0 3px rgba(246, 202, 102, 0.48)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.78));
+}
+.ur-filigree-pulse {
+  animation: urFiligreePulse 2.6s ease-in-out infinite;
+}
+@keyframes urFiligreePulse {
+  0%, 100% { opacity: 0.58; }
+  50% { opacity: 1; }
+}
+.card-vignette-polish {
+  position: absolute; inset: 0; pointer-events: none; z-index: 6;
+  background: radial-gradient(ellipse at 50% 42%, transparent 56%, rgba(3, 12, 14, 0.42) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 220, 0.14);
+}
+
+/* === UR · 星穹 LIVING DYNAMIC CARD ANIMATIONS === */
+/* 1. Breathing cosmic aurora veil behind UR plant */
+.ur-aurora-veil {
+  position: absolute; inset: -12%; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 36%, rgba(132, 248, 230, 0.28), transparent 72%),
+    radial-gradient(ellipse 56% 46% at 32% 52%, rgba(255, 214, 118, 0.24), transparent 70%),
+    radial-gradient(ellipse 56% 46% at 70% 48%, rgba(214, 148, 255, 0.26), transparent 70%);
+  mix-blend-mode: screen;
+  animation: urAuroraBreath 5.2s ease-in-out infinite;
+}
+@keyframes urAuroraBreath {
+  0%, 100% { opacity: 0.55; transform: scale(1) rotate(0deg); filter: hue-rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.07) rotate(6deg); filter: hue-rotate(24deg); }
+}
+
+/* 2. Counter-rotating celestial astrolabe rings behind UR plant */
+.ur-astro-backdrop {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  display: grid; place-items: center;
+  transform: translate3d(calc(var(--px, 0px) * -0.18), calc(var(--py, 0px) * -0.18), 2px);
+  transition: transform 0.14s ease-out;
+}
+.ur-astro-svg {
+  position: absolute; width: 88%; height: auto; aspect-ratio: 1 / 1;
+  top: 7%; mix-blend-mode: screen;
+  filter: drop-shadow(0 0 8px rgba(138, 248, 232, 0.45));
+}
+.ur-astro-outer { animation: urAstroSpinCW 26s linear infinite; }
+.ur-astro-inner { animation: urAstroSpinCCW 18s linear infinite; opacity: 0.78; }
+@keyframes urAstroSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes urAstroSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+/* 3. Living levitation & radiant prismatic rim glow on UR plant cutout (nested so parallax never conflicts) */
+.ur-plant-bob {
+  width: 100%; height: 100%;
+  animation: urPlantLevitate 4.4s ease-in-out infinite;
+  will-change: transform, filter;
+}
+@keyframes urPlantLevitate {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 6px rgba(142, 247, 230, 0.34)) drop-shadow(0 0 14px rgba(255, 220, 128, 0.2));
+  }
+  50% {
+    transform: translateY(-4.5px) scale(1.018);
+    filter: drop-shadow(0 0 10px rgba(255, 228, 146, 0.56)) drop-shadow(0 0 18px rgba(214, 152, 255, 0.38));
+  }
+}
+
+/* 4. Rising bioluminescent starlight motes & twinkling 4-point star glints */
+.ur-floating-motes {
+  position: absolute; inset: 0; pointer-events: none; z-index: 7; overflow: hidden;
+}
+.ur-mote {
+  position: absolute; bottom: 14%; border-radius: 50%;
+  opacity: 0;
+  animation-name: urMoteRise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes urMoteRise {
+  0%   { transform: translate3d(0, 14px, 0) scale(0.45); opacity: 0; }
+  20%  { opacity: 0.92; }
+  55%  { transform: translate3d(9px, -78px, 0) scale(1.08); opacity: 0.78; }
+  85%  { opacity: 0.42; }
+  100% { transform: translate3d(-7px, -172px, 0) scale(0.3); opacity: 0; }
+}
+.ur-star-glint {
+  position: absolute; color: #fff8dc; line-height: 1;
+  text-shadow: 0 0 8px rgba(138, 248, 232, 0.95), 0 0 14px rgba(255, 220, 128, 0.85);
+  animation: urStarTwinkle 2.8s ease-in-out infinite;
+}
+@keyframes urStarTwinkle {
+  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.22) rotate(45deg); opacity: 1; }
+}
+
+/* 5. Animated flowing rainbow-gold energy border around UR cards */
+.tarot-codex-card.rarity-UR::after,
+.tilt-tarot.rarity-UR::after,
+.draw-front.rarity-UR::after {
+  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.8px;
+  background: linear-gradient(125deg, #ffe28c, #82f7e4, #90bcff, #df9cff, #ffadd2, #ffe28c);
+  background-size: 280% 280%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none; z-index: 26;
+  animation: urBorderEnergy 4.2s linear infinite;
+}
+@keyframes urBorderEnergy {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Large Detail Modal tarot nameplate overlay */
+.tilt-card-footer {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 22;
+  padding: 20px 14px 12px; text-align: center; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 16, 18, 0.82) 38%, rgba(4, 13, 15, 0.96) 100%);
+  transform: translateZ(16px);
+}
+.tilt-card-name {
+  font-family: var(--font-serif); font-size: 17px; font-weight: 600;
+  color: var(--gold-hi); letter-spacing: 0.14em;
+}
+.tilt-card-en {
+  font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(232, 201, 135, 0.72); margin-top: 2px;
+}
 
 /* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
 .holo-foil {

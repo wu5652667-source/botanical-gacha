@@ -1572,8 +1572,10 @@
               </div>
               <div class="codex-row">
                 <span class="codex-name">${o ? p.name : '未收录花契'}</span>
-                <span class="art-mini-pill">${p.role}</span>
+                <span class="codex-skill-chip">✦ ${p.skillName}</span>
               </div>
+              <div class="codex-en-sub">${p.en} · ${p.role}</div>
+              <div class="codex-filigree-divider">◆</div>
               <p class="codex-face-desc">${o ? p.description : `“${p.flowerLanguage}” · 栖息于${p.habitat}`}</p>
               <div class="codex-face-meta">
                 <span>血 <strong>${st.maxHp}</strong> · 攻 <strong>${st.atk}</strong></span>
@@ -1604,9 +1606,20 @@
     document.getElementById('detailContent').innerHTML = `
       <div class="tilt-stage">
         <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
-          <div class="codex-card-surface" style="width:100%;height:100%;">${ART.render3DPlantWindow(p, { locked: !o })}</div>
+          <div class="codex-card-surface" style="width:100%;height:100%;">
+            ${ART.render3DPlantWindow(p, { locked: !o, showPills: false })}
+            <div class="codex-top-bar">
+              <span class="codex-roman-pill">${p.roman} · ${p.arcana}</span>
+              <span class="rarity-pill ${p.rarity}">${p.rarity} · ${cfg.label}</span>
+            </div>
+            <div class="tilt-card-footer">
+              <div class="codex-filigree-divider" style="margin-bottom:5px;">✦</div>
+              <div class="tilt-card-name">${o ? p.name : '未收录花契'}</div>
+              <div class="tilt-card-en">${p.en} · NO.${p.no}</div>
+            </div>
+          </div>
         </div>
-        <div class="tilt-drag-hint">✦ 移动光标欣赏分层景深与 ${p.rarity === 'UR' ? 'UR 七彩棱镜闪卡' : p.rarity === 'SSR' ? 'SSR 鎏金星砂闪卡' : p.rarity === 'SR' ? 'SR 紫晶丝绸闪卡' : '塔罗卡面'}</div>
+        <div class="tilt-drag-hint">✦ 移动光标欣赏分层景深与 ${p.rarity === 'UR' ? 'UR 星穹动态棱镜闪卡' : p.rarity === 'SSR' ? 'SSR 鎏金星砂闪卡' : p.rarity === 'SR' ? 'SR 紫晶丝绸闪卡' : '塔罗花契卡面'}</div>
       </div>
       <div>
         <div class="detail-roman">ARCANA ${p.roman} · ${p.arcana} · ${p.habitat}</div>
