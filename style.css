@@ -719,45 +719,25 @@ html, body {
 /* Seamless flush-bottom dark-glass lore panel — sits cleanly in front of plant with zero bottom gap */
 .codex-face-overlay {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 22;
-  padding: 22px 13px 11px;
-  background: linear-gradient(180deg, rgba(5, 16, 18, 0) 0%, rgba(5, 16, 18, 0.86) 22%, rgba(5, 16, 18, 0.96) 58%, rgba(4, 14, 16, 0.99) 100%);
+  padding: 24px 12px 11px;
+  background: linear-gradient(180deg, rgba(5, 16, 18, 0) 0%, rgba(5, 16, 18, 0.84) 24%, rgba(5, 16, 18, 0.96) 62%, rgba(4, 14, 16, 0.99) 100%);
   transform: translateZ(16px);
-  display: flex; flex-direction: column; gap: 3.5px;
+  display: flex; flex-direction: column; gap: 4px;
 }
 .tarot-codex-card.rarity-N .codex-face-overlay {
-  background: linear-gradient(180deg, rgba(6, 20, 20, 0) 0%, rgba(7, 22, 22, 0.86) 22%, rgba(6, 18, 19, 0.97) 60%, rgba(5, 15, 16, 0.99) 100%);
+  background: linear-gradient(180deg, rgba(6, 20, 20, 0) 0%, rgba(7, 22, 22, 0.86) 24%, rgba(6, 18, 19, 0.97) 64%, rgba(5, 15, 16, 0.99) 100%);
 }
 .codex-face-pills {
   display: flex; justify-content: space-between; align-items: center; gap: 4px;
 }
-.codex-en-sub {
-  font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(232, 201, 135, 0.62); line-height: 1.1; margin-top: -1px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.codex-filigree-divider {
-  display: flex; align-items: center; gap: 6px; margin: 1px 0;
-  font-size: 7px; color: rgba(232, 201, 135, 0.68); line-height: 1;
-}
-.codex-filigree-divider::before,
-.codex-filigree-divider::after {
-  content: ""; flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232, 201, 135, 0.42), transparent);
-}
-.codex-skill-chip {
-  display: inline-flex; align-items: center; gap: 3px;
-  font-size: 9.5px; color: var(--gold-hi);
-  background: rgba(232, 201, 135, 0.1); border: 1px solid rgba(232, 201, 135, 0.28);
-  padding: 1px 6px; border-radius: 999px; white-space: nowrap;
-}
 .codex-face-desc {
-  margin: 0; font-size: 10px; line-height: 1.44; color: #d4e2da; font-weight: 300;
+  margin: 0; font-size: 10.5px; line-height: 1.48; color: #d4e2da; font-weight: 300;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .codex-face-meta {
   display: flex; justify-content: space-between; align-items: center; gap: 4px;
-  padding-top: 4px; margin-top: 1px; border-top: 1px solid rgba(232, 201, 135, 0.18);
-  font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums;
+  padding-top: 5px; margin-top: 2px; border-top: 1px solid rgba(232, 201, 135, 0.18);
+  font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .codex-face-meta strong { color: var(--gold-hi); }
 .tarot-codex-card:hover {
@@ -973,22 +953,6 @@ html, body {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
-}
-
-/* Large Detail Modal tarot nameplate overlay */
-.tilt-card-footer {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 22;
-  padding: 20px 14px 12px; text-align: center; pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 16, 18, 0.82) 38%, rgba(4, 13, 15, 0.96) 100%);
-  transform: translateZ(16px);
-}
-.tilt-card-name {
-  font-family: var(--font-serif); font-size: 17px; font-weight: 600;
-  color: var(--gold-hi); letter-spacing: 0.14em;
-}
-.tilt-card-en {
-  font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: rgba(232, 201, 135, 0.72); margin-top: 2px;
 }
 
 /* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
