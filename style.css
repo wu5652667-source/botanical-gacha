@@ -800,6 +800,19 @@ html, body {
 .hero-arch:hover .depth-bg-layer {
   filter: blur(1px) brightness(0.9);
 }
+/* Crisp full-bleed fine-art raster layer (zero blur on hover, smooth parallax tilt) */
+.depth-raster-layer {
+  position: absolute; inset: -5%;
+  transform: translate3d(calc(var(--px, 0px) * -0.45), calc(var(--py, 0px) * -0.45), 4px) scale(1);
+  transition: transform 0.14s ease-out, filter 0.2s ease;
+  pointer-events: none; z-index: 1;
+}
+.tarot-codex-card:hover .depth-raster-layer,
+.tilt-tarot:hover .depth-raster-layer,
+.hero-arch:hover .depth-raster-layer {
+  transform: translate3d(calc(var(--px, 0px) * -0.6), calc(var(--py, 0px) * -0.6), 6px) scale(1.02);
+  filter: brightness(1.03) contrast(1.02);
+}
 /* Transparent plant cutout: exact same inset & scale at rest -> shifts forward cleanly on hover, stays behind z=16px text overlay */
 .depth-plant-layer {
   position: absolute; inset: -5%;

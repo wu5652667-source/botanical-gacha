@@ -188,7 +188,7 @@ window.BotanicalArt = (function () {
     const isCrimson = isUR && plant.urTheme === 'crimson';
     if (plant.artRaster) {
       return `
-        <div class="depth-bg-layer">
+        <div class="depth-raster-layer">
           <img src="${plant.image}" alt="${alt}" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
         </div>
         ${isUR ? renderURAstrolabeSVG(plant) : ''}
