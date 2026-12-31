@@ -1,6 +1,7 @@
 // 森屿花契 · 官方插画渲染器 + 塔罗装饰组件 + 极简线性 SVG 图标库
 
 window.BotanicalArt = (function () {
+  let svgUid = 0;
   const ICONS = {
     cards: `<svg viewBox="0 0 24 24" class="ui-ico"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7l1.5 3 3 1.5-3 1.5L12 16l-1.5-3-3-1.5 3-1.5z"/></svg>`,
     chess: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M4 18h16M6 18l1-6-2-4 4 2 3-5 3 5 4-2-2 4 1 6"/></svg>`,
@@ -59,7 +60,7 @@ window.BotanicalArt = (function () {
     const isGlacial = theme === 'glacial';
     const isGilded = theme === 'gilded';
     const themeCls = theme ? `theme-${theme}` : '';
-    const gid = isCrimson ? 'urRingGradCrimson' : isGlacial ? 'urRingGradGlacial' : isGilded ? 'urRingGradGilded' : 'urRingGrad';
+    const gid = `urRingGrad_${++svgUid}`;
     const c1 = isCrimson ? '#ffe0c0' : isGlacial ? '#f2faf8' : isGilded ? '#fff2c8' : '#f5ead2';
     const c2 = isCrimson ? '#ff6a78' : isGlacial ? '#9cd8eb' : isGilded ? '#e8bd64' : '#a8ece8';
     const c3 = isCrimson ? '#d62844' : isGlacial ? '#b6ace8' : isGilded ? '#74c69d' : '#cfc0f5';
@@ -101,7 +102,7 @@ window.BotanicalArt = (function () {
     const isGlacial = theme === 'glacial';
     const isGilded = theme === 'gilded';
     const themeCls = theme ? `theme-${theme}` : '';
-    const suf = isCrimson ? 'Cr' : isGlacial ? 'Gl' : isGilded ? 'Gd' : '';
+    const suf = `${isCrimson ? 'Cr' : isGlacial ? 'Gl' : isGilded ? 'Gd' : 'Mo'}_${++svgUid}`;
     const flecks = isCrimson ? [
       { l: 15, t: 20, s: 5.5, d: 0.2, dur: 3.4, c: '#fff0dc' },
       { l: 82, t: 18, s: 6.0, d: 1.3, dur: 3.8, c: '#ff9ca6' },
@@ -358,22 +359,24 @@ window.BotanicalArt = (function () {
       { l: 34, s: 12, d: 4.5, dur: 10.6, sway: 4.3, rot: -8, sh: 0, depth: 'far' },
       { l: 55, s: 17, d: 1.0, dur: 8.5, sway: 3.4, rot: 22,  sh: 1, depth: 'mid' }
     ];
+    const pUid = ++svgUid;
     return `
       <div class="ur-falling-petals" aria-hidden="true">
         ${petals.map((pt, idx) => {
           const sp = shapes[pt.sh];
+          const pid = `upetC_${pUid}_${idx}`;
           return `
           <span class="ur-petal-wrap depth-${pt.depth}" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
             <svg viewBox="0 0 38 18" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
               <defs>
-                <linearGradient id="upetC${idx}" x1="0" y1="0" x2="1" y2="0.8">
+                <linearGradient id="${pid}" x1="0" y1="0" x2="1" y2="0.8">
                   <stop offset="0%" stop-color="#ff9a92"/>
                   <stop offset="28%" stop-color="#eb384a"/>
                   <stop offset="72%" stop-color="#b8162c"/>
                   <stop offset="100%" stop-color="#5e0715"/>
                 </linearGradient>
               </defs>
-              <path d="${sp.body}" fill="url(#upetC${idx})" stroke="#ffdcd2" stroke-opacity="0.56" stroke-width="0.55"/>
+              <path d="${sp.body}" fill="url(#${pid})" stroke="#ffdcd2" stroke-opacity="0.56" stroke-width="0.55"/>
               <path d="${sp.vein}" fill="none" stroke="#ffd4c8" stroke-opacity="0.48" stroke-width="0.6" stroke-linecap="round"/>
               <path d="${sp.hi}" fill="none" stroke="#fff4ec" stroke-opacity="0.42" stroke-width="0.5" stroke-linecap="round"/>
             </svg>
