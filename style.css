@@ -922,25 +922,23 @@ html, body {
 }
 
 /* 5. Real Optical Crystal Slab: Glass Refraction Bezel + Spectral Diamond Fire + Double-Stepped Facets */
-/* A. Real optical glass refraction ring (subtle crystal thickening along the 17px beveled edge) */
+/* A. Seamless feathered optical crystal refraction edge (NO harsh rectangular box cutout!) */
 .ur-gem-glass-ring {
-  position: absolute; inset: 0; border-radius: inherit; padding: 17px;
+  position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none; z-index: 7;
-  backdrop-filter: brightness(1.12) contrast(1.1) saturate(1.15);
-  -webkit-backdrop-filter: brightness(1.12) contrast(1.1) saturate(1.15);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 48%, rgba(0, 0, 0, 0.14) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  backdrop-filter: brightness(1.1) contrast(1.08) saturate(1.12);
+  -webkit-backdrop-filter: brightness(1.1) contrast(1.08) saturate(1.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 48%, rgba(0, 0, 0, 0.12) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 50%, transparent 68%, rgba(0, 0, 0, 0.65) 88%, #000 100%);
+  mask-image: radial-gradient(ellipse 76% 80% at 50% 50%, transparent 68%, rgba(0, 0, 0, 0.65) 88%, #000 100%);
 }
 
-/* B. Serene rotating spectral diamond fire along the beveled crystal girdle */
+/* B. Serene rotating spectral diamond fire feathered organically around the perimeter */
 .ur-gem-dispersion {
-  position: absolute; inset: 0; border-radius: inherit; padding: 12px;
+  position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none; z-index: 8; mix-blend-mode: screen;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 50%, transparent 72%, rgba(0, 0, 0, 0.72) 90%, #000 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 50%, transparent 72%, rgba(0, 0, 0, 0.72) 90%, #000 100%);
   overflow: hidden;
   opacity: 0.44;
   transition: opacity 0.28s ease;
@@ -1021,19 +1019,18 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-/* C. Cursor-tracking gemstone caustic spotlight along the beveled edge */
+/* C. Cursor-tracking gemstone caustic spotlight feathered softly along the perimeter (no sharp inner rectangle) */
 .ur-gem-caustic {
-  position: absolute; inset: 0; border-radius: inherit; padding: 14px;
+  position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none; z-index: 8; mix-blend-mode: screen;
   background:
-    radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
+    radial-gradient(circle 135px at var(--mx, 50%) var(--my, 35%),
       rgba(255, 255, 255, 0.72) 0%,
       rgba(168, 246, 242, 0.36) 32%,
       rgba(218, 198, 255, 0.2) 56%,
       transparent 78%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 50%, transparent 70%, rgba(0, 0, 0, 0.75) 89%, #000 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 50%, transparent 70%, rgba(0, 0, 0, 0.75) 89%, #000 100%);
   opacity: 0.32;
   transition: opacity 0.26s ease;
 }
@@ -1836,13 +1833,16 @@ html, body {
 }
 .tilt-tarot {
   --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --px: 0px; --py: 0px;
-  position: relative; width: 258px; aspect-ratio: 3 / 4; border-radius: 20px; padding: 10px;
+  position: relative; width: 262px; aspect-ratio: 3 / 4; border-radius: 19px; padding: 4px;
   border: 1.5px solid var(--line-strong);
   transform-style: preserve-3d;
   transform: perspective(1050px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.12s ease-out;
   box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.92);
   cursor: grab; user-select: none;
+}
+.tilt-tarot .codex-card-surface {
+  border-radius: 15px;
 }
 .tilt-tarot:active { cursor: grabbing; }
 .tilt-tarot.rarity-UR {
