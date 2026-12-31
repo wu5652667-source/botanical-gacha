@@ -303,8 +303,8 @@ window.BOTANICAL_DATA = (function () {
     // === UR · 星穹 & SSR · 神木 ===
     {
       id: 'moon_epiphyllum', no: '016', roman: 'XVI', arcana: '月下瞬华',
-      name: '月下昙', en: 'Queen of the Night', rarity: 'UR', habitat: '幽夜', season: '夏',
-      image: 'assets/plants/016.svg',
+      name: '月下昙', en: 'Queen of the Night', rarity: 'UR', artRaster: true, habitat: '幽夜', season: '夏',
+      image: 'assets/plants/016.jpg',
       flowerLanguage: '一生只为一夜盛放',
       description: '只在满月升至正中时倾尽光华舒展雪白花瓣，黎明前便悄然合拢，将永恒锁入梦境。',
       dewRate: 42, role: '灵绽', roleType: 'mage', range: 3, hpMod: 1.06, atkMod: 1.26,
@@ -339,8 +339,8 @@ window.BOTANICAL_DATA = (function () {
     },
     {
       id: 'world_tree', no: '020', roman: 'XX', arcana: '万木之始',
-      name: '世界树幼苗', en: 'World Tree Sapling', rarity: 'UR', habitat: '林冠', season: '四季',
-      image: 'assets/plants/020.svg',
+      name: '世界树幼苗', en: 'World Tree Sapling', rarity: 'UR', artRaster: true, habitat: '林冠', season: '四季',
+      image: 'assets/plants/020.jpg',
       flowerLanguage: '所有森林与命运的起点',
       description: '枝梢环绕着微缩的金色星环，每一片新叶都在低语着整个森屿花契的古老预言。',
       dewRate: 45, role: '守御', roleType: 'tank', range: 1, hpMod: 1.46, atkMod: 1.1,

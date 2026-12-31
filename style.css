@@ -921,19 +921,19 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 5. Embossed Moonstone-Opal Prismatic Polygons + Refined Crushed-Diamond Glitter (碎闪) */
+/* 5. Precision Emerald/Diamond Step-Cut Gemstone Facets + Refined Crushed-Diamond Glitter (碎闪) */
 .ur-prism-facets {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: 8;
-  mix-blend-mode: screen; opacity: 0.48;
-  transform: translate3d(calc(var(--px, 0px) * 0.24), calc(var(--py, 0px) * 0.24), 6px);
+  mix-blend-mode: hard-light; opacity: 0.78;
+  transform: translate3d(calc(var(--px, 0px) * 0.16), calc(var(--py, 0px) * 0.16), 6px);
   transition: transform 0.14s ease-out, opacity 0.28s ease;
-  animation: urFacetRefract 5.8s ease-in-out infinite;
+  animation: urFacetRefract 5.4s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-prism-facets { opacity: 0.82; }
+.rarity-UR:hover .ur-prism-facets { opacity: 0.98; }
 @keyframes urFacetRefract {
-  0%, 100% { filter: hue-rotate(0deg) brightness(0.96); }
-  50% { filter: hue-rotate(14deg) brightness(1.14); }
+  0%, 100% { filter: brightness(0.98) contrast(1.12); }
+  50% { filter: brightness(1.18) contrast(1.24); }
 }
 
 /* Tactile embossed inner card relief bevel */

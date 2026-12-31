@@ -128,59 +128,98 @@ window.BotanicalArt = (function () {
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
-    const pA1 = isCrimson ? '#e88b92' : isGlacial ? '#b2e4f4' : '#c4f4f2';
-    const pA2 = isCrimson ? '#f4dac8' : isGlacial ? '#d2cef8' : '#d2ccfa';
-    const pB1 = isCrimson ? '#faf0e0' : isGlacial ? '#f2fbf8' : '#faf0d8';
-    const pB2 = isCrimson ? '#d95c6c' : isGlacial ? '#8ac4e2' : '#e5d0f8';
-    const pC1 = isCrimson ? '#b83248' : isGlacial ? '#a6a0e4' : '#d4c6f7';
-    const pC2 = isCrimson ? '#f0c4bc' : isGlacial ? '#cbeee8' : '#bcefed';
-    const bevelStroke = isCrimson ? '#faece4' : isGlacial ? '#eefaff' : '#f4fbfc';
+    const pA1 = isCrimson ? '#ffe6de' : isGlacial ? '#f2fcff' : '#fffdf4';
+    const pA2 = isCrimson ? '#e0586c' : isGlacial ? '#8cd0ec' : '#9eeae4';
+    const pB1 = isCrimson ? '#ffb2b8' : isGlacial ? '#c4c0f4' : '#d8ccf8';
+    const pB2 = isCrimson ? '#6b0e1e' : isGlacial ? '#1c3c5c' : '#183d46';
+    const pC1 = isCrimson ? '#ffe0c4' : isGlacial ? '#dff6f4' : '#f8ecd0';
+    const pC2 = isCrimson ? '#a82238' : isGlacial ? '#4a7ba8' : '#588c9e';
+    const bevelHi = isCrimson ? '#fff2ea' : isGlacial ? '#f4fdff' : '#ffffff';
+    const bevelDark = isCrimson ? '#240309' : isGlacial ? '#071524' : '#06161c';
     return `
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${themeCls}" aria-hidden="true">
         <defs>
-          <linearGradient id="urPolyA${suf}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${pA1}" stop-opacity="0.34"/>
-            <stop offset="55%" stop-color="${pA2}" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+          <!-- Bright specular crown facet -->
+          <linearGradient id="urGemHi${suf}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${pA1}" stop-opacity="0.62"/>
+            <stop offset="42%" stop-color="${pA2}" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="${pB2}" stop-opacity="0.06"/>
           </linearGradient>
-          <linearGradient id="urPolyB${suf}" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${pB1}" stop-opacity="0.3"/>
-            <stop offset="52%" stop-color="${pB2}" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="${pA1}" stop-opacity="0.02"/>
+          <!-- Deep internal jewel refraction facet (high optical contrast!) -->
+          <linearGradient id="urGemDeep${suf}" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pB2}" stop-opacity="0.46"/>
+            <stop offset="58%" stop-color="${pC2}" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="${pB1}" stop-opacity="0.34"/>
           </linearGradient>
-          <linearGradient id="urPolyC${suf}" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="${pC1}" stop-opacity="0.3"/>
-            <stop offset="55%" stop-color="${pC2}" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+          <!-- Prismatic fire step-cut facet -->
+          <linearGradient id="urGemFire${suf}" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="${pC1}" stop-opacity="0.48"/>
+            <stop offset="48%" stop-color="${pB1}" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="${pA1}" stop-opacity="0.42"/>
+          </linearGradient>
+          <!-- Crisp diamond-ridge specular glint -->
+          <linearGradient id="urRidge${suf}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bevelHi}" stop-opacity="0.92"/>
+            <stop offset="50%" stop-color="${pA2}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="${bevelHi}" stop-opacity="0.82"/>
           </linearGradient>
         </defs>
-        <!-- Subtle carved shadow offset for crisp tactile relief -->
-        <g transform="translate(1.1 1.4)" fill="none" stroke="#08121c" stroke-width="1.05" opacity="0.44">
-          <polygon points="0,0 112,0 48,84 0,118"/>
-          <polygon points="112,0 192,0 144,38 48,84"/>
-          <polygon points="300,0 192,0 250,90 300,124"/>
-          <polygon points="0,118 48,84 22,216 0,252"/>
-          <polygon points="300,124 250,90 276,222 300,260"/>
-          <polygon points="0,252 22,216 92,312 0,336"/>
-          <polygon points="300,260 276,222 208,316 300,340"/>
+
+        <!-- Precision Emerald & Diamond Step-Cut Facet Crown (keeps center table crystal-clear!) -->
+        <!-- Top Crown Bezel & Mitered Corner Kites -->
+        <polygon points="0,0 74,0 38,38 0,74" fill="url(#urGemHi${suf})"/>
+        <polygon points="74,0 226,0 202,22 98,22" fill="url(#urGemFire${suf})" opacity="0.72"/>
+        <polygon points="226,0 300,0 300,74 262,38" fill="url(#urGemDeep${suf})"/>
+        <!-- Upper Corner Diamond Kite Sub-Facets -->
+        <polygon points="74,0 98,22 38,38" fill="url(#urGemDeep${suf})" opacity="0.85"/>
+        <polygon points="0,74 38,38 22,98" fill="url(#urGemFire${suf})" opacity="0.82"/>
+        <polygon points="226,0 262,38 202,22" fill="url(#urGemHi${suf})" opacity="0.88"/>
+        <polygon points="300,74 278,98 262,38" fill="url(#urGemHi${suf})" opacity="0.76"/>
+
+        <!-- Left & Right Baguette Step-Cut Side Facets -->
+        <polygon points="0,74 22,98 22,302 0,326" fill="url(#urGemDeep${suf})" opacity="0.62"/>
+        <polygon points="300,74 300,326 278,302 278,98" fill="url(#urGemFire${suf})" opacity="0.58"/>
+
+        <!-- Bottom Mitered Corner Kites & Lower Pavilion -->
+        <polygon points="0,326 22,302 38,362 0,400" fill="url(#urGemHi${suf})" opacity="0.72"/>
+        <polygon points="300,326 300,400 262,362 278,302" fill="url(#urGemDeep${suf})" opacity="0.75"/>
+        <polygon points="0,400 38,362 74,400" fill="url(#urGemDeep${suf})" opacity="0.78"/>
+        <polygon points="300,400 226,400 262,362" fill="url(#urGemHi${suf})" opacity="0.78"/>
+
+        <!-- Carved dark relief shadow along gemstone facet ridges -->
+        <g transform="translate(1.1 1.2)" fill="none" stroke="${bevelDark}" stroke-width="1.15" opacity="0.56">
+          <polyline points="22,98 38,38 98,22 202,22 262,38 278,98 278,302 262,362 202,378 98,378 38,362 22,302 22,98"/>
+          <line x1="0" y1="0" x2="38" y2="38"/>
+          <line x1="300" y1="0" x2="262" y2="38"/>
+          <line x1="0" y1="400" x2="38" y2="362"/>
+          <line x1="300" y1="400" x2="262" y2="362"/>
+          <line x1="74" y1="0" x2="98" y2="22"/>
+          <line x1="226" y1="0" x2="202" y2="22"/>
+          <line x1="0" y1="74" x2="22" y2="98"/>
+          <line x1="300" y1="74" x2="278" y2="98"/>
         </g>
-        <!-- Translucent crystal facet fills -->
-        <polygon points="0,0 112,0 48,84 0,118" fill="url(#urPolyA${suf})"/>
-        <polygon points="112,0 192,0 144,38 48,84" fill="url(#urPolyB${suf})" opacity="0.65"/>
-        <polygon points="300,0 192,0 250,90 300,124" fill="url(#urPolyC${suf})"/>
-        <polygon points="0,118 48,84 22,216 0,252" fill="url(#urPolyB${suf})" opacity="0.54"/>
-        <polygon points="300,124 250,90 276,222 300,260" fill="url(#urPolyA${suf})" opacity="0.56"/>
-        <polygon points="0,252 22,216 92,312 0,336" fill="url(#urPolyC${suf})" opacity="0.44"/>
-        <polygon points="300,260 276,222 208,316 300,340" fill="url(#urPolyB${suf})" opacity="0.48"/>
-        <!-- Fine embossed bevel highlight edges -->
-        <g fill="none" stroke="${bevelStroke}" stroke-width="0.72" opacity="0.48">
-          <polygon points="0,0 112,0 48,84 0,118"/>
-          <polygon points="112,0 192,0 144,38 48,84"/>
-          <polygon points="300,0 192,0 250,90 300,124"/>
-          <polygon points="0,118 48,84 22,216 0,252"/>
-          <polygon points="300,124 250,90 276,222 300,260"/>
-          <polygon points="0,252 22,216 92,312 0,336"/>
-          <polygon points="300,260 276,222 208,316 300,340"/>
+
+        <!-- Razor-sharp diamond-cut specular highlight ridges -->
+        <g fill="none" stroke="url(#urRidge${suf})" stroke-width="0.92" opacity="0.86">
+          <polygon points="22,98 38,38 98,22 202,22 262,38 278,98 278,302 262,362 202,378 98,378 38,362 22,302"/>
+          <line x1="0" y1="0" x2="38" y2="38"/>
+          <line x1="300" y1="0" x2="262" y2="38"/>
+          <line x1="0" y1="400" x2="38" y2="362"/>
+          <line x1="300" y1="400" x2="262" y2="362"/>
+          <line x1="74" y1="0" x2="98" y2="22"/>
+          <line x1="226" y1="0" x2="202" y2="22"/>
+          <line x1="0" y1="74" x2="22" y2="98"/>
+          <line x1="300" y1="74" x2="278" y2="98"/>
+          <line x1="0" y1="326" x2="22" y2="302"/>
+          <line x1="300" y1="326" x2="278" y2="302"/>
+        </g>
+
+        <!-- Crisp diamond-vertex pinpoint fire glints at the 4 crown corners -->
+        <g fill="${bevelHi}" opacity="0.92">
+          <circle cx="38" cy="38" r="1.5"/>
+          <circle cx="262" cy="38" r="1.5"/>
+          <circle cx="38" cy="362" r="1.3"/>
+          <circle cx="262" cy="362" r="1.3"/>
         </g>
       </svg>
       <div class="ur-emboss-bevel ${themeCls}" aria-hidden="true"></div>
