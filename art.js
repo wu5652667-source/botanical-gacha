@@ -149,6 +149,8 @@ window.BotanicalArt = (function () {
     const bevelHi = isCrimson ? '#fff6f0' : isGlacial ? '#f6feff' : isGilded ? '#fff8e4' : '#ffffff';
     const bevelDark = isCrimson ? '#1e0308' : isGlacial ? '#061220' : isGilded ? '#0d1a12' : '#05141a';
     return `
+      <div class="ur-gem-glass-ring ${themeCls}" aria-hidden="true"></div>
+      <div class="ur-gem-dispersion ${themeCls}" aria-hidden="true"></div>
       <div class="ur-gem-caustic ${themeCls}" aria-hidden="true"></div>
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${themeCls}" aria-hidden="true">
         <defs>

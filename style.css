@@ -921,7 +921,107 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 5. Double-Stepped Precision Emerald/Diamond Gemstone Facets + Cursor Caustic Bezel Fire */
+/* 5. Real Optical Crystal Slab: Glass Refraction Bezel + Spectral Diamond Fire + Double-Stepped Facets */
+/* A. Real optical glass refraction ring (intensifies & refracts artwork underneath ONLY the 18px beveled crystal edge) */
+.ur-gem-glass-ring {
+  position: absolute; inset: 0; border-radius: inherit; padding: 18px;
+  pointer-events: none; z-index: 7;
+  backdrop-filter: brightness(1.18) contrast(1.16) saturate(1.26);
+  -webkit-backdrop-filter: brightness(1.18) contrast(1.16) saturate(1.26);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.18) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* B. Razor-sharp rotating spectral diamond fire along the beveled crystal girdle */
+.ur-gem-dispersion {
+  position: absolute; inset: 0; border-radius: inherit; padding: 13px;
+  pointer-events: none; z-index: 8; mix-blend-mode: screen;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  overflow: hidden;
+  opacity: 0.68;
+  transition: opacity 0.25s ease;
+}
+.ur-gem-dispersion::before {
+  content: ""; position: absolute; inset: -65%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 26deg,
+    rgba(255, 255, 255, 0.85) 31deg,
+    rgba(148, 248, 244, 0.55) 36deg,
+    transparent 44deg 118deg,
+    rgba(222, 206, 255, 0.52) 124deg,
+    rgba(255, 252, 242, 0.82) 129deg,
+    transparent 138deg 212deg,
+    rgba(255, 240, 198, 0.55) 218deg,
+    rgba(255, 255, 255, 0.78) 223deg,
+    transparent 232deg 310deg,
+    rgba(166, 242, 248, 0.48) 316deg,
+    transparent 326deg 360deg
+  );
+  animation: gemFireOrbit 8.5s linear infinite;
+}
+.ur-gem-dispersion.theme-crimson::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 26deg,
+    rgba(255, 248, 240, 0.86) 31deg,
+    rgba(255, 118, 132, 0.62) 36deg,
+    transparent 44deg 118deg,
+    rgba(255, 198, 166, 0.58) 124deg,
+    rgba(255, 252, 246, 0.84) 129deg,
+    transparent 138deg 212deg,
+    rgba(235, 62, 86, 0.56) 218deg,
+    rgba(255, 242, 224, 0.78) 223deg,
+    transparent 232deg 310deg,
+    rgba(255, 152, 158, 0.52) 316deg,
+    transparent 326deg 360deg
+  );
+}
+.ur-gem-dispersion.theme-glacial::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 26deg,
+    rgba(255, 255, 255, 0.9) 31deg,
+    rgba(146, 224, 248, 0.62) 36deg,
+    transparent 44deg 118deg,
+    rgba(196, 188, 248, 0.56) 124deg,
+    rgba(248, 254, 255, 0.85) 129deg,
+    transparent 138deg 212deg,
+    rgba(222, 248, 244, 0.58) 218deg,
+    rgba(255, 255, 255, 0.8) 223deg,
+    transparent 232deg 310deg,
+    rgba(156, 218, 244, 0.52) 316deg,
+    transparent 326deg 360deg
+  );
+}
+.ur-gem-dispersion.theme-gilded::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 26deg,
+    rgba(255, 252, 232, 0.88) 31deg,
+    rgba(244, 202, 108, 0.62) 36deg,
+    transparent 44deg 118deg,
+    rgba(136, 222, 178, 0.56) 124deg,
+    rgba(255, 250, 226, 0.84) 129deg,
+    transparent 138deg 212deg,
+    rgba(248, 218, 134, 0.58) 218deg,
+    rgba(255, 255, 240, 0.8) 223deg,
+    transparent 232deg 310deg,
+    rgba(154, 226, 186, 0.52) 316deg,
+    transparent 326deg 360deg
+  );
+}
+.rarity-UR:hover .ur-gem-dispersion { opacity: 1; }
+@keyframes gemFireOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* C. Cursor-tracking gemstone caustic spotlight along the beveled edge */
 .ur-gem-caustic {
   position: absolute; inset: 0; border-radius: inherit; padding: 14px;
   pointer-events: none; z-index: 8; mix-blend-mode: screen;
