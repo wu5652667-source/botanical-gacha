@@ -105,33 +105,27 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // UR Exclusive: Refined Airy Laser Holographic 闪纹 (Sparse Concentric Relief + Wide Laser Sheen + Minimal Prism Accents)
+  // UR Exclusive: Crushed-Crystal Prismatic Glitter (碎闪)
   function renderURFlashPatternHTML() {
+    const flecks = [
+      { l: 14, t: 18, s: 7, d: 0.2, dur: 2.3, c: '#ffffff' },
+      { l: 28, t: 12, s: 5, d: 1.1, dur: 2.8, c: '#8ef9f2' },
+      { l: 74, t: 16, s: 8, d: 0.6, dur: 2.5, c: '#fff6d6' },
+      { l: 86, t: 28, s: 5, d: 1.7, dur: 2.2, c: '#e8b4ff' },
+      { l: 18, t: 38, s: 6, d: 2.0, dur: 2.7, c: '#9cf8ff' },
+      { l: 82, t: 44, s: 7, d: 0.9, dur: 2.4, c: '#ffffff' },
+      { l: 12, t: 56, s: 5, d: 1.4, dur: 2.9, c: '#ffb8e0' },
+      { l: 34, t: 26, s: 4, d: 2.3, dur: 2.1, c: '#ffffff' },
+      { l: 64, t: 32, s: 5, d: 0.4, dur: 2.6, c: '#8cf7ec' },
+      { l: 78, t: 60, s: 6, d: 1.9, dur: 2.4, c: '#fff4cf' },
+      { l: 24, t: 66, s: 4, d: 0.8, dur: 2.5, c: '#d8b0ff' },
+      { l: 56, t: 14, s: 4, d: 1.5, dur: 2.2, c: '#ffffff' }
+    ];
     return `
-      <div class="ur-foil-moire" aria-hidden="true"></div>
-      <div class="ur-foil-etch" aria-hidden="true"></div>
-      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-foil-shards" aria-hidden="true">
-        <defs>
-          <linearGradient id="urShardA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7ef9f2" stop-opacity="0.38"/>
-            <stop offset="55%" stop-color="#d89eff" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#ff9ed6" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="urShardB" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.32"/>
-            <stop offset="50%" stop-color="#7df7ee" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#8bb8ff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <!-- Two clean diagonal corner prism facets -->
-        <polygon points="0,0 104,0 32,126 0,84" fill="url(#urShardA)" opacity="0.45"/>
-        <polygon points="300,224 236,176 208,262 300,308" fill="url(#urShardB)" opacity="0.36"/>
-        <!-- Two crisp starlight cross glints -->
-        <g fill="#ffffff" opacity="0.68">
-          <path d="M52 72 l1.2 5.5 5.5 1.2-5.5 1.2-1.2 5.5-1.2-5.5-5.5-1.2 5.5-1.2z"/>
-          <path d="M244 92 l1.0 4.4 4.4 1.0-4.4 1.0-1.0 4.4-1.0-4.4-4.4-1.0 4.4-1.0z"/>
-        </g>
-      </svg>
+      <div class="ur-glitter-dust" aria-hidden="true"></div>
+      <div class="ur-glitter-stars" aria-hidden="true">
+        ${flecks.map((f) => `<span class="ur-glitter-fleck" style="left:${f.l}%;top:${f.t}%;font-size:${f.s}px;color:${f.c};animation-duration:${f.dur}s;animation-delay:-${f.d}s;">✦</span>`).join('')}
+      </div>
     `;
   }
 

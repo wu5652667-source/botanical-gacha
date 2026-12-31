@@ -930,62 +930,49 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 6. UR Signature Etched Holographic 闪纹 (Refined & Airy: Wide Concentric Rings + Clean Diagonal Laser Lines) */
-.ur-foil-moire {
+/* 6. UR Signature Crushed-Crystal Prismatic Glitter (碎闪) */
+.ur-glitter-dust {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
   background-image:
-    repeating-radial-gradient(
-      circle at var(--mx, 50%) var(--my, 42%),
-      rgba(128, 248, 242, 0.16) 0px,
-      rgba(128, 248, 242, 0.16) 1px,
-      transparent 1px,
-      transparent 26px
-    );
-  mix-blend-mode: color-dodge;
-  opacity: 0.34;
-  animation: urMoirePulse 5.2s ease-in-out infinite;
-}
-@keyframes urMoirePulse {
-  0%, 100% { opacity: 0.22; filter: hue-rotate(0deg); }
-  50% { opacity: 0.46; filter: hue-rotate(28deg); }
-}
-
-.ur-foil-etch {
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
-  background-image:
-    repeating-linear-gradient(
-      132deg,
-      rgba(138, 250, 244, 0.2) 0px,
-      rgba(138, 250, 244, 0.2) 1px,
-      transparent 1px,
-      transparent 22px
-    );
-  background-size: 200% 200%;
-  background-position: var(--mx, 50%) var(--my, 50%);
+    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0.9px, transparent 1.6px),
+    radial-gradient(circle, rgba(132, 250, 244, 0.92) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(232, 168, 255, 0.9) 0.9px, transparent 1.7px),
+    radial-gradient(circle, rgba(255, 236, 168, 0.88) 0.8px, transparent 1.5px);
+  background-size: 47px 53px, 67px 61px, 79px 73px, 59px 83px;
+  background-position:
+    calc(var(--mx, 50%) * 0.14) calc(var(--my, 50%) * 0.14),
+    19px 27px,
+    37px 13px,
+    11px 41px;
   mix-blend-mode: screen;
-  opacity: 0.36;
-  -webkit-mask-image: linear-gradient(120deg, transparent 22%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.92) 54%, transparent 78%);
-  mask-image: linear-gradient(120deg, transparent 22%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.92) 54%, transparent 78%);
-  -webkit-mask-size: 240% 240%;
-  mask-size: 240% 240%;
-  animation: urEtchSweep 4.6s ease-in-out infinite;
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(125deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.35) 100%);
+  mask-image: linear-gradient(125deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.35) 100%);
+  -webkit-mask-size: 230% 230%;
+  mask-size: 230% 230%;
+  animation: urGlitterSweep 4.2s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-foil-etch { opacity: 0.68; }
-@keyframes urEtchSweep {
-  0%, 100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; }
-  50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; }
+.rarity-UR:hover .ur-glitter-dust { opacity: 1; }
+@keyframes urGlitterSweep {
+  0%, 100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; filter: brightness(0.95); }
+  50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; filter: brightness(1.3); }
 }
 
-.ur-foil-shards {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  border-radius: inherit; pointer-events: none; z-index: 8;
-  mix-blend-mode: screen; opacity: 0.42;
-  animation: urShardsShimmer 4.2s ease-in-out infinite;
+.ur-glitter-stars {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 9;
+  overflow: hidden;
 }
-.rarity-UR:hover .ur-foil-shards { opacity: 0.72; }
-@keyframes urShardsShimmer {
-  0%, 100% { opacity: 0.32; filter: hue-rotate(0deg); }
-  50% { opacity: 0.62; filter: hue-rotate(20deg); }
+.ur-glitter-fleck {
+  position: absolute; line-height: 1;
+  text-shadow: 0 0 6px currentColor, 0 0 12px rgba(138, 250, 244, 0.85);
+  animation-name: urCrystalTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes urCrystalTwinkle {
+  0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.12; }
+  45% { transform: scale(1.15) rotate(22deg); opacity: 1; }
+  60% { transform: scale(0.75) rotate(45deg); opacity: 0.55; }
 }
 
 /* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
