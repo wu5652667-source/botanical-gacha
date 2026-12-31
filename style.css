@@ -1010,15 +1010,17 @@ html, body {
   animation-direction: alternate;
 }
 @keyframes urPetalFall {
-  0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
-  12%  { opacity: 0.88; }
-  82%  { opacity: 0.82; }
-  100% { transform: translate3d(-24px, 430px, 0); opacity: 0; }
+  0%   { transform: translate3d(16px, -12px, 0); opacity: 0; }
+  12%  { opacity: 0.9; }
+  36%  { transform: translate3d(-16px, 128px, 0); opacity: 0.88; }
+  62%  { transform: translate3d(18px, 246px, 0); opacity: 0.85; }
+  84%  { opacity: 0.78; }
+  100% { transform: translate3d(-28px, 430px, 0); opacity: 0; }
 }
 @keyframes urPetalSway {
-  0%   { transform: translateX(-14px) rotate(calc(var(--p-rot, 0deg) - 24deg)) rotateY(0deg); }
-  50%  { transform: translateX(6px) rotate(calc(var(--p-rot, 0deg) + 12deg)) rotateY(42deg); }
-  100% { transform: translateX(18px) rotate(calc(var(--p-rot, 0deg) + 36deg)) rotateY(-28deg); }
+  0%   { transform: translateX(-18px) rotate(calc(var(--p-rot, 0deg) - 32deg)) rotateX(0deg) rotateY(0deg); }
+  50%  { transform: translateX(10px) rotate(calc(var(--p-rot, 0deg) + 18deg)) rotateX(34deg) rotateY(52deg); }
+  100% { transform: translateX(24px) rotate(calc(var(--p-rot, 0deg) + 48deg)) rotateX(-24deg) rotateY(-38deg); }
 }
 
 /* === ARISTOCRATIC CINNABAR & CHAMPAGNE-ROSE UR THEME (彼岸花 · 绯月星穹) === */

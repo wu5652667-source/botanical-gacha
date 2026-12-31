@@ -172,21 +172,18 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // UR Exclusive: Weightless Drifting Silk Petals Animation (花瓣飘落动态)
+  // Exclusive to Red Spider Lily (彼岸花): Dancing & Swirling Crimson Silk Petals (花瓣飘舞)
   function renderURPetalsHTML(plant) {
-    const isCrimson = plant && plant.urTheme === 'crimson';
-    const cTop = isCrimson ? '#ff6a76' : '#fffdf4';
-    const cMid = isCrimson ? '#d4223a' : '#d8f2ee';
-    const cDeep = isCrimson ? '#7d0c1e' : '#96c8c4';
-    const cRim = isCrimson ? '#ffd8ce' : '#ffffff';
+    if (!plant || plant.id !== 'spider_lily') return '';
     const petals = [
-      { l: 12, s: 16, d: 0.4, dur: 7.8, sway: 3.4, rot: -18 },
-      { l: 28, s: 12, d: 3.2, dur: 9.2, sway: 4.1, rot: 24 },
-      { l: 46, s: 15, d: 1.7, dur: 8.4, sway: 3.7, rot: -12 },
-      { l: 64, s: 11, d: 5.1, dur: 9.8, sway: 4.3, rot: 32 },
-      { l: 78, s: 17, d: 2.5, dur: 7.4, sway: 3.2, rot: -26 },
-      { l: 88, s: 13, d: 6.3, dur: 8.9, sway: 3.9, rot: 16 },
-      { l: 36, s: 10, d: 4.6, dur: 10.4, sway: 4.5, rot: -8 }
+      { l: 10, s: 17, d: 0.4, dur: 7.4, sway: 2.9, rot: -22 },
+      { l: 26, s: 13, d: 3.1, dur: 8.8, sway: 3.5, rot: 28 },
+      { l: 44, s: 16, d: 1.6, dur: 7.9, sway: 3.1, rot: -14 },
+      { l: 62, s: 12, d: 4.9, dur: 9.2, sway: 3.8, rot: 36 },
+      { l: 76, s: 18, d: 2.3, dur: 7.0, sway: 2.8, rot: -28 },
+      { l: 88, s: 14, d: 6.1, dur: 8.4, sway: 3.3, rot: 18 },
+      { l: 34, s: 11, d: 4.3, dur: 9.6, sway: 4.0, rot: -10 },
+      { l: 54, s: 14, d: 0.9, dur: 8.2, sway: 3.2, rot: 22 }
     ];
     return `
       <div class="ur-falling-petals" aria-hidden="true">
@@ -194,14 +191,14 @@ window.BotanicalArt = (function () {
           <span class="ur-petal-wrap" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
             <svg viewBox="0 0 28 16" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
               <defs>
-                <linearGradient id="upet${isCrimson ? 'C' : 'M'}${idx}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="${cTop}"/>
-                  <stop offset="55%" stop-color="${cMid}"/>
-                  <stop offset="100%" stop-color="${cDeep}"/>
+                <linearGradient id="upetC${idx}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff6a76"/>
+                  <stop offset="55%" stop-color="#d4223a"/>
+                  <stop offset="100%" stop-color="#7d0c1e"/>
                 </linearGradient>
               </defs>
-              <path d="M2 10 C 7 2, 18 1, 26 6 C 20 13, 10 15, 2 10 Z" fill="url(#upet${isCrimson ? 'C' : 'M'}${idx})" stroke="${cRim}" stroke-opacity="0.48" stroke-width="0.6"/>
-              <path d="M4 9.5 Q 14 5.5 23 6.5" fill="none" stroke="${cRim}" stroke-opacity="0.42" stroke-width="0.55" stroke-linecap="round"/>
+              <path d="M2 10 C 7 2, 18 1, 26 6 C 20 13, 10 15, 2 10 Z" fill="url(#upetC${idx})" stroke="#ffd8ce" stroke-opacity="0.52" stroke-width="0.6"/>
+              <path d="M4 9.5 Q 14 5.5 23 6.5" fill="none" stroke="#ffd8ce" stroke-opacity="0.44" stroke-width="0.55" stroke-linecap="round"/>
             </svg>
           </span>
         `).join('')}
@@ -257,7 +254,6 @@ window.BotanicalArt = (function () {
           ? `<div class="ur-plant-bob ${isCrimson ? 'theme-crimson' : ''}"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
           : `<img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />`}
       </div>
-      ${isUR ? renderURPetalsHTML(plant) : ''}
       <div class="depth-fg-layer">
         <span class="tarot-corner-star tl">✦</span>
         <span class="tarot-corner-star tr">✦</span>
