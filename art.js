@@ -186,6 +186,29 @@ window.BotanicalArt = (function () {
     const lockCls = locked ? 'is-locked' : '';
     const alt = locked ? '未收录植物' : plant.name;
     const isCrimson = isUR && plant.urTheme === 'crimson';
+    if (plant.artRaster) {
+      return `
+        <div class="depth-bg-layer">
+          <img src="${plant.image}" alt="${alt}" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
+        </div>
+        ${isUR ? renderURAstrolabeSVG(plant) : ''}
+        <div class="depth-fg-layer">
+          <span class="tarot-corner-star tl">✦</span>
+          <span class="tarot-corner-star tr">✦</span>
+          ${showPills && syn ? `
+            <div class="art-overlay-pills">
+              <span class="art-mini-pill" style="color:${syn.color}">${icon(syn.icon)}${plant.habitat}</span>
+              <span class="art-mini-pill">${plant.role}</span>
+            </div>
+          ` : ''}
+        </div>
+        ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
+        ${isSR ? `<div class="holo-foil foil-sr"></div>` : ''}
+        ${isSSR ? `<div class="holo-foil foil-ssr"></div><div class="holo-sparkles sparkles-gold"></div>` : ''}
+        ${isUR ? `${renderURFlashPatternHTML(plant)}<div class="holo-foil foil-ur ${isCrimson ? 'theme-crimson' : ''}"></div><div class="holo-prism-beam ${isCrimson ? 'theme-crimson' : ''}"></div>` : ''}
+        <div class="card-glare"></div>
+      `;
+    }
     return `
       <div class="depth-bg-layer">
         <img src="${bgSrc}" alt="" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />

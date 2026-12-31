@@ -411,8 +411,8 @@ window.BOTANICAL_DATA = (function () {
     },
     {
       id: 'spider_lily', no: '029', roman: 'XXIX', arcana: '绯月彼岸',
-      name: '彼岸花', en: 'Red Spider Lily', rarity: 'UR', urTheme: 'crimson', habitat: '幽夜', season: '秋',
-      image: 'assets/plants/029.svg',
+      name: '彼岸花', en: 'Red Spider Lily', rarity: 'UR', urTheme: 'crimson', artRaster: true, habitat: '幽夜', season: '秋',
+      image: 'assets/plants/029.jpg',
       flowerLanguage: '叶落花开，隔岸相望亦是永恒',
       description: '绯红反卷的细瓣如月下燃起的幽焰，纤长金蕊在夜风中轻颤，是引渡迷途星光的绯月花契。',
       dewRate: 46, role: '灵绽', roleType: 'mage', range: 3, hpMod: 1.05, atkMod: 1.32,
