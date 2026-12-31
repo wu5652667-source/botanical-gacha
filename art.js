@@ -128,98 +128,109 @@ window.BotanicalArt = (function () {
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
-    const pA1 = isCrimson ? '#ffe6de' : isGlacial ? '#f2fcff' : '#fffdf4';
-    const pA2 = isCrimson ? '#e0586c' : isGlacial ? '#8cd0ec' : '#9eeae4';
-    const pB1 = isCrimson ? '#ffb2b8' : isGlacial ? '#c4c0f4' : '#d8ccf8';
-    const pB2 = isCrimson ? '#6b0e1e' : isGlacial ? '#1c3c5c' : '#183d46';
-    const pC1 = isCrimson ? '#ffe0c4' : isGlacial ? '#dff6f4' : '#f8ecd0';
-    const pC2 = isCrimson ? '#a82238' : isGlacial ? '#4a7ba8' : '#588c9e';
-    const bevelHi = isCrimson ? '#fff2ea' : isGlacial ? '#f4fdff' : '#ffffff';
-    const bevelDark = isCrimson ? '#240309' : isGlacial ? '#071524' : '#06161c';
+    const pA1 = isCrimson ? '#fff0e8' : isGlacial ? '#f6feff' : '#fffef8';
+    const pA2 = isCrimson ? '#e87684' : isGlacial ? '#98daf2' : '#aaeee8';
+    const pB1 = isCrimson ? '#f4c0b8' : isGlacial ? '#cbc6f8' : '#dcd2fa';
+    const pB2 = isCrimson ? '#520a16' : isGlacial ? '#142c44' : '#102e36';
+    const pC1 = isCrimson ? '#ffe6cc' : isGlacial ? '#e6f8f6' : '#faf0d6';
+    const pDisp1 = isCrimson ? '#ff8b96' : isGlacial ? '#8ee2ff' : '#8ef5ec';
+    const pDisp2 = isCrimson ? '#ffd8a8' : isGlacial ? '#d2c2ff' : '#f7df9c';
+    const bevelHi = isCrimson ? '#fff6f0' : isGlacial ? '#f6feff' : '#ffffff';
+    const bevelDark = isCrimson ? '#1e0308' : isGlacial ? '#061220' : '#05141a';
     return `
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${themeCls}" aria-hidden="true">
         <defs>
-          <!-- Bright specular crown facet -->
+          <!-- Razor-crisp bright crown facet -->
           <linearGradient id="urGemHi${suf}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${pA1}" stop-opacity="0.62"/>
-            <stop offset="42%" stop-color="${pA2}" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="${pB2}" stop-opacity="0.06"/>
+            <stop offset="0%" stop-color="${pA1}" stop-opacity="0.72"/>
+            <stop offset="36%" stop-color="${pA2}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${pA1}" stop-opacity="0.04"/>
           </linearGradient>
-          <!-- Deep internal jewel refraction facet (high optical contrast!) -->
-          <linearGradient id="urGemDeep${suf}" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${pB2}" stop-opacity="0.46"/>
-            <stop offset="58%" stop-color="${pC2}" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="${pB1}" stop-opacity="0.34"/>
+          <!-- Secondary cool/deep jewel refraction facet -->
+          <linearGradient id="urGemMid${suf}" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pB1}" stop-opacity="0.46"/>
+            <stop offset="52%" stop-color="${pB2}" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="${pC1}" stop-opacity="0.34"/>
           </linearGradient>
-          <!-- Prismatic fire step-cut facet -->
+          <!-- Dispersion rainbow-fire facet -->
           <linearGradient id="urGemFire${suf}" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="${pC1}" stop-opacity="0.48"/>
-            <stop offset="48%" stop-color="${pB1}" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="${pA1}" stop-opacity="0.42"/>
+            <stop offset="0%" stop-color="${pDisp1}" stop-opacity="0.42"/>
+            <stop offset="48%" stop-color="${pA1}" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="${pDisp2}" stop-opacity="0.4"/>
           </linearGradient>
-          <!-- Crisp diamond-ridge specular glint -->
+          <!-- Inner crystal table rim highlight -->
           <linearGradient id="urRidge${suf}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bevelHi}" stop-opacity="0.92"/>
-            <stop offset="50%" stop-color="${pA2}" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="${bevelHi}" stop-opacity="0.82"/>
+            <stop offset="0%" stop-color="${bevelHi}" stop-opacity="0.96"/>
+            <stop offset="35%" stop-color="${pDisp1}" stop-opacity="0.58"/>
+            <stop offset="68%" stop-color="${pDisp2}" stop-opacity="0.54"/>
+            <stop offset="100%" stop-color="${bevelHi}" stop-opacity="0.88"/>
           </linearGradient>
         </defs>
 
-        <!-- Precision Emerald & Diamond Step-Cut Facet Crown (keeps center table crystal-clear!) -->
-        <!-- Top Crown Bezel & Mitered Corner Kites -->
-        <polygon points="0,0 74,0 38,38 0,74" fill="url(#urGemHi${suf})"/>
-        <polygon points="74,0 226,0 202,22 98,22" fill="url(#urGemFire${suf})" opacity="0.72"/>
-        <polygon points="226,0 300,0 300,74 262,38" fill="url(#urGemDeep${suf})"/>
-        <!-- Upper Corner Diamond Kite Sub-Facets -->
-        <polygon points="74,0 98,22 38,38" fill="url(#urGemDeep${suf})" opacity="0.85"/>
-        <polygon points="0,74 38,38 22,98" fill="url(#urGemFire${suf})" opacity="0.82"/>
-        <polygon points="226,0 262,38 202,22" fill="url(#urGemHi${suf})" opacity="0.88"/>
-        <polygon points="300,74 278,98 262,38" fill="url(#urGemHi${suf})" opacity="0.76"/>
-
-        <!-- Left & Right Baguette Step-Cut Side Facets -->
-        <polygon points="0,74 22,98 22,302 0,326" fill="url(#urGemDeep${suf})" opacity="0.62"/>
-        <polygon points="300,74 300,326 278,302 278,98" fill="url(#urGemFire${suf})" opacity="0.58"/>
-
-        <!-- Bottom Mitered Corner Kites & Lower Pavilion -->
-        <polygon points="0,326 22,302 38,362 0,400" fill="url(#urGemHi${suf})" opacity="0.72"/>
-        <polygon points="300,326 300,400 262,362 278,302" fill="url(#urGemDeep${suf})" opacity="0.75"/>
-        <polygon points="0,400 38,362 74,400" fill="url(#urGemDeep${suf})" opacity="0.78"/>
-        <polygon points="300,400 226,400 262,362" fill="url(#urGemHi${suf})" opacity="0.78"/>
-
-        <!-- Carved dark relief shadow along gemstone facet ridges -->
-        <g transform="translate(1.1 1.2)" fill="none" stroke="${bevelDark}" stroke-width="1.15" opacity="0.56">
-          <polyline points="22,98 38,38 98,22 202,22 262,38 278,98 278,302 262,362 202,378 98,378 38,362 22,302 22,98"/>
-          <line x1="0" y1="0" x2="38" y2="38"/>
-          <line x1="300" y1="0" x2="262" y2="38"/>
-          <line x1="0" y1="400" x2="38" y2="362"/>
-          <line x1="300" y1="400" x2="262" y2="362"/>
-          <line x1="74" y1="0" x2="98" y2="22"/>
-          <line x1="226" y1="0" x2="202" y2="22"/>
-          <line x1="0" y1="74" x2="22" y2="98"/>
-          <line x1="300" y1="74" x2="278" y2="98"/>
+        <!-- === DOUBLE-STEPPED EMERALD / BAGUETTE CUT GEMSTONE BEZEL === -->
+        <!-- Group A: Light-catching facets (alternating optical fire pulse A) -->
+        <g class="gem-flash-a">
+          <!-- Outer Top-Left & Bottom-Right Step Chamfers -->
+          <polygon points="0,0 64,0 32,32 0,64" fill="url(#urGemHi${suf})"/>
+          <polygon points="64,0 236,0 218,14 82,14" fill="url(#urGemFire${suf})" opacity="0.64"/>
+          <polygon points="236,0 268,32 218,14" fill="url(#urGemHi${suf})" opacity="0.82"/>
+          <polygon points="0,64 32,32 14,82" fill="url(#urGemFire${suf})" opacity="0.78"/>
+          <!-- Inner Step-Cut Crown Bevel (Top & Left catch direct moonlight) -->
+          <polygon points="82,14 218,14 204,24 96,24" fill="url(#urGemHi${suf})" opacity="0.58"/>
+          <polygon points="14,82 24,96 24,304 14,318" fill="url(#urGemMid${suf})" opacity="0.42"/>
+          <!-- Bottom-Left & Bottom-Right Counter-Fire Kites -->
+          <polygon points="0,336 14,318 32,368 0,400" fill="url(#urGemFire${suf})" opacity="0.66"/>
+          <polygon points="236,400 300,400 268,368" fill="url(#urGemHi${suf})" opacity="0.72"/>
         </g>
 
-        <!-- Razor-sharp diamond-cut specular highlight ridges -->
-        <g fill="none" stroke="url(#urRidge${suf})" stroke-width="0.92" opacity="0.86">
-          <polygon points="22,98 38,38 98,22 202,22 262,38 278,98 278,302 262,362 202,378 98,378 38,362 22,302"/>
-          <line x1="0" y1="0" x2="38" y2="38"/>
-          <line x1="300" y1="0" x2="262" y2="38"/>
-          <line x1="0" y1="400" x2="38" y2="362"/>
-          <line x1="300" y1="400" x2="262" y2="362"/>
-          <line x1="74" y1="0" x2="98" y2="22"/>
-          <line x1="226" y1="0" x2="202" y2="22"/>
-          <line x1="0" y1="74" x2="22" y2="98"/>
-          <line x1="300" y1="74" x2="278" y2="98"/>
-          <line x1="0" y1="326" x2="22" y2="302"/>
-          <line x1="300" y1="326" x2="278" y2="302"/>
+        <!-- Group B: Counter-phase refracting facets (alternating optical fire pulse B) -->
+        <g class="gem-flash-b">
+          <polygon points="236,0 300,0 300,64 268,32" fill="url(#urGemMid${suf})" opacity="0.78"/>
+          <polygon points="64,0 82,14 32,32" fill="url(#urGemMid${suf})" opacity="0.82"/>
+          <polygon points="300,64 286,82 268,32" fill="url(#urGemHi${suf})" opacity="0.76"/>
+          <polygon points="300,64 300,336 286,318 286,82" fill="url(#urGemFire${suf})" opacity="0.44"/>
+          <polygon points="286,82 276,96 276,304 286,318" fill="url(#urGemHi${suf})" opacity="0.38"/>
+          <polygon points="0,336 0,400 32,368" fill="url(#urGemMid${suf})" opacity="0.72"/>
+          <polygon points="300,336 300,400 268,368 286,318" fill="url(#urGemMid${suf})" opacity="0.74"/>
+          <polygon points="32,368 64,400 236,400 268,368 218,386 82,386" fill="url(#urGemMid${suf})" opacity="0.48"/>
         </g>
 
-        <!-- Crisp diamond-vertex pinpoint fire glints at the 4 crown corners -->
-        <g fill="${bevelHi}" opacity="0.92">
-          <circle cx="38" cy="38" r="1.5"/>
-          <circle cx="262" cy="38" r="1.5"/>
-          <circle cx="38" cy="362" r="1.3"/>
-          <circle cx="262" cy="362" r="1.3"/>
+        <!-- Crisp Carved Internal Depth Lines (creates genuine 3D stepped glass thickness) -->
+        <g transform="translate(0.9 1.1)" fill="none" stroke="${bevelDark}" stroke-width="1.05" opacity="0.52">
+          <!-- Outer step octagon -->
+          <polygon points="14,82 32,32 82,14 218,14 268,32 286,82 286,318 268,368 218,386 82,386 32,368 14,318"/>
+          <!-- Inner table octagon -->
+          <polygon points="24,96 42,42 96,24 204,24 258,42 276,96 276,304 258,358 204,376 96,376 42,358 24,304" opacity="0.65"/>
+        </g>
+
+        <!-- Razor-Sharp Diamond-Cut Specular Ridges & Corner Miter Lines -->
+        <g fill="none" stroke="url(#urRidge${suf})" stroke-width="0.88" opacity="0.9">
+          <!-- Outer step ring -->
+          <polygon points="14,82 32,32 82,14 218,14 268,32 286,82 286,318 268,368 218,386 82,386 32,368 14,318"/>
+          <!-- Inner crystal table ring -->
+          <polygon points="24,96 42,42 96,24 204,24 258,42 276,96 276,304 258,358 204,376 96,376 42,358 24,304" stroke-width="0.65" opacity="0.72"/>
+          <!-- 45° corner miter cut ridges -->
+          <line x1="0" y1="0" x2="42" y2="42"/>
+          <line x1="300" y1="0" x2="258" y2="42"/>
+          <line x1="0" y1="400" x2="42" y2="358"/>
+          <line x1="300" y1="400" x2="258" y2="358"/>
+          <!-- Step-cut kite junctions -->
+          <line x1="64" y1="0" x2="96" y2="24"/>
+          <line x1="236" y1="0" x2="204" y2="24"/>
+          <line x1="0" y1="64" x2="24" y2="96"/>
+          <line x1="300" y1="64" x2="276" y2="96"/>
+          <line x1="0" y1="336" x2="24" y2="304"/>
+          <line x1="300" y1="336" x2="276" y2="304"/>
+          <line x1="64" y1="400" x2="96" y2="376"/>
+          <line x1="236" y1="400" x2="204" y2="376"/>
+        </g>
+
+        <!-- Micro 4-point Diamond Fire Star-Flares at the 4 Mitered Crown Junctions -->
+        <g fill="${bevelHi}" class="gem-vertex-flare">
+          <path d="M32 25.5 l1.1 5.4 5.4 1.1-5.4 1.1-1.1 5.4-1.1-5.4-5.4-1.1 5.4-1.1z"/>
+          <path d="M268 25.5 l1.1 5.4 5.4 1.1-5.4 1.1-1.1 5.4-1.1-5.4-5.4-1.1 5.4-1.1z"/>
+          <path d="M32 362.5 l0.9 4.6 4.6 0.9-4.6 0.9-0.9 4.6-0.9-4.6-4.6-0.9 4.6-0.9z" opacity="0.78"/>
+          <path d="M268 362.5 l0.9 4.6 4.6 0.9-4.6 0.9-0.9 4.6-0.9-4.6-4.6-0.9 4.6-0.9z" opacity="0.78"/>
         </g>
       </svg>
       <div class="ur-emboss-bevel ${themeCls}" aria-hidden="true"></div>

@@ -921,19 +921,32 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 5. Precision Emerald/Diamond Step-Cut Gemstone Facets + Refined Crushed-Diamond Glitter (碎闪) */
+/* 5. Double-Stepped Precision Emerald/Diamond Gemstone Facets + Alternating Optical Fire */
 .ur-prism-facets {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: 8;
-  mix-blend-mode: hard-light; opacity: 0.78;
-  transform: translate3d(calc(var(--px, 0px) * 0.16), calc(var(--py, 0px) * 0.16), 6px);
-  transition: transform 0.14s ease-out, opacity 0.28s ease;
-  animation: urFacetRefract 5.4s ease-in-out infinite;
+  mix-blend-mode: screen; opacity: 0.72;
+  transform: translate3d(calc(var(--px, 0px) * 0.14), calc(var(--py, 0px) * 0.14), 6px);
+  transition: transform 0.14s ease-out, opacity 0.26s ease;
 }
-.rarity-UR:hover .ur-prism-facets { opacity: 0.98; }
-@keyframes urFacetRefract {
-  0%, 100% { filter: brightness(0.98) contrast(1.12); }
-  50% { filter: brightness(1.18) contrast(1.24); }
+.rarity-UR:hover .ur-prism-facets { opacity: 0.96; }
+.gem-flash-a { animation: gemFireA 4.8s ease-in-out infinite; }
+.gem-flash-b { animation: gemFireB 4.8s ease-in-out infinite; }
+.gem-vertex-flare {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+  animation: gemVertexPulse 3.2s ease-in-out infinite;
+}
+@keyframes gemFireA {
+  0%, 100% { opacity: 0.96; filter: brightness(1.18); }
+  50% { opacity: 0.44; filter: brightness(0.88); }
+}
+@keyframes gemFireB {
+  0%, 100% { opacity: 0.46; filter: brightness(0.88); }
+  50% { opacity: 0.96; filter: brightness(1.2); }
+}
+@keyframes gemVertexPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }
 
 /* Tactile embossed inner card relief bevel */
