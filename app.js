@@ -1054,6 +1054,7 @@
       let mpGain = 1;
       let skillBonus = 1;
       let slowOnHit = 0;
+      let burnOnHit = 0;
       let shield = 0;
 
       // Apply synergy buffs
@@ -1082,14 +1083,19 @@
         mpGain = synMap['林冠'] >= 4 ? 1.55 : 1.28;
         if (synMap['林冠'] >= 4) skillBonus = 1.35;
       }
+      if (synMap['炽焰'] >= 1) {
+        atk *= 1.12;
+        if (plant.habitat === '炽焰') burnOnHit = 0.045;
+      }
 
       return {
         id: `${side}_${col}_${row}`, side, plant, name: extra.displayName || plant.name,
         stars, isBoss: !!extra.isBoss, col, row,
         hp: Math.round(maxHp), maxHp: Math.round(maxHp), shield,
         atk: Math.round(atk), def: st.def, speed, crit, critDmg,
-        dmgRed, thorns, dodge, lifesteal, mpGain, skillBonus, slowOnHit,
+        dmgRed, thorns, dodge, lifesteal, mpGain, skillBonus, slowOnHit, burnOnHit,
         mp: 20, atkTimer: 0.4 + Math.random() * 0.35, slowedUntil: 0,
+        burnUntil: 0, burnPct: 0, burnSource: null,
         dmgDealt: 0, healDone: 0
       };
     }
@@ -1100,7 +1106,7 @@
     ];
 
     battleRunning = true;
-    battleState = { stage, units, pSynMap, eSynMap, elapsed: 0, tideTimer: 0, windTimer: 0 };
+    battleState = { stage, units, pSynMap, eSynMap, elapsed: 0, tideTimer: 0, windTimer: 0, burnTimer: 0 };
     document.getElementById('chessFxLayer').innerHTML = '';
     document.getElementById('chessFloatLayer').innerHTML = '';
     updateChessControls();
@@ -1164,6 +1170,7 @@
     const node = document.getElementById(`unit-${u.id}`);
     if (!node) return;
     node.classList.toggle('dead', u.hp <= 0);
+    node.classList.toggle('is-burning', !!(battleState && u.hp > 0 && u.burnUntil > battleState.elapsed));
     const hp = node.querySelector('.hp-fill');
     const sh = node.querySelector('.shield-fill');
     const mp = node.querySelector('.mp-fill');
@@ -1224,6 +1231,24 @@
     battleState.elapsed += dt;
     battleState.tideTimer += dt;
     battleState.windTimer += dt;
+    battleState.burnTimer = (battleState.burnTimer || 0) + dt;
+
+    // Periodic Burn (彼岸燃烧) DoT tick every 1.0s
+    if (battleState.burnTimer >= 1.0) {
+      battleState.burnTimer = 0;
+      for (const u of battleState.units) {
+        if (u.hp > 0 && u.burnUntil > battleState.elapsed && u.burnPct > 0) {
+          const burnDmg = Math.max(12, Math.round(u.maxHp * u.burnPct));
+          u.hp = Math.max(0, u.hp - burnDmg);
+          if (u.burnSource) u.burnSource.dmgDealt += burnDmg;
+          showBattleFloat(u, `灼烧 -${burnDmg}`, 'burn');
+          syncUnitDOM(u);
+        } else if (u.hp > 0 && u.burnUntil > 0 && u.burnUntil <= battleState.elapsed) {
+          u.burnUntil = 0;
+          syncUnitDOM(u);
+        }
+      }
+    }
 
     const allies = battleState.units.filter((u) => u.side === 'player' && u.hp > 0);
     const enemies = battleState.units.filter((u) => u.side === 'enemy' && u.hp > 0);
@@ -1303,6 +1328,29 @@
             showBattleFloat(a, `盾+${sh}`, 'shield');
             syncUnitDOM(a);
           });
+        } else if (p.skillType === 'burnAoe') {
+          foes.slice(0, 3).forEach((f) => {
+            showProjectile(u, f, '#f25864');
+            applyDamage(u, f, u.atk * mult * 0.82, true);
+            if (f.hp > 0) {
+              f.burnUntil = battleState.elapsed + 4.0;
+              f.burnPct = Math.max(f.burnPct || 0, 0.06);
+              f.burnSource = u;
+              syncUnitDOM(f);
+            }
+          });
+        } else if (p.skillType === 'frostHeal') {
+          team.forEach((a) => {
+            const h = Math.round(u.atk * mult * 1.05);
+            const sh = Math.round(a.maxHp * 0.18 * u.skillBonus);
+            a.hp = Math.min(a.maxHp, a.hp + h);
+            a.shield = Math.min(a.maxHp * 0.6, a.shield + sh);
+            u.healDone += h;
+            showBattleFloat(a, `+${h}`, 'heal');
+            syncUnitDOM(a);
+          });
+          foes.forEach((f) => { f.slowedUntil = Math.max(f.slowedUntil || 0, battleState.elapsed + 2.8); });
+          AUDIO.playHeal();
         } else if (p.skillType === 'aoe') {
           foes.slice(0, 3).forEach((f) => {
             showProjectile(u, f, DATA.RARITY_CONFIG[p.rarity].color);
@@ -1332,6 +1380,12 @@
         showProjectile(u, target, u.side === 'player' ? '#e8c987' : '#e39a8b');
         applyDamage(u, target, u.atk, false);
         if (u.slowOnHit > 0) target.slowedUntil = battleState.elapsed + 2.2;
+        if (u.burnOnHit > 0 && target.hp > 0) {
+          target.burnUntil = battleState.elapsed + 4.0;
+          target.burnPct = Math.max(target.burnPct || 0, u.burnOnHit);
+          target.burnSource = u;
+          syncUnitDOM(target);
+        }
         u.mp = Math.min(100, u.mp + 26 * u.mpGain);
         syncUnitDOM(u);
       }

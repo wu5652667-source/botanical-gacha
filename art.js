@@ -12,6 +12,7 @@ window.BotanicalArt = (function () {
     moon: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>`,
     sun: `<svg viewBox="0 0 24 24" class="ui-ico"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>`,
     leaf: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M19 5c-9 0-14 5-14 14 9 0 14-5 14-14z"/><path d="M5 19c4-4 7-7 11-11"/></svg>`,
+    flame: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M12 3c2.8 3.2 6 6.2 6 10.2a6 6 0 1 1-12 0c0-2.5 1.3-4.6 2.8-6.4.1 1.7 1.1 2.8 2.2 3.1C10.5 7.4 11 5.1 12 3z"/></svg>`,
     crown: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8z"/></svg>`,
     soundOn: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
     soundOff: `<svg viewBox="0 0 24 24" class="ui-ico"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M21 9l-6 6M15 9l6 6"/></svg>`,
@@ -51,19 +52,22 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // UR Exclusive: Serene Celestial Astrolabe sitting BEHIND the plant cutout (supports crimson theme for Red Spider Lily)
+  // UR Exclusive: Serene Celestial Astrolabe sitting BEHIND the plant cutout (supports crimson & glacial UR themes)
   function renderURAstrolabeSVG(plant) {
-    const isCrimson = plant && plant.urTheme === 'crimson';
-    const gid = isCrimson ? 'urRingGradCrimson' : 'urRingGrad';
-    const c1 = isCrimson ? '#ffe0c0' : '#f5ead2';
-    const c2 = isCrimson ? '#ff6a78' : '#a8ece8';
-    const c3 = isCrimson ? '#d62844' : '#cfc0f5';
-    const dotFill = isCrimson ? '#ffe4c4' : '#f7f2e4';
-    const innerStroke = isCrimson ? '#ffb2b8' : '#f2ead6';
-    const dashStroke = isCrimson ? '#ff7c8a' : '#b8f0ec';
+    const theme = (plant && plant.urTheme) || '';
+    const isCrimson = theme === 'crimson';
+    const isGlacial = theme === 'glacial';
+    const themeCls = theme ? `theme-${theme}` : '';
+    const gid = isCrimson ? 'urRingGradCrimson' : isGlacial ? 'urRingGradGlacial' : 'urRingGrad';
+    const c1 = isCrimson ? '#ffe0c0' : isGlacial ? '#f2faf8' : '#f5ead2';
+    const c2 = isCrimson ? '#ff6a78' : isGlacial ? '#9cd8eb' : '#a8ece8';
+    const c3 = isCrimson ? '#d62844' : isGlacial ? '#b6ace8' : '#cfc0f5';
+    const dotFill = isCrimson ? '#ffe4c4' : isGlacial ? '#eef8fa' : '#f7f2e4';
+    const innerStroke = isCrimson ? '#ffb2b8' : isGlacial ? '#cceaf4' : '#f2ead6';
+    const dashStroke = isCrimson ? '#ff7c8a' : isGlacial ? '#9ad4ea' : '#b8f0ec';
     return `
-      <div class="ur-aurora-veil ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true"></div>
-      <div class="ur-astro-backdrop ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true">
+      <div class="ur-aurora-veil ${themeCls}" aria-hidden="true"></div>
+      <div class="ur-astro-backdrop ${themeCls}" aria-hidden="true">
         <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-outer">
           <defs>
             <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
@@ -91,8 +95,11 @@ window.BotanicalArt = (function () {
 
   // UR Exclusive: Haute-Joaillerie Embossed Crystal Facets + Refined Crushed-Diamond Glitter (碎闪)
   function renderURFlashPatternHTML(plant) {
-    const isCrimson = plant && plant.urTheme === 'crimson';
-    const suf = isCrimson ? 'Cr' : '';
+    const theme = (plant && plant.urTheme) || '';
+    const isCrimson = theme === 'crimson';
+    const isGlacial = theme === 'glacial';
+    const themeCls = theme ? `theme-${theme}` : '';
+    const suf = isCrimson ? 'Cr' : isGlacial ? 'Gl' : '';
     const flecks = isCrimson ? [
       { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#fff0dc' },
       { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#ff9ca6' },
@@ -102,6 +109,15 @@ window.BotanicalArt = (function () {
       { l: 22, t: 62, s: 4.5, d: 1.5, dur: 3.3, c: '#ffb4bc' },
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#ffe2b8' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
+    ] : isGlacial ? [
+      { l: 16, t: 17, s: 6.5, d: 0.3, dur: 3.0, c: '#ffffff' },
+      { l: 79, t: 16, s: 7.0, d: 1.2, dur: 3.3, c: '#cceef8' },
+      { l: 85, t: 32, s: 4.5, d: 2.0, dur: 2.8, c: '#d0c8f8' },
+      { l: 14, t: 44, s: 5.0, d: 2.5, dur: 3.1, c: '#dff5f0' },
+      { l: 82, t: 54, s: 5.5, d: 0.7, dur: 2.9, c: '#ffffff' },
+      { l: 22, t: 60, s: 4.5, d: 1.6, dur: 3.2, c: '#a8dcf0' },
+      { l: 64, t: 24, s: 4.0, d: 2.2, dur: 2.7, c: '#f6f0dc' },
+      { l: 34, t: 14, s: 4.0, d: 0.6, dur: 3.0, c: '#ffffff' }
     ] : [
       { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#ffffff' },
       { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#f7efd8' },
@@ -112,12 +128,15 @@ window.BotanicalArt = (function () {
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
-    const pA1 = isCrimson ? '#e88b92' : '#c4f4f2', pA2 = isCrimson ? '#f4dac8' : '#d2ccfa';
-    const pB1 = isCrimson ? '#faf0e0' : '#faf0d8', pB2 = isCrimson ? '#d95c6c' : '#e5d0f8';
-    const pC1 = isCrimson ? '#b83248' : '#d4c6f7', pC2 = isCrimson ? '#f0c4bc' : '#bcefed';
-    const bevelStroke = isCrimson ? '#faece4' : '#f4fbfc';
+    const pA1 = isCrimson ? '#e88b92' : isGlacial ? '#b2e4f4' : '#c4f4f2';
+    const pA2 = isCrimson ? '#f4dac8' : isGlacial ? '#d2cef8' : '#d2ccfa';
+    const pB1 = isCrimson ? '#faf0e0' : isGlacial ? '#f2fbf8' : '#faf0d8';
+    const pB2 = isCrimson ? '#d95c6c' : isGlacial ? '#8ac4e2' : '#e5d0f8';
+    const pC1 = isCrimson ? '#b83248' : isGlacial ? '#a6a0e4' : '#d4c6f7';
+    const pC2 = isCrimson ? '#f0c4bc' : isGlacial ? '#cbeee8' : '#bcefed';
+    const bevelStroke = isCrimson ? '#faece4' : isGlacial ? '#eefaff' : '#f4fbfc';
     return `
-      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${themeCls}" aria-hidden="true">
         <defs>
           <linearGradient id="urPolyA${suf}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${pA1}" stop-opacity="0.34"/>
@@ -136,7 +155,7 @@ window.BotanicalArt = (function () {
           </linearGradient>
         </defs>
         <!-- Subtle carved shadow offset for crisp tactile relief -->
-        <g transform="translate(1.1 1.4)" fill="none" stroke="#180208" stroke-width="1.05" opacity="0.46">
+        <g transform="translate(1.1 1.4)" fill="none" stroke="#08121c" stroke-width="1.05" opacity="0.44">
           <polygon points="0,0 112,0 48,84 0,118"/>
           <polygon points="112,0 192,0 144,38 48,84"/>
           <polygon points="300,0 192,0 250,90 300,124"/>
@@ -164,44 +183,66 @@ window.BotanicalArt = (function () {
           <polygon points="300,260 276,222 208,316 300,340"/>
         </g>
       </svg>
-      <div class="ur-emboss-bevel ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true"></div>
-      <div class="ur-glitter-dust ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true"></div>
+      <div class="ur-emboss-bevel ${themeCls}" aria-hidden="true"></div>
+      <div class="ur-glitter-dust ${themeCls}" aria-hidden="true"></div>
       <div class="ur-glitter-stars" aria-hidden="true">
         ${flecks.map((f) => `<span class="ur-glitter-fleck" style="left:${f.l}%;top:${f.t}%;font-size:${f.s}px;color:${f.c};animation-duration:${f.dur}s;animation-delay:-${f.d}s;">✦</span>`).join('')}
       </div>
     `;
   }
 
-  // Exclusive to Red Spider Lily (彼岸花): Dancing & Swirling Crimson Silk Petals (花瓣飘舞)
+  // Exclusive to Red Spider Lily (彼岸花): Exquisite Gongbi-Painted Dancing Crimson Silk Petals (精美花瓣飘舞)
   function renderURPetalsHTML(plant) {
     if (!plant || plant.id !== 'spider_lily') return '';
+    // 3 anatomically distinct ruffled Lycoris silk petal silhouettes
+    const shapes = [
+      {
+        body: 'M2 13 C 8 5, 16 2, 26 4 C 31 5, 34 8, 36 6 C 32 12, 24 16, 15 15 C 9 14.5, 5 15, 2 13 Z',
+        vein: 'M4 12.2 C 12 7.5, 22 6.5, 33 7.2',
+        hi:   'M4 11.4 C 10 5.6, 18 3.6, 28 4.8'
+      },
+      {
+        body: 'M3 8 C 9 2, 20 1, 29 7 C 33 9.5, 35 12, 33 14 C 26 11, 18 14, 10 13 C 6 12.5, 3 10.5, 3 8 Z',
+        vein: 'M5 8.8 C 14 5.5, 23 6.5, 32 11.5',
+        hi:   'M5 7.4 C 11 3, 21 2.4, 29 7.2'
+      },
+      {
+        body: 'M2 11 C 7 6, 14 7, 21 3 C 26 0.5, 32 2, 35 6 C 29 11, 22 15, 13 14 C 7 13.5, 4 13, 2 11 Z',
+        vein: 'M4 10.6 C 12 8.2, 22 6.5, 32 5.6',
+        hi:   'M5 9.5 C 12 6.4, 20 3.2, 31 3.8'
+      }
+    ];
     const petals = [
-      { l: 10, s: 17, d: 0.4, dur: 7.4, sway: 2.9, rot: -22 },
-      { l: 26, s: 13, d: 3.1, dur: 8.8, sway: 3.5, rot: 28 },
-      { l: 44, s: 16, d: 1.6, dur: 7.9, sway: 3.1, rot: -14 },
-      { l: 62, s: 12, d: 4.9, dur: 9.2, sway: 3.8, rot: 36 },
-      { l: 76, s: 18, d: 2.3, dur: 7.0, sway: 2.8, rot: -28 },
-      { l: 88, s: 14, d: 6.1, dur: 8.4, sway: 3.3, rot: 18 },
-      { l: 34, s: 11, d: 4.3, dur: 9.6, sway: 4.0, rot: -10 },
-      { l: 54, s: 14, d: 0.9, dur: 8.2, sway: 3.2, rot: 22 }
+      { l: 10, s: 22, d: 0.4, dur: 7.6, sway: 3.1, rot: -20, sh: 0, depth: 'fg' },
+      { l: 26, s: 15, d: 3.2, dur: 9.4, sway: 3.8, rot: 26,  sh: 1, depth: 'mid' },
+      { l: 44, s: 20, d: 1.7, dur: 8.2, sway: 3.3, rot: -14, sh: 2, depth: 'fg' },
+      { l: 62, s: 13, d: 5.1, dur: 10.2, sway: 4.1, rot: 34, sh: 0, depth: 'far' },
+      { l: 76, s: 23, d: 2.3, dur: 7.2, sway: 2.9, rot: -26, sh: 1, depth: 'fg' },
+      { l: 88, s: 16, d: 6.2, dur: 8.8, sway: 3.5, rot: 18,  sh: 2, depth: 'mid' },
+      { l: 34, s: 12, d: 4.5, dur: 10.6, sway: 4.3, rot: -8, sh: 0, depth: 'far' },
+      { l: 55, s: 17, d: 1.0, dur: 8.5, sway: 3.4, rot: 22,  sh: 1, depth: 'mid' }
     ];
     return `
       <div class="ur-falling-petals" aria-hidden="true">
-        ${petals.map((pt, idx) => `
-          <span class="ur-petal-wrap" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
-            <svg viewBox="0 0 28 16" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
+        ${petals.map((pt, idx) => {
+          const sp = shapes[pt.sh];
+          return `
+          <span class="ur-petal-wrap depth-${pt.depth}" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
+            <svg viewBox="0 0 38 18" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
               <defs>
-                <linearGradient id="upetC${idx}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ff6a76"/>
-                  <stop offset="55%" stop-color="#d4223a"/>
-                  <stop offset="100%" stop-color="#7d0c1e"/>
+                <linearGradient id="upetC${idx}" x1="0" y1="0" x2="1" y2="0.8">
+                  <stop offset="0%" stop-color="#ff9a92"/>
+                  <stop offset="28%" stop-color="#eb384a"/>
+                  <stop offset="72%" stop-color="#b8162c"/>
+                  <stop offset="100%" stop-color="#5e0715"/>
                 </linearGradient>
               </defs>
-              <path d="M2 10 C 7 2, 18 1, 26 6 C 20 13, 10 15, 2 10 Z" fill="url(#upetC${idx})" stroke="#ffd8ce" stroke-opacity="0.52" stroke-width="0.6"/>
-              <path d="M4 9.5 Q 14 5.5 23 6.5" fill="none" stroke="#ffd8ce" stroke-opacity="0.44" stroke-width="0.55" stroke-linecap="round"/>
+              <path d="${sp.body}" fill="url(#upetC${idx})" stroke="#ffdcd2" stroke-opacity="0.56" stroke-width="0.55"/>
+              <path d="${sp.vein}" fill="none" stroke="#ffd4c8" stroke-opacity="0.48" stroke-width="0.6" stroke-linecap="round"/>
+              <path d="${sp.hi}" fill="none" stroke="#fff4ec" stroke-opacity="0.42" stroke-width="0.5" stroke-linecap="round"/>
             </svg>
-          </span>
-        `).join('')}
+          </span>`;
+        }).join('')}
       </div>
     `;
   }
@@ -219,7 +260,7 @@ window.BotanicalArt = (function () {
     const fgSrc = `assets/plants/fg/${plant.no}.svg`;
     const lockCls = locked ? 'is-locked' : '';
     const alt = locked ? '未收录植物' : plant.name;
-    const isCrimson = isUR && plant.urTheme === 'crimson';
+    const themeCls = isUR && plant.urTheme ? `theme-${plant.urTheme}` : '';
     if (plant.artRaster) {
       return `
         <div class="depth-raster-layer">
@@ -240,7 +281,7 @@ window.BotanicalArt = (function () {
         ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
         ${isSR ? `<div class="holo-foil foil-sr"></div>` : ''}
         ${isSSR ? `<div class="holo-foil foil-ssr"></div><div class="holo-sparkles sparkles-gold"></div>` : ''}
-        ${isUR ? `${renderURFlashPatternHTML(plant)}<div class="holo-foil foil-ur ${isCrimson ? 'theme-crimson' : ''}"></div><div class="holo-prism-beam ${isCrimson ? 'theme-crimson' : ''}"></div>` : ''}
+        ${isUR ? `${renderURFlashPatternHTML(plant)}<div class="holo-foil foil-ur ${themeCls}"></div><div class="holo-prism-beam ${themeCls}"></div>` : ''}
         <div class="card-glare"></div>
       `;
     }
@@ -251,7 +292,7 @@ window.BotanicalArt = (function () {
       ${isUR ? renderURAstrolabeSVG(plant) : ''}
       <div class="depth-plant-layer">
         ${isUR
-          ? `<div class="ur-plant-bob ${isCrimson ? 'theme-crimson' : ''}"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
+          ? `<div class="ur-plant-bob ${themeCls}"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
           : `<img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />`}
       </div>
       <div class="depth-fg-layer">
@@ -267,7 +308,7 @@ window.BotanicalArt = (function () {
       ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
       ${isSR ? `<div class="holo-foil foil-sr"></div>` : ''}
       ${isSSR ? `<div class="holo-foil foil-ssr"></div><div class="holo-sparkles sparkles-gold"></div>` : ''}
-      ${isUR ? `${renderURFlashPatternHTML(plant)}<div class="holo-foil foil-ur ${isCrimson ? 'theme-crimson' : ''}"></div><div class="holo-prism-beam ${isCrimson ? 'theme-crimson' : ''}"></div>` : ''}
+      ${isUR ? `${renderURFlashPatternHTML(plant)}<div class="holo-foil foil-ur ${themeCls}"></div><div class="holo-prism-beam ${themeCls}"></div>` : ''}
       <div class="card-glare"></div>
     `;
   }
