@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
-    <defs>
+    <defs><!-- BOTANICAL_DETAIL_V2 --><linearGradient id="botLeafHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffef0" stop-opacity="0.48"/><stop offset="55%" stop-color="#e8ffe6" stop-opacity="0.14"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient><linearGradient id="botLeafShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#041914" stop-opacity="0"/><stop offset="65%" stop-color="#041914" stop-opacity="0.24"/><stop offset="100%" stop-color="#020f0d" stop-opacity="0.44"/></linearGradient><radialGradient id="botDewGlow" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="48%" stop-color="#e8fff5" stop-opacity="0.45"/><stop offset="100%" stop-color="#a8e8d4" stop-opacity="0.15"/></radialGradient>
       <linearGradient id="bg25" x1="0" y1="0" x2="0.6" y2="1">
         <stop offset="0%" stop-color="#113638"/><stop offset="55%" stop-color="#194d47"/><stop offset="100%" stop-color="#0b2224"/>
       </linearGradient>
@@ -34,4 +34,9 @@
 <circle cx="126" cy="194" r="3" fill="#b8f7dd" opacity="0.65"/>
 <circle cx="244" cy="176" r="2.5" fill="#b8f7dd" opacity="0.65"/>
 <circle cx="156" cy="336" r="2.4" fill="#b8f7dd" opacity="0.65"/>
-</svg>
+<g pointer-events="none">
+      <path d="M150 228 Q182 214 214 228" fill="none" stroke="#ffd8c4" stroke-width="2.2" stroke-dasharray="3 4" opacity="0.65"/>
+      <path d="M164 252 Q180 310 174 360" fill="none" stroke="#fff0e4" stroke-width="2.4" stroke-linecap="round" opacity="0.32"/>
+      <circle cx="158" cy="236" r="2.8" fill="url(#botDewGlow)"/><circle cx="157" cy="235" r="1" fill="#fff"/>
+      <circle cx="206" cy="240" r="2.5" fill="url(#botDewGlow)"/><circle cx="205" cy="239" r="0.9" fill="#fff"/>
+    </g></svg>
