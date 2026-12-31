@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="slBg029" x1="0.15" y1="0" x2="0.85" y2="1">
+    <stop offset="0%" stop-color="#140308"/>
+    <stop offset="34%" stop-color="#300712"/>
+    <stop offset="68%" stop-color="#580e1c"/>
+    <stop offset="100%" stop-color="#1e040a"/>
+  </linearGradient>
+  <radialGradient id="slMoon029" cx="0.42" cy="0.38" r="0.62">
+    <stop offset="0%" stop-color="#fff0dc"/>
+    <stop offset="42%" stop-color="#ffb8a8"/>
+    <stop offset="76%" stop-color="#e34a5c"/>
+    <stop offset="100%" stop-color="#8c1226"/>
+  </radialGradient>
+  <radialGradient id="slMoonHalo029" cx=".5" cy=".5" r=".5">
+    <stop offset="0%" stop-color="#ff6b7a" stop-opacity="0.62"/>
+    <stop offset="42%" stop-color="#d41e38" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#8c0c20" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="slMist029" cx=".5" cy=".5" r=".5">
+    <stop offset="0%" stop-color="#ff7a88" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#5e0c1a" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="360" height="480" fill="url(#slBg029)"/>
+<circle cx="182" cy="144" r="148" fill="url(#slMoonHalo029)"/>
+<circle cx="182" cy="144" r="64" fill="url(#slMoon029)" opacity="0.95"/>
+<circle cx="164" cy="128" r="18" fill="#ffe6d4" opacity="0.22"/>
+<ellipse cx="180" cy="390" rx="220" ry="96" fill="url(#slMist029)"/>
+<path d="M0 378 Q92 346 184 370 T360 364 L360 480 L0 480 Z" fill="#1a040a" opacity="0.72"/>
+<path d="M0 412 Q110 388 220 408 T360 398 L360 480 L0 480 Z" fill="#110206" opacity="0.88"/>
+<!-- Distant scarlet mist & starlight motes -->
+<circle cx="58" cy="84" r="2.2" fill="#ffe0c2" opacity="0.78"/>
+<circle cx="304" cy="72" r="2.5" fill="#ffd8c4" opacity="0.82"/>
+<circle cx="94" cy="176" r="1.8" fill="#ff9ca8" opacity="0.7"/>
+<circle cx="288" cy="186" r="2" fill="#ffe4cc" opacity="0.72"/>
+<circle cx="48" cy="242" r="1.6" fill="#ff7b8a" opacity="0.62"/>
+<circle cx="318" cy="256" r="1.8" fill="#ffb8c0" opacity="0.65"/>
+</svg>

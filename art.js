@@ -51,39 +51,58 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // UR Exclusive: Serene Platinum-Opal Celestial Astrolabe sitting BEHIND the plant cutout
-  function renderURAstrolabeSVG() {
+  // UR Exclusive: Serene Celestial Astrolabe sitting BEHIND the plant cutout (supports crimson theme for Red Spider Lily)
+  function renderURAstrolabeSVG(plant) {
+    const isCrimson = plant && plant.urTheme === 'crimson';
+    const gid = isCrimson ? 'urRingGradCrimson' : 'urRingGrad';
+    const c1 = isCrimson ? '#ffe0c0' : '#f5ead2';
+    const c2 = isCrimson ? '#ff6a78' : '#a8ece8';
+    const c3 = isCrimson ? '#d62844' : '#cfc0f5';
+    const dotFill = isCrimson ? '#ffe4c4' : '#f7f2e4';
+    const innerStroke = isCrimson ? '#ffb2b8' : '#f2ead6';
+    const dashStroke = isCrimson ? '#ff7c8a' : '#b8f0ec';
     return `
-      <div class="ur-aurora-veil" aria-hidden="true"></div>
-      <div class="ur-astro-backdrop" aria-hidden="true">
+      <div class="ur-aurora-veil ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true"></div>
+      <div class="ur-astro-backdrop ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true">
         <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-outer">
           <defs>
-            <linearGradient id="urRingGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f5ead2"/>
-              <stop offset="48%" stop-color="#a8ece8"/>
-              <stop offset="100%" stop-color="#cfc0f5"/>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="48%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
             </linearGradient>
           </defs>
-          <circle cx="130" cy="130" r="106" fill="none" stroke="url(#urRingGrad)" stroke-width="0.85" stroke-dasharray="5 9" opacity="0.62"/>
-          <circle cx="130" cy="130" r="94" fill="none" stroke="url(#urRingGrad)" stroke-width="0.55" opacity="0.38"/>
+          <circle cx="130" cy="130" r="106" fill="none" stroke="url(#${gid})" stroke-width="0.85" stroke-dasharray="5 9" opacity="0.68"/>
+          <circle cx="130" cy="130" r="94" fill="none" stroke="url(#${gid})" stroke-width="0.55" opacity="0.42"/>
           ${[0, 90, 180, 270].map((deg) => {
             const rad = deg * Math.PI / 180;
             const x = (130 + Math.cos(rad) * 106).toFixed(1);
             const y = (130 + Math.sin(rad) * 106).toFixed(1);
-            return `<circle cx="${x}" cy="${y}" r="2.2" fill="#f7f2e4" opacity="0.82"/>`;
+            return `<circle cx="${x}" cy="${y}" r="2.2" fill="${dotFill}" opacity="0.86"/>`;
           }).join('')}
         </svg>
         <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-inner">
-          <polygon points="130,50 142,118 210,130 142,142 130,210 118,142 50,130 118,118" fill="none" stroke="#f2ead6" stroke-width="0.6" opacity="0.38"/>
-          <circle cx="130" cy="130" r="68" fill="none" stroke="#b8f0ec" stroke-width="0.65" stroke-dasharray="2 6" opacity="0.44"/>
+          <polygon points="130,50 142,118 210,130 142,142 130,210 118,142 50,130 118,118" fill="none" stroke="${innerStroke}" stroke-width="0.6" opacity="0.42"/>
+          <circle cx="130" cy="130" r="68" fill="none" stroke="${dashStroke}" stroke-width="0.65" stroke-dasharray="2 6" opacity="0.48"/>
         </svg>
       </div>
     `;
   }
 
-  // UR Exclusive: Haute-Joaillerie Moonstone-Opal Embossed Crystal Facets + Refined Crushed-Diamond Glitter (碎闪)
-  function renderURFlashPatternHTML() {
-    const flecks = [
+  // UR Exclusive: Haute-Joaillerie Embossed Crystal Facets + Refined Crushed-Diamond Glitter (碎闪)
+  function renderURFlashPatternHTML(plant) {
+    const isCrimson = plant && plant.urTheme === 'crimson';
+    const suf = isCrimson ? 'Cr' : '';
+    const flecks = isCrimson ? [
+      { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#fff0dc' },
+      { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#ff9ca6' },
+      { l: 86, t: 31, s: 4.5, d: 1.9, dur: 2.7, c: '#ffd6a8' },
+      { l: 14, t: 42, s: 5.0, d: 2.4, dur: 3.1, c: '#ff7080' },
+      { l: 83, t: 52, s: 5.5, d: 0.8, dur: 2.8, c: '#fff4e4' },
+      { l: 22, t: 62, s: 4.5, d: 1.5, dur: 3.3, c: '#ffb4bc' },
+      { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#ffe2b8' },
+      { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
+    ] : [
       { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#ffffff' },
       { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#f7efd8' },
       { l: 86, t: 31, s: 4.5, d: 1.9, dur: 2.7, c: '#b8f2ee' },
@@ -93,27 +112,31 @@ window.BotanicalArt = (function () {
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
+    const pA1 = isCrimson ? '#ff6a78' : '#c4f4f2', pA2 = isCrimson ? '#ffd2b8' : '#d2ccfa';
+    const pB1 = isCrimson ? '#ffe6c8' : '#faf0d8', pB2 = isCrimson ? '#ff4a62' : '#e5d0f8';
+    const pC1 = isCrimson ? '#e32642' : '#d4c6f7', pC2 = isCrimson ? '#ffa6ae' : '#bcefed';
+    const bevelStroke = isCrimson ? '#ffe6e0' : '#f4fbfc';
     return `
-      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets" aria-hidden="true">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true">
         <defs>
-          <linearGradient id="urPolyA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c4f4f2" stop-opacity="0.34"/>
-            <stop offset="55%" stop-color="#d2ccfa" stop-opacity="0.14"/>
+          <linearGradient id="urPolyA${suf}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${pA1}" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="${pA2}" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
           </linearGradient>
-          <linearGradient id="urPolyB" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#faf0d8" stop-opacity="0.3"/>
-            <stop offset="52%" stop-color="#e5d0f8" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#b4f0ec" stop-opacity="0.02"/>
+          <linearGradient id="urPolyB${suf}" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pB1}" stop-opacity="0.3"/>
+            <stop offset="52%" stop-color="${pB2}" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="${pA1}" stop-opacity="0.02"/>
           </linearGradient>
-          <linearGradient id="urPolyC" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#d4c6f7" stop-opacity="0.28"/>
-            <stop offset="55%" stop-color="#bcefed" stop-opacity="0.14"/>
+          <linearGradient id="urPolyC${suf}" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="${pC1}" stop-opacity="0.3"/>
+            <stop offset="55%" stop-color="${pC2}" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
           </linearGradient>
         </defs>
         <!-- Subtle carved shadow offset for crisp tactile relief -->
-        <g transform="translate(1.1 1.4)" fill="none" stroke="#031016" stroke-width="1.05" opacity="0.42">
+        <g transform="translate(1.1 1.4)" fill="none" stroke="#180208" stroke-width="1.05" opacity="0.46">
           <polygon points="0,0 112,0 48,84 0,118"/>
           <polygon points="112,0 192,0 144,38 48,84"/>
           <polygon points="300,0 192,0 250,90 300,124"/>
@@ -122,16 +145,16 @@ window.BotanicalArt = (function () {
           <polygon points="0,252 22,216 92,312 0,336"/>
           <polygon points="300,260 276,222 208,316 300,340"/>
         </g>
-        <!-- Translucent moonstone-opal crystal facet fills -->
-        <polygon points="0,0 112,0 48,84 0,118" fill="url(#urPolyA)"/>
-        <polygon points="112,0 192,0 144,38 48,84" fill="url(#urPolyB)" opacity="0.65"/>
-        <polygon points="300,0 192,0 250,90 300,124" fill="url(#urPolyC)"/>
-        <polygon points="0,118 48,84 22,216 0,252" fill="url(#urPolyB)" opacity="0.54"/>
-        <polygon points="300,124 250,90 276,222 300,260" fill="url(#urPolyA)" opacity="0.56"/>
-        <polygon points="0,252 22,216 92,312 0,336" fill="url(#urPolyC)" opacity="0.44"/>
-        <polygon points="300,260 276,222 208,316 300,340" fill="url(#urPolyB)" opacity="0.48"/>
-        <!-- Fine platinum embossed bevel highlight edges -->
-        <g fill="none" stroke="#f4fbfc" stroke-width="0.72" opacity="0.48">
+        <!-- Translucent crystal facet fills -->
+        <polygon points="0,0 112,0 48,84 0,118" fill="url(#urPolyA${suf})"/>
+        <polygon points="112,0 192,0 144,38 48,84" fill="url(#urPolyB${suf})" opacity="0.65"/>
+        <polygon points="300,0 192,0 250,90 300,124" fill="url(#urPolyC${suf})"/>
+        <polygon points="0,118 48,84 22,216 0,252" fill="url(#urPolyB${suf})" opacity="0.54"/>
+        <polygon points="300,124 250,90 276,222 300,260" fill="url(#urPolyA${suf})" opacity="0.56"/>
+        <polygon points="0,252 22,216 92,312 0,336" fill="url(#urPolyC${suf})" opacity="0.44"/>
+        <polygon points="300,260 276,222 208,316 300,340" fill="url(#urPolyB${suf})" opacity="0.48"/>
+        <!-- Fine embossed bevel highlight edges -->
+        <g fill="none" stroke="${bevelStroke}" stroke-width="0.72" opacity="0.48">
           <polygon points="0,0 112,0 48,84 0,118"/>
           <polygon points="112,0 192,0 144,38 48,84"/>
           <polygon points="300,0 192,0 250,90 300,124"/>
@@ -141,8 +164,8 @@ window.BotanicalArt = (function () {
           <polygon points="300,260 276,222 208,316 300,340"/>
         </g>
       </svg>
-      <div class="ur-emboss-bevel" aria-hidden="true"></div>
-      <div class="ur-glitter-dust" aria-hidden="true"></div>
+      <div class="ur-emboss-bevel ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true"></div>
+      <div class="ur-glitter-dust ${isCrimson ? 'theme-crimson' : ''}" aria-hidden="true"></div>
       <div class="ur-glitter-stars" aria-hidden="true">
         ${flecks.map((f) => `<span class="ur-glitter-fleck" style="left:${f.l}%;top:${f.t}%;font-size:${f.s}px;color:${f.c};animation-duration:${f.dur}s;animation-delay:-${f.d}s;">✦</span>`).join('')}
       </div>
@@ -162,14 +185,15 @@ window.BotanicalArt = (function () {
     const fgSrc = `assets/plants/fg/${plant.no}.svg`;
     const lockCls = locked ? 'is-locked' : '';
     const alt = locked ? '未收录植物' : plant.name;
+    const isCrimson = isUR && plant.urTheme === 'crimson';
     return `
       <div class="depth-bg-layer">
         <img src="${bgSrc}" alt="" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
       </div>
-      ${isUR ? renderURAstrolabeSVG() : ''}
+      ${isUR ? renderURAstrolabeSVG(plant) : ''}
       <div class="depth-plant-layer">
         ${isUR
-          ? `<div class="ur-plant-bob"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
+          ? `<div class="ur-plant-bob ${isCrimson ? 'theme-crimson' : ''}"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
           : `<img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />`}
       </div>
       <div class="depth-fg-layer">
@@ -185,7 +209,7 @@ window.BotanicalArt = (function () {
       ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
       ${isSR ? `<div class="holo-foil foil-sr"></div>` : ''}
       ${isSSR ? `<div class="holo-foil foil-ssr"></div><div class="holo-sparkles sparkles-gold"></div>` : ''}
-      ${isUR ? `${renderURFlashPatternHTML()}<div class="holo-foil foil-ur"></div><div class="holo-prism-beam"></div>` : ''}
+      ${isUR ? `${renderURFlashPatternHTML(plant)}<div class="holo-foil foil-ur ${isCrimson ? 'theme-crimson' : ''}"></div><div class="holo-prism-beam ${isCrimson ? 'theme-crimson' : ''}"></div>` : ''}
       <div class="card-glare"></div>
     `;
   }

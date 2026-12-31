@@ -408,6 +408,15 @@ window.BOTANICAL_DATA = (function () {
       description: '半透明碧玉羽叶在满月下流淌荧绿光脉，轻轻一颤便洒下治愈身心的星孢。',
       dewRate: 32, role: '疗愈', roleType: 'healer', range: 3, hpMod: 1.18, atkMod: 1.06,
       skillName: '星孢愈光', skillType: 'healAll', skillMult: 1.82, isLimited: true
+    },
+    {
+      id: 'spider_lily', no: '029', roman: 'XXIX', arcana: '绯月彼岸',
+      name: '彼岸花', en: 'Red Spider Lily', rarity: 'UR', urTheme: 'crimson', habitat: '幽夜', season: '秋',
+      image: 'assets/plants/029.svg',
+      flowerLanguage: '叶落花开，隔岸相望亦是永恒',
+      description: '绯红反卷的细瓣如月下燃起的幽焰，纤长金蕊在夜风中轻颤，是引渡迷途星光的绯月花契。',
+      dewRate: 46, role: '灵绽', roleType: 'mage', range: 3, hpMod: 1.05, atkMod: 1.32,
+      skillName: '曼珠华焰', skillType: 'aoe', skillMult: 2.02, isLimited: true
     }
   ];
 
@@ -469,13 +478,13 @@ window.BOTANICAL_DATA = (function () {
     {
       id: 'limited_moon',
       name: '星月秘仪',
-      subtitle: '限定塔罗 UP · 星穹月昙',
-      description: '星穹 UR「月下昙」与神木 SSR「幽灵兰」「琉璃星蕨」概率大幅提升！触发虹光/金光时 50% 概率为当期 UP，若未中则下次必得。',
+      subtitle: '限定塔罗 UP · 绯月彼岸花 & 月下昙',
+      description: '星穹 UR「彼岸花」「月下昙」与神木 SSR「幽灵兰」「琉璃星蕨」概率大幅提升！触发虹光/金光时 50% 概率为当期 UP，若未中则下次必得。',
       costSingle: 100,
       costTen: 900,
       currency: 'dew',
       ticketAllowed: true,
-      featuredUR: ['moon_epiphyllum'],
+      featuredUR: ['spider_lily', 'moon_epiphyllum'],
       featuredSSR: ['ghost_orchid', 'astral_fern'],
       featuredSR: ['star_rose', 'pitcher_plant'],
       themeClass: 'banner-moon',
@@ -488,8 +497,8 @@ window.BOTANICAL_DATA = (function () {
     {
       id: 'standard_seasons',
       name: '森屿花庭',
-      subtitle: '常驻塔罗 · 全二十八种收录',
-      description: '月色洒满玻璃穹顶，收录全部 28 张塔罗植物牌面。每 40 抽必出 SSR 神木以上，每 80 抽必出 UR 星穹！',
+      subtitle: '常驻塔罗 · 全二十九种收录',
+      description: '月色洒满玻璃穹顶，收录全部 29 张塔罗植物牌面。每 40 抽必出 SSR 神木以上，每 80 抽必出 UR 星穹！',
       costSingle: 100,
       costTen: 900,
       currency: 'dew',
@@ -541,6 +550,7 @@ window.BOTANICAL_DATA = (function () {
     { id: 'shop_t5', name: '星契礼袋 ×5', desc: '助力冲刺神木保底', cost: 95, rewardType: 'ticket', amount: 5, icon: 'cards' },
     { id: 'shop_star_rose', name: 'XI · 星辉玫瑰', desc: 'SR 幽夜袭叶 · 直接领养', cost: 130, rewardType: 'plant', plantId: 'star_rose', icon: 'moon' },
     { id: 'shop_moon', name: 'XVI · 月下昙', desc: 'UR 星穹灵绽 · 传说保底兑换', cost: 480, rewardType: 'plant', plantId: 'moon_epiphyllum', icon: 'crown' },
+    { id: 'shop_spider_lily', name: 'XXIX · 彼岸花', desc: 'UR 绯月星穹 · 曼珠华焰爆发', cost: 500, rewardType: 'plant', plantId: 'spider_lily', icon: 'crown' },
     { id: 'shop_world', name: 'XX · 世界树幼苗', desc: 'UR 星穹守御 · 终极前排', cost: 520, rewardType: 'plant', plantId: 'world_tree', icon: 'leaf' }
   ];
 
@@ -549,7 +559,7 @@ window.BOTANICAL_DATA = (function () {
     { id: 'ten_pull', name: '星轨十连', desc: '累计占卜达到 10 次', rewardType: 'dew', amount: 300, check: (s) => s.stats.totalPulls >= 10 },
     { id: 'collect_8', name: '初窥秘仪', desc: '图鉴点亮 8 张植物塔罗', rewardType: 'dew', amount: 260, check: (s) => Object.keys(s.owned).length >= 8 },
     { id: 'collect_15', name: '月下馆长', desc: '图鉴点亮 15 张植物塔罗', rewardType: 'ticket', amount: 5, check: (s) => Object.keys(s.owned).length >= 15 },
-    { id: 'collect_20', name: '森屿全契', desc: '集齐全部 28 张植物塔罗', rewardType: 'dew', amount: 1500, check: (s) => Object.keys(s.owned).length >= 28 },
+    { id: 'collect_20', name: '森屿全契', desc: '集齐全部 29 张植物塔罗', rewardType: 'dew', amount: 1500, check: (s) => Object.keys(s.owned).length >= 29 },
     { id: 'get_ssr', name: '神木降临', desc: '首次抽到神木 SSR', rewardType: 'pollen', amount: 100, check: (s) => Object.keys(s.owned).some((id) => getPlantById(id)?.rarity === 'SSR') },
     { id: 'get_ur', name: '星穹加冕', desc: '首次抽到星穹 UR 传说植物', rewardType: 'ticket', amount: 5, check: (s) => Object.keys(s.owned).some((id) => getPlantById(id)?.rarity === 'UR') },
     { id: 'stage_1', name: '苔径破雾', desc: '通关自走棋第 1 关「苔径星门」', rewardType: 'dew', amount: 200, check: (s) => (s.clearedStages || []).includes(1) },

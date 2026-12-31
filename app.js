@@ -1558,12 +1558,12 @@
       const st = DATA.getUnitStats(p, o ? o.stars : 1);
       const dew = o ? DATA.getDewRateForOwned(p, o) : p.dewRate;
       return `
-        <div class="tarot-codex-card rarity-${p.rarity}" data-detail="${p.id}">
+        <div class="tarot-codex-card rarity-${p.rarity} ${p.urTheme ? 'theme-' + p.urTheme : ''}" data-detail="${p.id}">
           <div class="codex-card-surface">
             ${ART.render3DPlantWindow(p, { locked: !o, showPills: false })}
             <div class="codex-top-bar">
               <span class="codex-roman-pill">${p.roman} · ${p.arcana}</span>
-              <span class="rarity-pill ${p.rarity}">${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}</span>
+              <span class="rarity-pill ${p.rarity} ${p.urTheme ? 'theme-' + p.urTheme : ''}">${p.rarity} · ${DATA.RARITY_CONFIG[p.rarity].label}</span>
             </div>
             <div class="codex-face-overlay">
               <div class="codex-face-pills">
@@ -1603,7 +1603,7 @@
 
     document.getElementById('detailContent').innerHTML = `
       <div class="tilt-stage">
-        <div class="tilt-tarot rarity-${p.rarity}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
+        <div class="tilt-tarot rarity-${p.rarity} ${p.urTheme ? 'theme-' + p.urTheme : ''}" id="tiltCardEl" style="background:${cfg.bg};border-color:${cfg.border};">
           <div class="codex-card-surface" style="width:100%;height:100%;">${ART.render3DPlantWindow(p, { locked: !o })}</div>
         </div>
         <div class="tilt-drag-hint">✦ 移动光标欣赏分层景深与 ${p.rarity === 'UR' ? 'UR 星穹动态棱镜闪卡' : p.rarity === 'SSR' ? 'SSR 鎏金星砂闪卡' : p.rarity === 'SR' ? 'SR 紫晶丝绸闪卡' : '塔罗卡面'}</div>
