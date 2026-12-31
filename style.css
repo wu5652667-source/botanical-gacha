@@ -231,12 +231,12 @@ html, body {
   box-shadow: 0 4px 14px -4px rgba(235,180,72,0.58);
 }
 .rarity-pill.UR {
-  color: #0e1026; font-weight: 800;
-  background: linear-gradient(125deg, #6cf7f0 0%, #9abaff 34%, #e59dff 68%, #ff9ed2 100%);
-  background-size: 240% 240%;
-  border: 1px solid rgba(235, 252, 255, 0.96);
-  box-shadow: 0 0 20px -2px rgba(114, 248, 240, 0.85), 0 0 16px -2px rgba(224, 152, 255, 0.78);
-  animation: urBadgeFlow 3.4s ease-in-out infinite;
+  color: #131c2b; font-weight: 800;
+  background: linear-gradient(125deg, #e8f8f8 0%, #b4ece9 32%, #d8ccf7 66%, #f5ebd2 100%);
+  background-size: 220% 220%;
+  border: 1px solid rgba(242, 250, 252, 0.92);
+  box-shadow: 0 3px 14px -3px rgba(164, 232, 228, 0.65), 0 0 10px -2px rgba(206, 192, 245, 0.55);
+  animation: urBadgeFlow 5s ease-in-out infinite;
 }
 @keyframes urBadgeFlow {
   0%, 100% { background-position: 0% 50%; }
@@ -759,12 +759,12 @@ html, body {
 }
 @keyframes urAuraPrism {
   0%, 100% {
-    border-color: rgba(114, 248, 240, 0.94);
-    box-shadow: 0 18px 46px -14px rgba(110, 245, 238, 0.62), 0 0 28px -6px rgba(152, 180, 255, 0.54);
+    border-color: rgba(186, 242, 240, 0.86);
+    box-shadow: 0 18px 44px -16px rgba(146, 226, 224, 0.44), 0 0 24px -8px rgba(196, 184, 242, 0.36);
   }
   50% {
-    border-color: rgba(224, 152, 255, 0.96);
-    box-shadow: 0 22px 54px -12px rgba(224, 152, 255, 0.68), 0 0 34px -6px rgba(255, 156, 212, 0.56);
+    border-color: rgba(214, 200, 246, 0.9);
+    box-shadow: 0 20px 50px -14px rgba(196, 184, 242, 0.52), 0 0 28px -8px rgba(242, 228, 196, 0.38);
   }
 }
 @keyframes ssrAuraBreath {
@@ -833,23 +833,23 @@ html, body {
 }
 .depth-fg-layer::after { display: none; }
 
-/* === UR · 星穹 LIVING DYNAMIC CARD ANIMATIONS === */
-/* 1. Breathing cosmic aurora veil behind UR plant */
+/* === UR · 星穹 HAUTE-JOAILLERIE MOONSTONE-OPAL LIVING CARD === */
+/* 1. Serene opalescent moonstone halo behind UR plant */
 .ur-aurora-veil {
-  position: absolute; inset: -12%; pointer-events: none; z-index: 2;
+  position: absolute; inset: -10%; pointer-events: none; z-index: 2;
   background:
-    radial-gradient(ellipse 68% 52% at 50% 36%, rgba(132, 248, 230, 0.28), transparent 72%),
-    radial-gradient(ellipse 56% 46% at 32% 52%, rgba(255, 214, 118, 0.24), transparent 70%),
-    radial-gradient(ellipse 56% 46% at 70% 48%, rgba(214, 148, 255, 0.26), transparent 70%);
+    radial-gradient(ellipse 64% 48% at 50% 38%, rgba(168, 236, 234, 0.2), transparent 72%),
+    radial-gradient(ellipse 52% 42% at 64% 48%, rgba(206, 190, 244, 0.18), transparent 70%),
+    radial-gradient(ellipse 48% 38% at 36% 46%, rgba(244, 232, 200, 0.16), transparent 70%);
   mix-blend-mode: screen;
-  animation: urAuroraBreath 5.2s ease-in-out infinite;
+  animation: urAuroraBreath 6.5s ease-in-out infinite;
 }
 @keyframes urAuroraBreath {
-  0%, 100% { opacity: 0.55; transform: scale(1) rotate(0deg); filter: hue-rotate(0deg); }
-  50% { opacity: 0.95; transform: scale(1.07) rotate(6deg); filter: hue-rotate(24deg); }
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(1.04); }
 }
 
-/* 2. Counter-rotating celestial astrolabe rings behind UR plant */
+/* 2. Serene counter-rotating platinum-opal astrolabe behind UR plant */
 .ur-astro-backdrop {
   position: absolute; inset: 0; pointer-events: none; z-index: 2;
   display: grid; place-items: center;
@@ -857,78 +857,50 @@ html, body {
   transition: transform 0.14s ease-out;
 }
 .ur-astro-svg {
-  position: absolute; width: 88%; height: auto; aspect-ratio: 1 / 1;
-  top: 7%; mix-blend-mode: screen;
-  filter: drop-shadow(0 0 8px rgba(138, 248, 232, 0.45));
+  position: absolute; width: 84%; height: auto; aspect-ratio: 1 / 1;
+  top: 8%; mix-blend-mode: screen; opacity: 0.62;
+  filter: drop-shadow(0 0 6px rgba(176, 238, 236, 0.35));
 }
-.ur-astro-outer { animation: urAstroSpinCW 26s linear infinite; }
-.ur-astro-inner { animation: urAstroSpinCCW 18s linear infinite; opacity: 0.78; }
+.ur-astro-outer { animation: urAstroSpinCW 38s linear infinite; }
+.ur-astro-inner { animation: urAstroSpinCCW 28s linear infinite; opacity: 0.54; }
 @keyframes urAstroSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes urAstroSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
-/* 3. Living levitation + embossed 3D relief lighting on UR plant cutout */
+/* 3. Gentle levitation + crisp sculpted relief lighting on UR plant cutout */
 .ur-plant-bob {
   width: 100%; height: 100%;
-  animation: urPlantLevitate 4.4s ease-in-out infinite;
+  animation: urPlantLevitate 5.4s ease-in-out infinite;
   will-change: transform, filter;
 }
 @keyframes urPlantLevitate {
   0%, 100% {
     transform: translateY(0px) scale(1);
     filter:
-      drop-shadow(-1.2px -1.2px 0.8px rgba(240, 255, 252, 0.52))
-      drop-shadow(2.4px 3px 2.2px rgba(2, 12, 18, 0.82))
-      drop-shadow(0 0 8px rgba(132, 248, 240, 0.34));
+      drop-shadow(-1px -1px 0.7px rgba(246, 252, 255, 0.48))
+      drop-shadow(2px 2.6px 2px rgba(2, 11, 16, 0.78))
+      drop-shadow(0 0 7px rgba(168, 238, 236, 0.24));
   }
   50% {
-    transform: translateY(-4.5px) scale(1.018);
+    transform: translateY(-3px) scale(1.012);
     filter:
-      drop-shadow(-1.5px -1.5px 1px rgba(255, 248, 224, 0.68))
-      drop-shadow(3px 4px 2.8px rgba(2, 10, 16, 0.88))
-      drop-shadow(0 0 14px rgba(224, 156, 255, 0.45));
+      drop-shadow(-1.3px -1.3px 0.9px rgba(252, 248, 236, 0.62))
+      drop-shadow(2.6px 3.4px 2.6px rgba(2, 10, 15, 0.84))
+      drop-shadow(0 0 11px rgba(206, 192, 245, 0.32));
   }
 }
 
-/* 4. Rising bioluminescent starlight motes & twinkling 4-point star glints */
-.ur-floating-motes {
-  position: absolute; inset: 0; pointer-events: none; z-index: 7; overflow: hidden;
-}
-.ur-mote {
-  position: absolute; bottom: 14%; border-radius: 50%;
-  opacity: 0;
-  animation-name: urMoteRise;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-@keyframes urMoteRise {
-  0%   { transform: translate3d(0, 14px, 0) scale(0.45); opacity: 0; }
-  20%  { opacity: 0.92; }
-  55%  { transform: translate3d(9px, -78px, 0) scale(1.08); opacity: 0.78; }
-  85%  { opacity: 0.42; }
-  100% { transform: translate3d(-7px, -172px, 0) scale(0.3); opacity: 0; }
-}
-.ur-star-glint {
-  position: absolute; color: #fff8dc; line-height: 1;
-  text-shadow: 0 0 8px rgba(138, 248, 232, 0.95), 0 0 14px rgba(255, 220, 128, 0.85);
-  animation: urStarTwinkle 2.8s ease-in-out infinite;
-}
-@keyframes urStarTwinkle {
-  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.25; }
-  50% { transform: scale(1.22) rotate(45deg); opacity: 1; }
-}
-
-/* 5. Animated flowing cool-prismatic crystal energy border around UR cards (distinct from SSR warm gold) */
+/* 4. Silky platinum-opal flowing energy border around UR cards */
 .tarot-codex-card.rarity-UR::after,
 .tilt-tarot.rarity-UR::after,
 .draw-front.rarity-UR::after {
-  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 2px;
-  background: linear-gradient(125deg, #6ef8f0, #7fb8ff, #dc96ff, #ff9cd4, #8cf8ec, #a8c2ff);
-  background-size: 300% 300%;
+  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.6px;
+  background: linear-gradient(125deg, #ebf7f8, #9ee8e4, #cbb8f5, #f5e6c4, #a8ece8, #ebf7f8);
+  background-size: 280% 280%;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none; z-index: 26;
-  animation: urBorderEnergy 3.6s linear infinite;
+  animation: urBorderEnergy 5.4s linear infinite;
 }
 @keyframes urBorderEnergy {
   0% { background-position: 0% 50%; }
@@ -936,55 +908,55 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 6. UR Signature Embossed Prismatic Polygons (棱镜多边形 + 浮雕压纹) + Crushed-Crystal Glitter (碎闪) */
+/* 5. Embossed Moonstone-Opal Prismatic Polygons + Refined Crushed-Diamond Glitter (碎闪) */
 .ur-prism-facets {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: 8;
-  mix-blend-mode: screen; opacity: 0.72;
-  transform: translate3d(calc(var(--px, 0px) * 0.28), calc(var(--py, 0px) * 0.28), 6px);
-  transition: transform 0.14s ease-out, opacity 0.25s ease;
-  animation: urFacetRefract 4.8s ease-in-out infinite;
+  mix-blend-mode: screen; opacity: 0.48;
+  transform: translate3d(calc(var(--px, 0px) * 0.24), calc(var(--py, 0px) * 0.24), 6px);
+  transition: transform 0.14s ease-out, opacity 0.28s ease;
+  animation: urFacetRefract 5.8s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-prism-facets { opacity: 0.96; }
+.rarity-UR:hover .ur-prism-facets { opacity: 0.82; }
 @keyframes urFacetRefract {
-  0%, 100% { filter: hue-rotate(0deg) brightness(0.98) contrast(1.08); }
-  50% { filter: hue-rotate(24deg) brightness(1.22) contrast(1.18); }
+  0%, 100% { filter: hue-rotate(0deg) brightness(0.96); }
+  50% { filter: hue-rotate(14deg) brightness(1.14); }
 }
 
 /* Tactile embossed inner card relief bevel */
 .ur-emboss-bevel {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 11;
   box-shadow:
-    inset 1.5px 1.5px 1px rgba(240, 254, 255, 0.38),
-    inset -1.8px -2px 2px rgba(2, 10, 16, 0.72),
-    inset 0 0 0 3px rgba(132, 248, 240, 0.1);
+    inset 1.4px 1.4px 1px rgba(244, 252, 254, 0.34),
+    inset -1.6px -1.8px 1.8px rgba(2, 10, 16, 0.68),
+    inset 0 0 0 2.5px rgba(178, 238, 236, 0.08);
 }
 
 .ur-glitter-dust {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0.9px, transparent 1.6px),
-    radial-gradient(circle, rgba(132, 250, 244, 0.92) 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(232, 168, 255, 0.9) 0.9px, transparent 1.7px),
-    radial-gradient(circle, rgba(255, 236, 168, 0.88) 0.8px, transparent 1.5px);
-  background-size: 47px 53px, 67px 61px, 79px 73px, 59px 83px;
+    radial-gradient(circle, rgba(255, 255, 255, 0.94) 0.85px, transparent 1.5px),
+    radial-gradient(circle, rgba(168, 242, 238, 0.88) 0.9px, transparent 1.6px),
+    radial-gradient(circle, rgba(214, 198, 248, 0.85) 0.85px, transparent 1.5px),
+    radial-gradient(circle, rgba(248, 236, 202, 0.85) 0.8px, transparent 1.4px);
+  background-size: 53px 59px, 73px 67px, 89px 79px, 61px 83px;
   background-position:
-    calc(var(--mx, 50%) * 0.14) calc(var(--my, 50%) * 0.14),
-    19px 27px,
-    37px 13px,
-    11px 41px;
+    calc(var(--mx, 50%) * 0.12) calc(var(--my, 50%) * 0.12),
+    23px 31px,
+    41px 17px,
+    13px 47px;
   mix-blend-mode: screen;
-  opacity: 0.72;
-  -webkit-mask-image: linear-gradient(125deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.35) 100%);
-  mask-image: linear-gradient(125deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.35) 100%);
+  opacity: 0.56;
+  -webkit-mask-image: linear-gradient(125deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.28) 100%);
+  mask-image: linear-gradient(125deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.28) 100%);
   -webkit-mask-size: 230% 230%;
   mask-size: 230% 230%;
-  animation: urGlitterSweep 4.2s ease-in-out infinite;
+  animation: urGlitterSweep 5.2s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-glitter-dust { opacity: 1; }
+.rarity-UR:hover .ur-glitter-dust { opacity: 0.92; }
 @keyframes urGlitterSweep {
   0%, 100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; filter: brightness(0.95); }
-  50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; filter: brightness(1.3); }
+  50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; filter: brightness(1.22); }
 }
 
 .ur-glitter-stars {
@@ -993,15 +965,15 @@ html, body {
 }
 .ur-glitter-fleck {
   position: absolute; line-height: 1;
-  text-shadow: 0 0 6px currentColor, 0 0 12px rgba(138, 250, 244, 0.85);
+  text-shadow: 0 0 5px currentColor, 0 0 10px rgba(180, 240, 238, 0.72);
   animation-name: urCrystalTwinkle;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
 @keyframes urCrystalTwinkle {
-  0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.12; }
-  45% { transform: scale(1.15) rotate(22deg); opacity: 1; }
-  60% { transform: scale(0.75) rotate(45deg); opacity: 0.55; }
+  0%, 100% { transform: scale(0.32) rotate(0deg); opacity: 0.1; }
+  48% { transform: scale(1.08) rotate(18deg); opacity: 0.95; }
+  62% { transform: scale(0.7) rotate(36deg); opacity: 0.45; }
 }
 
 /* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
@@ -1048,40 +1020,41 @@ html, body {
 }
 .rarity-SSR:hover .foil-ssr { opacity: 0.94; }
 
-/* 3. UR · 星穹：星穹极光冷彩镭射箔膜 + 菱格/同心浮雕闪纹 + 虹光扫束 + 多色星钻 */
+/* 3. UR · 星穹：月光母贝珍珠虹彩箔膜 + 浮雕棱镜切面 + 细碎钻星尘 */
 .foil-ur {
-  opacity: 0.86;
+  opacity: 0.52;
   background:
-    radial-gradient(circle 165px at var(--mx, 50%) var(--my, 50%), rgba(220, 255, 255, 0.6), transparent 60%),
+    radial-gradient(circle 155px at var(--mx, 50%) var(--my, 50%), rgba(242, 252, 255, 0.52), transparent 62%),
     linear-gradient(
-      118deg,
-      rgba(104, 248, 240, 0.38) 8%,
-      rgba(128, 182, 255, 0.4) 30%,
-      rgba(222, 146, 255, 0.44) 54%,
-      rgba(255, 158, 212, 0.38) 76%,
-      rgba(118, 248, 236, 0.4) 94%
+      122deg,
+      rgba(166, 238, 236, 0.28) 10%,
+      rgba(182, 206, 248, 0.26) 34%,
+      rgba(212, 194, 248, 0.3) 58%,
+      rgba(246, 234, 202, 0.28) 82%,
+      rgba(176, 240, 238, 0.26) 96%
     );
-  background-size: 260% 260%;
+  background-size: 240% 240%;
   background-position: var(--mx, 50%) var(--my, 50%);
   mix-blend-mode: color-dodge;
-  animation: urPrismShift 3.6s ease-in-out infinite;
+  animation: urPrismShift 5.2s ease-in-out infinite;
 }
+.rarity-UR:hover .foil-ur { opacity: 0.84; }
 @keyframes urPrismShift {
-  0%, 100% { filter: hue-rotate(0deg) brightness(1.06) saturate(1.22); }
-  50% { filter: hue-rotate(28deg) brightness(1.28) saturate(1.4); }
+  0%, 100% { filter: hue-rotate(0deg) brightness(1.02) saturate(1.06); }
+  50% { filter: hue-rotate(16deg) brightness(1.16) saturate(1.16); }
 }
 .holo-prism-beam {
   position: absolute; inset: -45%; pointer-events: none; z-index: 9;
   background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(138, 250, 230, 0.36) 46%,
-    rgba(255, 252, 232, 0.68) 50%,
-    rgba(232, 162, 255, 0.38) 54%,
-    transparent 62%
+    118deg,
+    transparent 40%,
+    rgba(184, 244, 242, 0.24) 47%,
+    rgba(255, 253, 245, 0.52) 50%,
+    rgba(218, 202, 248, 0.24) 53%,
+    transparent 60%
   );
   mix-blend-mode: screen;
-  animation: prismBeamSweep 3.2s ease-in-out infinite;
+  animation: prismBeamSweep 4.8s ease-in-out infinite;
 }
 @keyframes prismBeamSweep {
   0%, 35% { transform: translateX(-115%); opacity: 0; }

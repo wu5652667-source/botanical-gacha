@@ -51,7 +51,7 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // UR Exclusive: Counter-rotating Celestial Astrolabe Ring sitting BEHIND the plant cutout
+  // UR Exclusive: Serene Platinum-Opal Celestial Astrolabe sitting BEHIND the plant cutout
   function renderURAstrolabeSVG() {
     return `
       <div class="ur-aurora-veil" aria-hidden="true"></div>
@@ -59,114 +59,86 @@ window.BotanicalArt = (function () {
         <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-outer">
           <defs>
             <linearGradient id="urRingGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffe28a"/>
-              <stop offset="45%" stop-color="#84f7e4"/>
-              <stop offset="100%" stop-color="#d8a2ff"/>
+              <stop offset="0%" stop-color="#f5ead2"/>
+              <stop offset="48%" stop-color="#a8ece8"/>
+              <stop offset="100%" stop-color="#cfc0f5"/>
             </linearGradient>
           </defs>
-          <circle cx="130" cy="130" r="108" fill="none" stroke="url(#urRingGrad)" stroke-width="1.15" stroke-dasharray="6 7" opacity="0.72"/>
-          <circle cx="130" cy="130" r="94" fill="none" stroke="url(#urRingGrad)" stroke-width="0.75" opacity="0.5"/>
-          ${[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+          <circle cx="130" cy="130" r="106" fill="none" stroke="url(#urRingGrad)" stroke-width="0.85" stroke-dasharray="5 9" opacity="0.62"/>
+          <circle cx="130" cy="130" r="94" fill="none" stroke="url(#urRingGrad)" stroke-width="0.55" opacity="0.38"/>
+          ${[0, 90, 180, 270].map((deg) => {
             const rad = deg * Math.PI / 180;
-            const x = (130 + Math.cos(rad) * 108).toFixed(1);
-            const y = (130 + Math.sin(rad) * 108).toFixed(1);
-            return `<circle cx="${x}" cy="${y}" r="${deg % 90 === 0 ? 3.2 : 1.8}" fill="${deg % 90 === 0 ? '#fff4cf' : '#8cf7e6'}" opacity="0.9"/>`;
+            const x = (130 + Math.cos(rad) * 106).toFixed(1);
+            const y = (130 + Math.sin(rad) * 106).toFixed(1);
+            return `<circle cx="${x}" cy="${y}" r="2.2" fill="#f7f2e4" opacity="0.82"/>`;
           }).join('')}
         </svg>
         <svg viewBox="0 0 260 260" class="ur-astro-svg ur-astro-inner">
-          <polygon points="130,44 146,114 216,130 146,146 130,216 114,146 44,130 114,114" fill="none" stroke="#ffe7a8" stroke-width="0.8" opacity="0.52"/>
-          <circle cx="130" cy="130" r="68" fill="none" stroke="#9cf6ea" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.58"/>
+          <polygon points="130,50 142,118 210,130 142,142 130,210 118,142 50,130 118,118" fill="none" stroke="#f2ead6" stroke-width="0.6" opacity="0.38"/>
+          <circle cx="130" cy="130" r="68" fill="none" stroke="#b8f0ec" stroke-width="0.65" stroke-dasharray="2 6" opacity="0.44"/>
         </svg>
       </div>
     `;
   }
 
-  // UR Exclusive: Floating Bioluminescent Starlight Motes & Twinkling Star-Glints
-  function renderURMotesHTML() {
-    const motes = [
-      { l: 14, d: 0.0, dur: 4.8, s: 4.5, c: '#ffe79e' },
-      { l: 28, d: 1.4, dur: 5.6, s: 3.5, c: '#8df7e8' },
-      { l: 44, d: 2.6, dur: 4.4, s: 5.0, c: '#fff8de' },
-      { l: 60, d: 0.8, dur: 5.2, s: 3.8, c: '#e3b0ff' },
-      { l: 74, d: 2.1, dur: 4.9, s: 4.2, c: '#9cf5ff' },
-      { l: 86, d: 3.2, dur: 5.4, s: 3.6, c: '#ffe292' }
-    ];
-    const glints = [
-      { l: 20, t: 24, d: 0.3, s: 12 },
-      { l: 79, t: 20, d: 1.5, s: 11 },
-      { l: 84, t: 54, d: 2.4, s: 9 },
-      { l: 16, t: 58, d: 1.9, s: 10 }
-    ];
-    return `
-      <div class="ur-floating-motes" aria-hidden="true">
-        ${motes.map((m) => `<span class="ur-mote" style="left:${m.l}%;width:${m.s}px;height:${m.s}px;background:${m.c};box-shadow:0 0 ${m.s * 2.2}px ${m.c};animation-duration:${m.dur}s;animation-delay:-${m.d}s;"></span>`).join('')}
-        ${glints.map((g) => `<span class="ur-star-glint" style="left:${g.l}%;top:${g.t}%;font-size:${g.s}px;animation-delay:-${g.d}s;">✦</span>`).join('')}
-      </div>
-    `;
-  }
-
-  // UR Exclusive: Embossed Prismatic Polygons (棱镜多边形 + 浮雕压纹) + Crushed-Crystal Glitter (碎闪)
+  // UR Exclusive: Haute-Joaillerie Moonstone-Opal Embossed Crystal Facets + Refined Crushed-Diamond Glitter (碎闪)
   function renderURFlashPatternHTML() {
     const flecks = [
-      { l: 14, t: 18, s: 7, d: 0.2, dur: 2.3, c: '#ffffff' },
-      { l: 28, t: 12, s: 5, d: 1.1, dur: 2.8, c: '#8ef9f2' },
-      { l: 74, t: 16, s: 8, d: 0.6, dur: 2.5, c: '#fff6d6' },
-      { l: 86, t: 28, s: 5, d: 1.7, dur: 2.2, c: '#e8b4ff' },
-      { l: 18, t: 38, s: 6, d: 2.0, dur: 2.7, c: '#9cf8ff' },
-      { l: 82, t: 44, s: 7, d: 0.9, dur: 2.4, c: '#ffffff' },
-      { l: 12, t: 56, s: 5, d: 1.4, dur: 2.9, c: '#ffb8e0' },
-      { l: 34, t: 26, s: 4, d: 2.3, dur: 2.1, c: '#ffffff' },
-      { l: 64, t: 32, s: 5, d: 0.4, dur: 2.6, c: '#8cf7ec' },
-      { l: 78, t: 60, s: 6, d: 1.9, dur: 2.4, c: '#fff4cf' },
-      { l: 24, t: 66, s: 4, d: 0.8, dur: 2.5, c: '#d8b0ff' },
-      { l: 56, t: 14, s: 4, d: 1.5, dur: 2.2, c: '#ffffff' }
+      { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#ffffff' },
+      { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#f7efd8' },
+      { l: 86, t: 31, s: 4.5, d: 1.9, dur: 2.7, c: '#b8f2ee' },
+      { l: 14, t: 42, s: 5.0, d: 2.4, dur: 3.1, c: '#dcd0fa' },
+      { l: 83, t: 52, s: 5.5, d: 0.8, dur: 2.8, c: '#ffffff' },
+      { l: 22, t: 62, s: 4.5, d: 1.5, dur: 3.3, c: '#f5ebd2' },
+      { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
+      { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
     return `
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets" aria-hidden="true">
         <defs>
           <linearGradient id="urPolyA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#84faf2" stop-opacity="0.46"/>
-            <stop offset="52%" stop-color="#a8c2ff" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#e29eff" stop-opacity="0.04"/>
+            <stop offset="0%" stop-color="#c4f4f2" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#d2ccfa" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
           </linearGradient>
           <linearGradient id="urPolyB" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.4"/>
-            <stop offset="48%" stop-color="#ff9fd6" stop-opacity="0.2"/>
-            <stop offset="100%" stop-color="#7ef8ee" stop-opacity="0.04"/>
+            <stop offset="0%" stop-color="#faf0d8" stop-opacity="0.3"/>
+            <stop offset="52%" stop-color="#e5d0f8" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#b4f0ec" stop-opacity="0.02"/>
           </linearGradient>
           <linearGradient id="urPolyC" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#d89eff" stop-opacity="0.38"/>
-            <stop offset="55%" stop-color="#7cf7ee" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+            <stop offset="0%" stop-color="#d4c6f7" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#bcefed" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
           </linearGradient>
         </defs>
-        <!-- Embossed shadow offset (gives carved 3D relief depth to polygon edges) -->
-        <g transform="translate(1.4 1.8)" fill="none" stroke="#031018" stroke-width="1.25" opacity="0.55">
-          <polygon points="0,0 116,0 54,88 0,124"/>
-          <polygon points="116,0 198,0 144,44 54,88"/>
-          <polygon points="300,0 198,0 246,96 300,132"/>
-          <polygon points="0,124 54,88 28,218 0,256"/>
-          <polygon points="300,132 246,96 272,228 300,268"/>
-          <polygon points="0,256 28,218 104,316 0,342"/>
-          <polygon points="300,268 272,228 198,322 300,348"/>
+        <!-- Subtle carved shadow offset for crisp tactile relief -->
+        <g transform="translate(1.1 1.4)" fill="none" stroke="#031016" stroke-width="1.05" opacity="0.42">
+          <polygon points="0,0 112,0 48,84 0,118"/>
+          <polygon points="112,0 192,0 144,38 48,84"/>
+          <polygon points="300,0 192,0 250,90 300,124"/>
+          <polygon points="0,118 48,84 22,216 0,252"/>
+          <polygon points="300,124 250,90 276,222 300,260"/>
+          <polygon points="0,252 22,216 92,312 0,336"/>
+          <polygon points="300,260 276,222 208,316 300,340"/>
         </g>
-        <!-- Cut-crystal prismatic polygon fills -->
-        <polygon points="0,0 116,0 54,88 0,124" fill="url(#urPolyA)"/>
-        <polygon points="116,0 198,0 144,44 54,88" fill="url(#urPolyB)" opacity="0.72"/>
-        <polygon points="300,0 198,0 246,96 300,132" fill="url(#urPolyC)"/>
-        <polygon points="0,124 54,88 28,218 0,256" fill="url(#urPolyB)" opacity="0.62"/>
-        <polygon points="300,132 246,96 272,228 300,268" fill="url(#urPolyA)" opacity="0.65"/>
-        <polygon points="0,256 28,218 104,316 0,342" fill="url(#urPolyC)" opacity="0.52"/>
-        <polygon points="300,268 272,228 198,322 300,348" fill="url(#urPolyB)" opacity="0.56"/>
-        <!-- Raised embossed top-left highlight bevel edges -->
-        <g fill="none" stroke="#f0feff" stroke-width="0.95" opacity="0.58">
-          <polygon points="0,0 116,0 54,88 0,124"/>
-          <polygon points="116,0 198,0 144,44 54,88"/>
-          <polygon points="300,0 198,0 246,96 300,132"/>
-          <polygon points="0,124 54,88 28,218 0,256"/>
-          <polygon points="300,132 246,96 272,228 300,268"/>
-          <polygon points="0,256 28,218 104,316 0,342"/>
-          <polygon points="300,268 272,228 198,322 300,348"/>
+        <!-- Translucent moonstone-opal crystal facet fills -->
+        <polygon points="0,0 112,0 48,84 0,118" fill="url(#urPolyA)"/>
+        <polygon points="112,0 192,0 144,38 48,84" fill="url(#urPolyB)" opacity="0.65"/>
+        <polygon points="300,0 192,0 250,90 300,124" fill="url(#urPolyC)"/>
+        <polygon points="0,118 48,84 22,216 0,252" fill="url(#urPolyB)" opacity="0.54"/>
+        <polygon points="300,124 250,90 276,222 300,260" fill="url(#urPolyA)" opacity="0.56"/>
+        <polygon points="0,252 22,216 92,312 0,336" fill="url(#urPolyC)" opacity="0.44"/>
+        <polygon points="300,260 276,222 208,316 300,340" fill="url(#urPolyB)" opacity="0.48"/>
+        <!-- Fine platinum embossed bevel highlight edges -->
+        <g fill="none" stroke="#f4fbfc" stroke-width="0.72" opacity="0.48">
+          <polygon points="0,0 112,0 48,84 0,118"/>
+          <polygon points="112,0 192,0 144,38 48,84"/>
+          <polygon points="300,0 192,0 250,90 300,124"/>
+          <polygon points="0,118 48,84 22,216 0,252"/>
+          <polygon points="300,124 250,90 276,222 300,260"/>
+          <polygon points="0,252 22,216 92,312 0,336"/>
+          <polygon points="300,260 276,222 208,316 300,340"/>
         </g>
       </svg>
       <div class="ur-emboss-bevel" aria-hidden="true"></div>
@@ -200,7 +172,6 @@ window.BotanicalArt = (function () {
           ? `<div class="ur-plant-bob"><img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" /></div>`
           : `<img src="${fgSrc}" alt="${alt}" class="plant-cutout-img ${lockCls}" loading="lazy" draggable="false" />`}
       </div>
-      ${isUR ? renderURMotesHTML() : ''}
       <div class="depth-fg-layer">
         <span class="tarot-corner-star tl">✦</span>
         <span class="tarot-corner-star tr">✦</span>
@@ -214,7 +185,7 @@ window.BotanicalArt = (function () {
       ${locked ? `<div class="lock-overlay"><div class="lock-badge">${icon('lock')}</div></div>` : ''}
       ${isSR ? `<div class="holo-foil foil-sr"></div>` : ''}
       ${isSSR ? `<div class="holo-foil foil-ssr"></div><div class="holo-sparkles sparkles-gold"></div>` : ''}
-      ${isUR ? `${renderURFlashPatternHTML()}<div class="holo-foil foil-ur"></div><div class="holo-prism-beam"></div><div class="holo-sparkles sparkles-prism"></div>` : ''}
+      ${isUR ? `${renderURFlashPatternHTML()}<div class="holo-foil foil-ur"></div><div class="holo-prism-beam"></div>` : ''}
       <div class="card-glare"></div>
     `;
   }
