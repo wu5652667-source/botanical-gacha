@@ -225,18 +225,18 @@ html, body {
 .rarity-pill.R { color: #cfeafb; background: rgba(16, 44, 62, 0.84); border: 1px solid rgba(124,184,221,0.68); backdrop-filter: blur(6px); }
 .rarity-pill.SR { color: #efdcff; background: rgba(44, 26, 70, 0.84); border: 1px solid rgba(198,158,238,0.72); backdrop-filter: blur(6px); }
 .rarity-pill.SSR {
-  color: #3b2810;
-  background: linear-gradient(135deg, #fceab9, #e8bd6c 55%, #cf9e4e);
-  border: 1px solid rgba(255,246,217,0.85);
-  box-shadow: 0 4px 14px -4px rgba(243,198,95,0.6);
+  color: #362208;
+  background: linear-gradient(135deg, #fbe6aa, #e2b154 55%, #bf8632);
+  border: 1px solid rgba(255,244,208,0.85);
+  box-shadow: 0 4px 14px -4px rgba(235,180,72,0.58);
 }
 .rarity-pill.UR {
-  color: #161826; font-weight: 800;
-  background: linear-gradient(125deg, #fff3be 0%, #8ff7e5 32%, #e6b8ff 66%, #ffd97d 100%);
-  background-size: 220% 220%;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 18px -2px rgba(143, 247, 229, 0.72), 0 0 14px -2px rgba(255, 217, 125, 0.72);
-  animation: urBadgeFlow 4s ease-in-out infinite;
+  color: #0e1026; font-weight: 800;
+  background: linear-gradient(125deg, #6cf7f0 0%, #9abaff 34%, #e59dff 68%, #ff9ed2 100%);
+  background-size: 240% 240%;
+  border: 1px solid rgba(235, 252, 255, 0.96);
+  box-shadow: 0 0 20px -2px rgba(114, 248, 240, 0.85), 0 0 16px -2px rgba(224, 152, 255, 0.78);
+  animation: urBadgeFlow 3.4s ease-in-out infinite;
 }
 @keyframes urBadgeFlow {
   0%, 100% { background-position: 0% 50%; }
@@ -759,12 +759,12 @@ html, body {
 }
 @keyframes urAuraPrism {
   0%, 100% {
-    border-color: rgba(255, 225, 138, 0.92);
-    box-shadow: 0 18px 46px -14px rgba(255, 214, 112, 0.56), 0 0 26px -8px rgba(132, 245, 226, 0.5);
+    border-color: rgba(114, 248, 240, 0.94);
+    box-shadow: 0 18px 46px -14px rgba(110, 245, 238, 0.62), 0 0 28px -6px rgba(152, 180, 255, 0.54);
   }
   50% {
-    border-color: rgba(145, 247, 230, 0.95);
-    box-shadow: 0 20px 52px -12px rgba(145, 247, 230, 0.62), 0 0 32px -6px rgba(218, 166, 255, 0.58);
+    border-color: rgba(224, 152, 255, 0.96);
+    box-shadow: 0 22px 54px -12px rgba(224, 152, 255, 0.68), 0 0 34px -6px rgba(255, 156, 212, 0.56);
   }
 }
 @keyframes ssrAuraBreath {
@@ -911,23 +911,92 @@ html, body {
   50% { transform: scale(1.22) rotate(45deg); opacity: 1; }
 }
 
-/* 5. Animated flowing rainbow-gold energy border around UR cards */
+/* 5. Animated flowing cool-prismatic crystal energy border around UR cards (distinct from SSR warm gold) */
 .tarot-codex-card.rarity-UR::after,
 .tilt-tarot.rarity-UR::after,
 .draw-front.rarity-UR::after {
-  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.8px;
-  background: linear-gradient(125deg, #ffe28c, #82f7e4, #90bcff, #df9cff, #ffadd2, #ffe28c);
-  background-size: 280% 280%;
+  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 2px;
+  background: linear-gradient(125deg, #6ef8f0, #7fb8ff, #dc96ff, #ff9cd4, #8cf8ec, #a8c2ff);
+  background-size: 300% 300%;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none; z-index: 26;
-  animation: urBorderEnergy 4.2s linear infinite;
+  animation: urBorderEnergy 3.6s linear infinite;
 }
 @keyframes urBorderEnergy {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+/* 6. UR Signature Etched Holographic 闪纹 (Laser Diamond Cross-Hatch + Concentric Relief + Prism Shards) */
+.ur-foil-moire {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
+  background-image:
+    repeating-radial-gradient(
+      circle at var(--mx, 50%) var(--my, 42%),
+      rgba(120, 248, 242, 0.22) 0px,
+      rgba(120, 248, 242, 0.22) 1.2px,
+      transparent 1.2px,
+      transparent 6.5px,
+      rgba(224, 152, 255, 0.18) 6.5px,
+      rgba(224, 152, 255, 0.18) 7.6px,
+      transparent 7.6px,
+      transparent 13px
+    );
+  mix-blend-mode: color-dodge;
+  opacity: 0.62;
+  animation: urMoirePulse 4.6s ease-in-out infinite;
+}
+@keyframes urMoirePulse {
+  0%, 100% { opacity: 0.48; filter: hue-rotate(0deg); }
+  50% { opacity: 0.84; filter: hue-rotate(36deg); }
+}
+
+.ur-foil-etch {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 8;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(126, 250, 244, 0.24) 0px,
+      rgba(126, 250, 244, 0.24) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(232, 160, 255, 0.22) 0px,
+      rgba(232, 160, 255, 0.22) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  background-size: 200% 200%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: screen;
+  opacity: 0.56;
+  -webkit-mask-image: linear-gradient(120deg, transparent 10%, rgba(0,0,0,0.95) 42%, rgba(0,0,0,0.95) 58%, transparent 90%);
+  mask-image: linear-gradient(120deg, transparent 10%, rgba(0,0,0,0.95) 42%, rgba(0,0,0,0.95) 58%, transparent 90%);
+  -webkit-mask-size: 240% 240%;
+  mask-size: 240% 240%;
+  animation: urEtchSweep 4.2s ease-in-out infinite;
+}
+.rarity-UR:hover .ur-foil-etch { opacity: 0.92; }
+@keyframes urEtchSweep {
+  0%, 100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; }
+  50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; }
+}
+
+.ur-foil-shards {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: inherit; pointer-events: none; z-index: 8;
+  mix-blend-mode: screen; opacity: 0.68;
+  animation: urShardsShimmer 3.8s ease-in-out infinite;
+}
+.rarity-UR:hover .ur-foil-shards { opacity: 0.96; }
+@keyframes urShardsShimmer {
+  0%, 100% { opacity: 0.52; filter: hue-rotate(0deg) brightness(1); }
+  50% { opacity: 0.88; filter: hue-rotate(24deg) brightness(1.24); }
 }
 
 /* === DISTINCT 3-TIER COLLECTOR FLASH CARD SHADERS (SR vs SSR vs UR) === */
@@ -936,7 +1005,7 @@ html, body {
   transition: opacity 0.25s ease;
 }
 
-/* 1. SR · 珍蕊：清雅紫晶丝绸单向光泽（克制高级，无星砂、无七彩） */
+/* 1. SR · 珍蕊：清雅紫晶丝绸单向光泽（克制高级，无星砂、无闪纹） */
 .foil-sr {
   opacity: 0.48;
   background:
@@ -954,39 +1023,38 @@ html, body {
 }
 .rarity-SR:hover .foil-sr { opacity: 0.86; }
 
-/* 2. SSR · 神木：纯正鎏金金属拉丝光膜 + 暖金星砂闪点 */
+/* 2. SSR · 神木：纯粹典雅暖鎏金光泽 + 金色微星砂（无镭射彩光、无闪纹） */
 .foil-ssr {
-  opacity: 0.78;
+  opacity: 0.64;
   background:
-    radial-gradient(circle 145px at var(--mx, 50%) var(--my, 50%), rgba(255, 247, 214, 0.54), transparent 64%),
+    radial-gradient(circle 135px at var(--mx, 50%) var(--my, 50%), rgba(255, 242, 196, 0.46), transparent 64%),
     linear-gradient(
-      112deg,
-      transparent 16%,
-      rgba(246, 198, 92, 0.36) 36%,
-      rgba(255, 244, 198, 0.48) 50%,
-      rgba(222, 168, 66, 0.34) 64%,
-      transparent 84%
+      115deg,
+      transparent 20%,
+      rgba(236, 184, 72, 0.34) 38%,
+      rgba(255, 238, 178, 0.44) 50%,
+      rgba(210, 152, 52, 0.3) 62%,
+      transparent 80%
     );
   background-size: 220% 220%;
   background-position: var(--mx, 50%) var(--my, 50%);
   mix-blend-mode: color-dodge;
-  animation: holoShimmer 4.2s ease-in-out infinite;
+  animation: holoShimmer 4.6s ease-in-out infinite;
 }
-.rarity-SSR:hover .foil-ssr { opacity: 1; }
+.rarity-SSR:hover .foil-ssr { opacity: 0.94; }
 
-/* 3. UR · 星穹：全光谱七彩棱镜流光 + 周期扫射虹光束 + 双层星钻细闪 */
+/* 3. UR · 星穹：星穹极光冷彩镭射箔膜 + 菱格/同心浮雕闪纹 + 虹光扫束 + 多色星钻 */
 .foil-ur {
-  opacity: 0.92;
+  opacity: 0.86;
   background:
-    radial-gradient(circle 165px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.62), transparent 62%),
+    radial-gradient(circle 165px at var(--mx, 50%) var(--my, 50%), rgba(220, 255, 255, 0.6), transparent 60%),
     linear-gradient(
       118deg,
-      rgba(255, 214, 110, 0.36) 8%,
-      rgba(122, 247, 224, 0.4) 26%,
-      rgba(136, 188, 255, 0.38) 44%,
-      rgba(228, 152, 255, 0.42) 62%,
-      rgba(255, 174, 206, 0.38) 78%,
-      rgba(255, 232, 148, 0.42) 94%
+      rgba(104, 248, 240, 0.38) 8%,
+      rgba(128, 182, 255, 0.4) 30%,
+      rgba(222, 146, 255, 0.44) 54%,
+      rgba(255, 158, 212, 0.38) 76%,
+      rgba(118, 248, 236, 0.4) 94%
     );
   background-size: 260% 260%;
   background-position: var(--mx, 50%) var(--my, 50%);
