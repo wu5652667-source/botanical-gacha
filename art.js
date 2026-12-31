@@ -103,41 +103,33 @@ window.BotanicalArt = (function () {
     const themeCls = theme ? `theme-${theme}` : '';
     const suf = isCrimson ? 'Cr' : isGlacial ? 'Gl' : isGilded ? 'Gd' : '';
     const flecks = isCrimson ? [
-      { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#fff0dc' },
-      { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#ff9ca6' },
-      { l: 86, t: 31, s: 4.5, d: 1.9, dur: 2.7, c: '#ffd6a8' },
-      { l: 14, t: 42, s: 5.0, d: 2.4, dur: 3.1, c: '#ff7080' },
-      { l: 83, t: 52, s: 5.5, d: 0.8, dur: 2.8, c: '#fff4e4' },
-      { l: 22, t: 62, s: 4.5, d: 1.5, dur: 3.3, c: '#ffb4bc' },
-      { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#ffe2b8' },
-      { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
+      { l: 15, t: 20, s: 5.5, d: 0.2, dur: 3.4, c: '#fff0dc' },
+      { l: 82, t: 18, s: 6.0, d: 1.3, dur: 3.8, c: '#ff9ca6' },
+      { l: 86, t: 38, s: 4.0, d: 2.1, dur: 3.2, c: '#ffd6a8' },
+      { l: 13, t: 48, s: 4.5, d: 2.6, dur: 3.6, c: '#ff8290' },
+      { l: 81, t: 58, s: 4.5, d: 0.9, dur: 3.5, c: '#fff4e4' },
+      { l: 24, t: 62, s: 4.0, d: 1.7, dur: 3.9, c: '#ffb8c0' }
     ] : isGlacial ? [
-      { l: 16, t: 17, s: 6.5, d: 0.3, dur: 3.0, c: '#ffffff' },
-      { l: 79, t: 16, s: 7.0, d: 1.2, dur: 3.3, c: '#cceef8' },
-      { l: 85, t: 32, s: 4.5, d: 2.0, dur: 2.8, c: '#d0c8f8' },
-      { l: 14, t: 44, s: 5.0, d: 2.5, dur: 3.1, c: '#dff5f0' },
-      { l: 82, t: 54, s: 5.5, d: 0.7, dur: 2.9, c: '#ffffff' },
-      { l: 22, t: 60, s: 4.5, d: 1.6, dur: 3.2, c: '#a8dcf0' },
-      { l: 64, t: 24, s: 4.0, d: 2.2, dur: 2.7, c: '#f6f0dc' },
-      { l: 34, t: 14, s: 4.0, d: 0.6, dur: 3.0, c: '#ffffff' }
+      { l: 16, t: 19, s: 5.5, d: 0.3, dur: 3.5, c: '#ffffff' },
+      { l: 81, t: 18, s: 6.0, d: 1.4, dur: 3.9, c: '#cceef8' },
+      { l: 85, t: 38, s: 4.0, d: 2.2, dur: 3.3, c: '#d0c8f8' },
+      { l: 14, t: 48, s: 4.5, d: 2.7, dur: 3.6, c: '#dff5f0' },
+      { l: 80, t: 58, s: 4.5, d: 0.8, dur: 3.4, c: '#ffffff' },
+      { l: 24, t: 60, s: 4.0, d: 1.8, dur: 3.8, c: '#a8dcf0' }
     ] : isGilded ? [
-      { l: 15, t: 18, s: 6.5, d: 0.2, dur: 3.0, c: '#fff5d4' },
-      { l: 78, t: 16, s: 7.0, d: 1.1, dur: 3.2, c: '#9ae2be' },
-      { l: 85, t: 32, s: 4.5, d: 1.9, dur: 2.8, c: '#f6d27a' },
-      { l: 14, t: 42, s: 5.0, d: 2.4, dur: 3.1, c: '#fff8e2' },
-      { l: 83, t: 52, s: 5.5, d: 0.8, dur: 2.9, c: '#b8ecd0' },
-      { l: 22, t: 60, s: 4.5, d: 1.5, dur: 3.2, c: '#f2ca6e' },
-      { l: 65, t: 25, s: 4.0, d: 2.1, dur: 2.7, c: '#ffffff' },
-      { l: 33, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffe8a8' }
+      { l: 15, t: 20, s: 5.5, d: 0.2, dur: 3.5, c: '#fff5d4' },
+      { l: 81, t: 18, s: 6.0, d: 1.3, dur: 3.8, c: '#9ae2be' },
+      { l: 85, t: 38, s: 4.0, d: 2.1, dur: 3.3, c: '#f6d27a' },
+      { l: 14, t: 48, s: 4.5, d: 2.6, dur: 3.6, c: '#fff8e2' },
+      { l: 80, t: 58, s: 4.5, d: 0.9, dur: 3.4, c: '#b8ecd0' },
+      { l: 24, t: 60, s: 4.0, d: 1.7, dur: 3.8, c: '#f2ca6e' }
     ] : [
-      { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#ffffff' },
-      { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#f7efd8' },
-      { l: 86, t: 31, s: 4.5, d: 1.9, dur: 2.7, c: '#b8f2ee' },
-      { l: 14, t: 42, s: 5.0, d: 2.4, dur: 3.1, c: '#dcd0fa' },
-      { l: 83, t: 52, s: 5.5, d: 0.8, dur: 2.8, c: '#ffffff' },
-      { l: 22, t: 62, s: 4.5, d: 1.5, dur: 3.3, c: '#f5ebd2' },
-      { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
-      { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
+      { l: 15, t: 20, s: 5.5, d: 0.2, dur: 3.4, c: '#ffffff' },
+      { l: 81, t: 18, s: 6.0, d: 1.3, dur: 3.8, c: '#f7efd8' },
+      { l: 85, t: 38, s: 4.0, d: 2.1, dur: 3.2, c: '#b8f2ee' },
+      { l: 14, t: 48, s: 4.5, d: 2.6, dur: 3.6, c: '#dcd0fa' },
+      { l: 80, t: 58, s: 4.5, d: 0.9, dur: 3.5, c: '#ffffff' },
+      { l: 24, t: 62, s: 4.0, d: 1.7, dur: 3.9, c: '#f5ebd2' }
     ];
     const pA1 = isCrimson ? '#fff0e8' : isGlacial ? '#f6feff' : isGilded ? '#fff8e2' : '#fffef8';
     const pA2 = isCrimson ? '#e87684' : isGlacial ? '#98daf2' : isGilded ? '#e6bc66' : '#aaeee8';
@@ -326,7 +318,6 @@ window.BotanicalArt = (function () {
         <div class="depth-raster-layer">
           <img src="${plant.image}" alt="${alt}" class="plant-artwork-img ${lockCls}" loading="lazy" draggable="false" />
         </div>
-        ${isUR ? renderURAstrolabeSVG(plant) : ''}
         ${isUR ? renderURPetalsHTML(plant) : ''}
         <div class="depth-fg-layer">
           <span class="tarot-corner-star tl">✦</span>

@@ -906,14 +906,14 @@ html, body {
 .tarot-codex-card.rarity-UR::after,
 .tilt-tarot.rarity-UR::after,
 .draw-front.rarity-UR::after {
-  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.6px;
+  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.4px;
   background: linear-gradient(125deg, #ebf7f8, #9ee8e4, #cbb8f5, #f5e6c4, #a8ece8, #ebf7f8);
   background-size: 280% 280%;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none; z-index: 26;
-  animation: urBorderEnergy 5.4s linear infinite;
+  animation: urBorderEnergy 7.2s linear infinite;
 }
 @keyframes urBorderEnergy {
   0% { background-position: 0% 50%; }
@@ -922,47 +922,47 @@ html, body {
 }
 
 /* 5. Real Optical Crystal Slab: Glass Refraction Bezel + Spectral Diamond Fire + Double-Stepped Facets */
-/* A. Real optical glass refraction ring (intensifies & refracts artwork underneath ONLY the 18px beveled crystal edge) */
+/* A. Real optical glass refraction ring (subtle crystal thickening along the 17px beveled edge) */
 .ur-gem-glass-ring {
-  position: absolute; inset: 0; border-radius: inherit; padding: 18px;
+  position: absolute; inset: 0; border-radius: inherit; padding: 17px;
   pointer-events: none; z-index: 7;
-  backdrop-filter: brightness(1.18) contrast(1.16) saturate(1.26);
-  -webkit-backdrop-filter: brightness(1.18) contrast(1.16) saturate(1.26);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.18) 100%);
+  backdrop-filter: brightness(1.12) contrast(1.1) saturate(1.15);
+  -webkit-backdrop-filter: brightness(1.12) contrast(1.1) saturate(1.15);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 48%, rgba(0, 0, 0, 0.14) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
 
-/* B. Razor-sharp rotating spectral diamond fire along the beveled crystal girdle */
+/* B. Serene rotating spectral diamond fire along the beveled crystal girdle */
 .ur-gem-dispersion {
-  position: absolute; inset: 0; border-radius: inherit; padding: 13px;
+  position: absolute; inset: 0; border-radius: inherit; padding: 12px;
   pointer-events: none; z-index: 8; mix-blend-mode: screen;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   overflow: hidden;
-  opacity: 0.68;
-  transition: opacity 0.25s ease;
+  opacity: 0.44;
+  transition: opacity 0.28s ease;
 }
 .ur-gem-dispersion::before {
   content: ""; position: absolute; inset: -65%;
   background: conic-gradient(
     from 0deg,
     transparent 0deg 26deg,
-    rgba(255, 255, 255, 0.85) 31deg,
-    rgba(148, 248, 244, 0.55) 36deg,
+    rgba(255, 255, 255, 0.78) 31deg,
+    rgba(148, 248, 244, 0.46) 36deg,
     transparent 44deg 118deg,
-    rgba(222, 206, 255, 0.52) 124deg,
-    rgba(255, 252, 242, 0.82) 129deg,
+    rgba(222, 206, 255, 0.44) 124deg,
+    rgba(255, 252, 242, 0.72) 129deg,
     transparent 138deg 212deg,
-    rgba(255, 240, 198, 0.55) 218deg,
-    rgba(255, 255, 255, 0.78) 223deg,
+    rgba(255, 240, 198, 0.46) 218deg,
+    rgba(255, 255, 255, 0.7) 223deg,
     transparent 232deg 310deg,
-    rgba(166, 242, 248, 0.48) 316deg,
+    rgba(166, 242, 248, 0.42) 316deg,
     transparent 326deg 360deg
   );
-  animation: gemFireOrbit 8.5s linear infinite;
+  animation: gemFireOrbit 12s linear infinite;
 }
 .ur-gem-dispersion.theme-crimson::before {
   background: conic-gradient(
@@ -1015,7 +1015,7 @@ html, body {
     transparent 326deg 360deg
   );
 }
-.rarity-UR:hover .ur-gem-dispersion { opacity: 1; }
+.rarity-UR:hover .ur-gem-dispersion { opacity: 0.82; }
 @keyframes gemFireOrbit {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -1027,17 +1027,17 @@ html, body {
   pointer-events: none; z-index: 8; mix-blend-mode: screen;
   background:
     radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(168, 246, 242, 0.42) 32%,
-      rgba(218, 198, 255, 0.24) 56%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(168, 246, 242, 0.36) 32%,
+      rgba(218, 198, 255, 0.2) 56%,
       transparent 78%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.45;
-  transition: opacity 0.22s ease;
+  opacity: 0.32;
+  transition: opacity 0.26s ease;
 }
-.rarity-UR:hover .ur-gem-caustic { opacity: 0.98; }
+.rarity-UR:hover .ur-gem-caustic { opacity: 0.88; }
 .ur-gem-caustic.theme-crimson {
   background:
     radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
@@ -1066,16 +1066,16 @@ html, body {
 .ur-prism-facets {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: 8;
-  mix-blend-mode: screen; opacity: 0.72;
-  transform: translate3d(calc(var(--px, 0px) * 0.14), calc(var(--py, 0px) * 0.14), 6px);
-  transition: transform 0.14s ease-out, opacity 0.26s ease;
+  mix-blend-mode: screen; opacity: 0.54;
+  transform: translate3d(calc(var(--px, 0px) * 0.12), calc(var(--py, 0px) * 0.12), 6px);
+  transition: transform 0.14s ease-out, opacity 0.28s ease;
 }
-.rarity-UR:hover .ur-prism-facets { opacity: 0.96; }
-.gem-flash-a { animation: gemFireA 4.8s ease-in-out infinite; }
-.gem-flash-b { animation: gemFireB 4.8s ease-in-out infinite; }
+.rarity-UR:hover .ur-prism-facets { opacity: 0.86; }
+.gem-flash-a { animation: gemFireA 6.2s ease-in-out infinite; }
+.gem-flash-b { animation: gemFireB 6.2s ease-in-out infinite; }
 .gem-vertex-flare {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
-  animation: gemVertexPulse 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.78));
+  animation: gemVertexPulse 4.2s ease-in-out infinite;
 }
 @keyframes gemFireA {
   0%, 100% { opacity: 0.96; filter: brightness(1.18); }
@@ -1113,14 +1113,14 @@ html, body {
     41px 17px,
     13px 47px;
   mix-blend-mode: screen;
-  opacity: 0.56;
-  -webkit-mask-image: linear-gradient(125deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.28) 100%);
-  mask-image: linear-gradient(125deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.28) 100%);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(125deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.22) 100%);
+  mask-image: linear-gradient(125deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.22) 100%);
   -webkit-mask-size: 230% 230%;
   mask-size: 230% 230%;
-  animation: urGlitterSweep 5.2s ease-in-out infinite;
+  animation: urGlitterSweep 6.4s ease-in-out infinite;
 }
-.rarity-UR:hover .ur-glitter-dust { opacity: 0.92; }
+.rarity-UR:hover .ur-glitter-dust { opacity: 0.74; }
 @keyframes urGlitterSweep {
   0%, 100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; filter: brightness(0.95); }
   50% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; filter: brightness(1.22); }
@@ -1462,41 +1462,41 @@ html, body {
 }
 .rarity-SSR:hover .foil-ssr { opacity: 0.94; }
 
-/* 3. UR · 星穹：月光母贝珍珠虹彩箔膜 + 浮雕棱镜切面 + 细碎钻星尘 */
+/* 3. UR · 星穹：清透月光母贝珍珠微光（克制通透，不遮挡高清原画笔触） */
 .foil-ur {
-  opacity: 0.52;
+  opacity: 0.22;
   background:
-    radial-gradient(circle 155px at var(--mx, 50%) var(--my, 50%), rgba(242, 252, 255, 0.52), transparent 62%),
+    radial-gradient(circle 155px at var(--mx, 50%) var(--my, 50%), rgba(242, 252, 255, 0.44), transparent 62%),
     linear-gradient(
       122deg,
-      rgba(166, 238, 236, 0.28) 10%,
-      rgba(182, 206, 248, 0.26) 34%,
-      rgba(212, 194, 248, 0.3) 58%,
-      rgba(246, 234, 202, 0.28) 82%,
-      rgba(176, 240, 238, 0.26) 96%
+      rgba(166, 238, 236, 0.24) 10%,
+      rgba(182, 206, 248, 0.22) 34%,
+      rgba(212, 194, 248, 0.26) 58%,
+      rgba(246, 234, 202, 0.24) 82%,
+      rgba(176, 240, 238, 0.22) 96%
     );
   background-size: 240% 240%;
   background-position: var(--mx, 50%) var(--my, 50%);
-  mix-blend-mode: color-dodge;
-  animation: urPrismShift 5.2s ease-in-out infinite;
+  mix-blend-mode: screen;
+  animation: urPrismShift 6.4s ease-in-out infinite;
 }
-.rarity-UR:hover .foil-ur { opacity: 0.84; }
+.rarity-UR:hover .foil-ur { opacity: 0.56; }
 @keyframes urPrismShift {
-  0%, 100% { filter: hue-rotate(0deg) brightness(1.02) saturate(1.06); }
-  50% { filter: hue-rotate(16deg) brightness(1.16) saturate(1.16); }
+  0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(12deg) brightness(1.1); }
 }
 .holo-prism-beam {
   position: absolute; inset: -45%; pointer-events: none; z-index: 9;
   background: linear-gradient(
     118deg,
-    transparent 40%,
-    rgba(184, 244, 242, 0.24) 47%,
-    rgba(255, 253, 245, 0.52) 50%,
-    rgba(218, 202, 248, 0.24) 53%,
-    transparent 60%
+    transparent 42%,
+    rgba(184, 244, 242, 0.16) 48%,
+    rgba(255, 253, 245, 0.36) 50%,
+    rgba(218, 202, 248, 0.16) 52%,
+    transparent 58%
   );
   mix-blend-mode: screen;
-  animation: prismBeamSweep 4.8s ease-in-out infinite;
+  animation: prismBeamSweep 6.6s ease-in-out infinite;
 }
 @keyframes prismBeamSweep {
   0%, 35% { transform: translateX(-115%); opacity: 0; }
