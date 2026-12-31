@@ -52,19 +52,20 @@ window.BotanicalArt = (function () {
     return renderPlantArt(plant, opts);
   }
 
-  // UR Exclusive: Serene Celestial Astrolabe sitting BEHIND the plant cutout (supports crimson & glacial UR themes)
+  // UR Exclusive: Serene Celestial Astrolabe sitting BEHIND the plant cutout (supports crimson, glacial & gilded UR themes)
   function renderURAstrolabeSVG(plant) {
     const theme = (plant && plant.urTheme) || '';
     const isCrimson = theme === 'crimson';
     const isGlacial = theme === 'glacial';
+    const isGilded = theme === 'gilded';
     const themeCls = theme ? `theme-${theme}` : '';
-    const gid = isCrimson ? 'urRingGradCrimson' : isGlacial ? 'urRingGradGlacial' : 'urRingGrad';
-    const c1 = isCrimson ? '#ffe0c0' : isGlacial ? '#f2faf8' : '#f5ead2';
-    const c2 = isCrimson ? '#ff6a78' : isGlacial ? '#9cd8eb' : '#a8ece8';
-    const c3 = isCrimson ? '#d62844' : isGlacial ? '#b6ace8' : '#cfc0f5';
-    const dotFill = isCrimson ? '#ffe4c4' : isGlacial ? '#eef8fa' : '#f7f2e4';
-    const innerStroke = isCrimson ? '#ffb2b8' : isGlacial ? '#cceaf4' : '#f2ead6';
-    const dashStroke = isCrimson ? '#ff7c8a' : isGlacial ? '#9ad4ea' : '#b8f0ec';
+    const gid = isCrimson ? 'urRingGradCrimson' : isGlacial ? 'urRingGradGlacial' : isGilded ? 'urRingGradGilded' : 'urRingGrad';
+    const c1 = isCrimson ? '#ffe0c0' : isGlacial ? '#f2faf8' : isGilded ? '#fff2c8' : '#f5ead2';
+    const c2 = isCrimson ? '#ff6a78' : isGlacial ? '#9cd8eb' : isGilded ? '#e8bd64' : '#a8ece8';
+    const c3 = isCrimson ? '#d62844' : isGlacial ? '#b6ace8' : isGilded ? '#74c69d' : '#cfc0f5';
+    const dotFill = isCrimson ? '#ffe4c4' : isGlacial ? '#eef8fa' : isGilded ? '#fff3cc' : '#f7f2e4';
+    const innerStroke = isCrimson ? '#ffb2b8' : isGlacial ? '#cceaf4' : isGilded ? '#f5dca0' : '#f2ead6';
+    const dashStroke = isCrimson ? '#ff7c8a' : isGlacial ? '#9ad4ea' : isGilded ? '#8fd8b2' : '#b8f0ec';
     return `
       <div class="ur-aurora-veil ${themeCls}" aria-hidden="true"></div>
       <div class="ur-astro-backdrop ${themeCls}" aria-hidden="true">
@@ -93,13 +94,14 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // UR Exclusive: Haute-Joaillerie Embossed Crystal Facets + Refined Crushed-Diamond Glitter (碎闪)
+  // UR Exclusive: Haute-Joaillerie Double-Stepped Gemstone Facets + Cursor Caustic Optics + Crushed-Diamond Glitter (碎闪)
   function renderURFlashPatternHTML(plant) {
     const theme = (plant && plant.urTheme) || '';
     const isCrimson = theme === 'crimson';
     const isGlacial = theme === 'glacial';
+    const isGilded = theme === 'gilded';
     const themeCls = theme ? `theme-${theme}` : '';
-    const suf = isCrimson ? 'Cr' : isGlacial ? 'Gl' : '';
+    const suf = isCrimson ? 'Cr' : isGlacial ? 'Gl' : isGilded ? 'Gd' : '';
     const flecks = isCrimson ? [
       { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#fff0dc' },
       { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#ff9ca6' },
@@ -118,6 +120,15 @@ window.BotanicalArt = (function () {
       { l: 22, t: 60, s: 4.5, d: 1.6, dur: 3.2, c: '#a8dcf0' },
       { l: 64, t: 24, s: 4.0, d: 2.2, dur: 2.7, c: '#f6f0dc' },
       { l: 34, t: 14, s: 4.0, d: 0.6, dur: 3.0, c: '#ffffff' }
+    ] : isGilded ? [
+      { l: 15, t: 18, s: 6.5, d: 0.2, dur: 3.0, c: '#fff5d4' },
+      { l: 78, t: 16, s: 7.0, d: 1.1, dur: 3.2, c: '#9ae2be' },
+      { l: 85, t: 32, s: 4.5, d: 1.9, dur: 2.8, c: '#f6d27a' },
+      { l: 14, t: 42, s: 5.0, d: 2.4, dur: 3.1, c: '#fff8e2' },
+      { l: 83, t: 52, s: 5.5, d: 0.8, dur: 2.9, c: '#b8ecd0' },
+      { l: 22, t: 60, s: 4.5, d: 1.5, dur: 3.2, c: '#f2ca6e' },
+      { l: 65, t: 25, s: 4.0, d: 2.1, dur: 2.7, c: '#ffffff' },
+      { l: 33, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffe8a8' }
     ] : [
       { l: 15, t: 18, s: 6.5, d: 0.2, dur: 2.9, c: '#ffffff' },
       { l: 78, t: 15, s: 7.0, d: 1.1, dur: 3.2, c: '#f7efd8' },
@@ -128,16 +139,17 @@ window.BotanicalArt = (function () {
       { l: 66, t: 26, s: 4.0, d: 2.1, dur: 2.6, c: '#c4f5f2' },
       { l: 32, t: 14, s: 4.0, d: 0.5, dur: 3.0, c: '#ffffff' }
     ];
-    const pA1 = isCrimson ? '#fff0e8' : isGlacial ? '#f6feff' : '#fffef8';
-    const pA2 = isCrimson ? '#e87684' : isGlacial ? '#98daf2' : '#aaeee8';
-    const pB1 = isCrimson ? '#f4c0b8' : isGlacial ? '#cbc6f8' : '#dcd2fa';
-    const pB2 = isCrimson ? '#520a16' : isGlacial ? '#142c44' : '#102e36';
-    const pC1 = isCrimson ? '#ffe6cc' : isGlacial ? '#e6f8f6' : '#faf0d6';
-    const pDisp1 = isCrimson ? '#ff8b96' : isGlacial ? '#8ee2ff' : '#8ef5ec';
-    const pDisp2 = isCrimson ? '#ffd8a8' : isGlacial ? '#d2c2ff' : '#f7df9c';
-    const bevelHi = isCrimson ? '#fff6f0' : isGlacial ? '#f6feff' : '#ffffff';
-    const bevelDark = isCrimson ? '#1e0308' : isGlacial ? '#061220' : '#05141a';
+    const pA1 = isCrimson ? '#fff0e8' : isGlacial ? '#f6feff' : isGilded ? '#fff8e2' : '#fffef8';
+    const pA2 = isCrimson ? '#e87684' : isGlacial ? '#98daf2' : isGilded ? '#e6bc66' : '#aaeee8';
+    const pB1 = isCrimson ? '#f4c0b8' : isGlacial ? '#cbc6f8' : isGilded ? '#96dbb6' : '#dcd2fa';
+    const pB2 = isCrimson ? '#520a16' : isGlacial ? '#142c44' : isGilded ? '#1a3628' : '#102e36';
+    const pC1 = isCrimson ? '#ffe6cc' : isGlacial ? '#e6f8f6' : isGilded ? '#fce8b2' : '#faf0d6';
+    const pDisp1 = isCrimson ? '#ff8b96' : isGlacial ? '#8ee2ff' : isGilded ? '#8be2b6' : '#8ef5ec';
+    const pDisp2 = isCrimson ? '#ffd8a8' : isGlacial ? '#d2c2ff' : isGilded ? '#ffd982' : '#f7df9c';
+    const bevelHi = isCrimson ? '#fff6f0' : isGlacial ? '#f6feff' : isGilded ? '#fff8e4' : '#ffffff';
+    const bevelDark = isCrimson ? '#1e0308' : isGlacial ? '#061220' : isGilded ? '#0d1a12' : '#05141a';
     return `
+      <div class="ur-gem-caustic ${themeCls}" aria-hidden="true"></div>
       <svg viewBox="0 0 300 400" preserveAspectRatio="none" class="ur-prism-facets ${themeCls}" aria-hidden="true">
         <defs>
           <!-- Razor-crisp bright crown facet -->
@@ -161,76 +173,72 @@ window.BotanicalArt = (function () {
           <!-- Inner crystal table rim highlight -->
           <linearGradient id="urRidge${suf}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${bevelHi}" stop-opacity="0.96"/>
-            <stop offset="35%" stop-color="${pDisp1}" stop-opacity="0.58"/>
-            <stop offset="68%" stop-color="${pDisp2}" stop-opacity="0.54"/>
-            <stop offset="100%" stop-color="${bevelHi}" stop-opacity="0.88"/>
+            <stop offset="35%" stop-color="${pDisp1}" stop-opacity="0.62"/>
+            <stop offset="68%" stop-color="${pDisp2}" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="${bevelHi}" stop-opacity="0.9"/>
           </linearGradient>
         </defs>
 
-        <!-- === DOUBLE-STEPPED EMERALD / BAGUETTE CUT GEMSTONE BEZEL === -->
+        <!-- === PRECISION SLEEK DOUBLE-STEPPED EMERALD / BAGUETTE CUT GEMSTONE BEZEL === -->
         <!-- Group A: Light-catching facets (alternating optical fire pulse A) -->
         <g class="gem-flash-a">
-          <!-- Outer Top-Left & Bottom-Right Step Chamfers -->
-          <polygon points="0,0 64,0 32,32 0,64" fill="url(#urGemHi${suf})"/>
-          <polygon points="64,0 236,0 218,14 82,14" fill="url(#urGemFire${suf})" opacity="0.64"/>
-          <polygon points="236,0 268,32 218,14" fill="url(#urGemHi${suf})" opacity="0.82"/>
-          <polygon points="0,64 32,32 14,82" fill="url(#urGemFire${suf})" opacity="0.78"/>
-          <!-- Inner Step-Cut Crown Bevel (Top & Left catch direct moonlight) -->
-          <polygon points="82,14 218,14 204,24 96,24" fill="url(#urGemHi${suf})" opacity="0.58"/>
-          <polygon points="14,82 24,96 24,304 14,318" fill="url(#urGemMid${suf})" opacity="0.42"/>
-          <!-- Bottom-Left & Bottom-Right Counter-Fire Kites -->
-          <polygon points="0,336 14,318 32,368 0,400" fill="url(#urGemFire${suf})" opacity="0.66"/>
-          <polygon points="236,400 300,400 268,368" fill="url(#urGemHi${suf})" opacity="0.72"/>
+          <polygon points="0,0 56,0 26,26 0,56" fill="url(#urGemHi${suf})"/>
+          <polygon points="56,0 244,0 228,11 72,11" fill="url(#urGemFire${suf})" opacity="0.62"/>
+          <polygon points="244,0 274,26 228,11" fill="url(#urGemHi${suf})" opacity="0.82"/>
+          <polygon points="0,56 26,26 11,72" fill="url(#urGemFire${suf})" opacity="0.78"/>
+          <polygon points="72,11 228,11 214,19 86,19" fill="url(#urGemHi${suf})" opacity="0.56"/>
+          <polygon points="11,72 19,86 19,314 11,328" fill="url(#urGemMid${suf})" opacity="0.4"/>
+          <polygon points="0,344 11,328 26,374 0,400" fill="url(#urGemFire${suf})" opacity="0.66"/>
+          <polygon points="244,400 300,400 274,374" fill="url(#urGemHi${suf})" opacity="0.72"/>
         </g>
 
         <!-- Group B: Counter-phase refracting facets (alternating optical fire pulse B) -->
         <g class="gem-flash-b">
-          <polygon points="236,0 300,0 300,64 268,32" fill="url(#urGemMid${suf})" opacity="0.78"/>
-          <polygon points="64,0 82,14 32,32" fill="url(#urGemMid${suf})" opacity="0.82"/>
-          <polygon points="300,64 286,82 268,32" fill="url(#urGemHi${suf})" opacity="0.76"/>
-          <polygon points="300,64 300,336 286,318 286,82" fill="url(#urGemFire${suf})" opacity="0.44"/>
-          <polygon points="286,82 276,96 276,304 286,318" fill="url(#urGemHi${suf})" opacity="0.38"/>
-          <polygon points="0,336 0,400 32,368" fill="url(#urGemMid${suf})" opacity="0.72"/>
-          <polygon points="300,336 300,400 268,368 286,318" fill="url(#urGemMid${suf})" opacity="0.74"/>
-          <polygon points="32,368 64,400 236,400 268,368 218,386 82,386" fill="url(#urGemMid${suf})" opacity="0.48"/>
+          <polygon points="244,0 300,0 300,56 274,26" fill="url(#urGemMid${suf})" opacity="0.76"/>
+          <polygon points="56,0 72,11 26,26" fill="url(#urGemMid${suf})" opacity="0.8"/>
+          <polygon points="300,56 289,72 274,26" fill="url(#urGemHi${suf})" opacity="0.76"/>
+          <polygon points="300,56 300,344 289,328 289,72" fill="url(#urGemFire${suf})" opacity="0.42"/>
+          <polygon points="289,72 281,86 281,314 289,328" fill="url(#urGemHi${suf})" opacity="0.36"/>
+          <polygon points="0,344 0,400 26,374" fill="url(#urGemMid${suf})" opacity="0.72"/>
+          <polygon points="300,344 300,400 274,374 289,328" fill="url(#urGemMid${suf})" opacity="0.74"/>
+          <polygon points="26,374 56,400 244,400 274,374 228,389 72,389" fill="url(#urGemMid${suf})" opacity="0.46"/>
+        </g>
+
+        <!-- Micro Chromatic Dispersion Ghost Ridge (subtle +0.8px optical prism split) -->
+        <g transform="translate(-0.7 -0.6)" fill="none" stroke="${pDisp1}" stroke-width="0.65" opacity="0.46">
+          <polygon points="11,72 26,26 72,11 228,11 274,26 289,72 289,328 274,374 228,389 72,389 26,374 11,328"/>
         </g>
 
         <!-- Crisp Carved Internal Depth Lines (creates genuine 3D stepped glass thickness) -->
-        <g transform="translate(0.9 1.1)" fill="none" stroke="${bevelDark}" stroke-width="1.05" opacity="0.52">
-          <!-- Outer step octagon -->
-          <polygon points="14,82 32,32 82,14 218,14 268,32 286,82 286,318 268,368 218,386 82,386 32,368 14,318"/>
-          <!-- Inner table octagon -->
-          <polygon points="24,96 42,42 96,24 204,24 258,42 276,96 276,304 258,358 204,376 96,376 42,358 24,304" opacity="0.65"/>
+        <g transform="translate(0.9 1.1)" fill="none" stroke="${bevelDark}" stroke-width="1.05" opacity="0.54">
+          <polygon points="11,72 26,26 72,11 228,11 274,26 289,72 289,328 274,374 228,389 72,389 26,374 11,328"/>
+          <polygon points="19,86 34,34 86,19 214,19 266,34 281,86 281,314 266,366 214,381 86,381 34,366 19,314" opacity="0.65"/>
         </g>
 
         <!-- Razor-Sharp Diamond-Cut Specular Ridges & Corner Miter Lines -->
-        <g fill="none" stroke="url(#urRidge${suf})" stroke-width="0.88" opacity="0.9">
-          <!-- Outer step ring -->
-          <polygon points="14,82 32,32 82,14 218,14 268,32 286,82 286,318 268,368 218,386 82,386 32,368 14,318"/>
-          <!-- Inner crystal table ring -->
-          <polygon points="24,96 42,42 96,24 204,24 258,42 276,96 276,304 258,358 204,376 96,376 42,358 24,304" stroke-width="0.65" opacity="0.72"/>
-          <!-- 45° corner miter cut ridges -->
-          <line x1="0" y1="0" x2="42" y2="42"/>
-          <line x1="300" y1="0" x2="258" y2="42"/>
-          <line x1="0" y1="400" x2="42" y2="358"/>
-          <line x1="300" y1="400" x2="258" y2="358"/>
-          <!-- Step-cut kite junctions -->
-          <line x1="64" y1="0" x2="96" y2="24"/>
-          <line x1="236" y1="0" x2="204" y2="24"/>
-          <line x1="0" y1="64" x2="24" y2="96"/>
-          <line x1="300" y1="64" x2="276" y2="96"/>
-          <line x1="0" y1="336" x2="24" y2="304"/>
-          <line x1="300" y1="336" x2="276" y2="304"/>
-          <line x1="64" y1="400" x2="96" y2="376"/>
-          <line x1="236" y1="400" x2="204" y2="376"/>
+        <g fill="none" stroke="url(#urRidge${suf})" stroke-width="0.88" opacity="0.92">
+          <polygon points="11,72 26,26 72,11 228,11 274,26 289,72 289,328 274,374 228,389 72,389 26,374 11,328"/>
+          <polygon points="19,86 34,34 86,19 214,19 266,34 281,86 281,314 266,366 214,381 86,381 34,366 19,314" stroke-width="0.62" opacity="0.76"/>
+          <line x1="0" y1="0" x2="34" y2="34"/>
+          <line x1="300" y1="0" x2="266" y2="34"/>
+          <line x1="0" y1="400" x2="34" y2="366"/>
+          <line x1="300" y1="400" x2="266" y2="366"/>
+          <line x1="56" y1="0" x2="86" y2="19"/>
+          <line x1="244" y1="0" x2="214" y2="19"/>
+          <line x1="0" y1="56" x2="19" y2="86"/>
+          <line x1="300" y1="56" x2="281" y2="86"/>
+          <line x1="0" y1="344" x2="19" y2="314"/>
+          <line x1="300" y1="344" x2="281" y2="314"/>
+          <line x1="56" y1="400" x2="86" y2="381"/>
+          <line x1="244" y1="400" x2="214" y2="381"/>
         </g>
 
         <!-- Micro 4-point Diamond Fire Star-Flares at the 4 Mitered Crown Junctions -->
         <g fill="${bevelHi}" class="gem-vertex-flare">
-          <path d="M32 25.5 l1.1 5.4 5.4 1.1-5.4 1.1-1.1 5.4-1.1-5.4-5.4-1.1 5.4-1.1z"/>
-          <path d="M268 25.5 l1.1 5.4 5.4 1.1-5.4 1.1-1.1 5.4-1.1-5.4-5.4-1.1 5.4-1.1z"/>
-          <path d="M32 362.5 l0.9 4.6 4.6 0.9-4.6 0.9-0.9 4.6-0.9-4.6-4.6-0.9 4.6-0.9z" opacity="0.78"/>
-          <path d="M268 362.5 l0.9 4.6 4.6 0.9-4.6 0.9-0.9 4.6-0.9-4.6-4.6-0.9 4.6-0.9z" opacity="0.78"/>
+          <path d="M26 20 l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+          <path d="M274 20 l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+          <path d="M26 369 l0.85 4.2 4.2 0.85-4.2 0.85-0.85 4.2-0.85-4.2-4.2-0.85 4.2-0.85z" opacity="0.78"/>
+          <path d="M274 369 l0.85 4.2 4.2 0.85-4.2 0.85-0.85 4.2-0.85-4.2-4.2-0.85 4.2-0.85z" opacity="0.78"/>
         </g>
       </svg>
       <div class="ur-emboss-bevel ${themeCls}" aria-hidden="true"></div>

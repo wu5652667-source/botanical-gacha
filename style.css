@@ -921,7 +921,48 @@ html, body {
   100% { background-position: 0% 50%; }
 }
 
-/* 5. Double-Stepped Precision Emerald/Diamond Gemstone Facets + Alternating Optical Fire */
+/* 5. Double-Stepped Precision Emerald/Diamond Gemstone Facets + Cursor Caustic Bezel Fire */
+.ur-gem-caustic {
+  position: absolute; inset: 0; border-radius: inherit; padding: 14px;
+  pointer-events: none; z-index: 8; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(168, 246, 242, 0.42) 32%,
+      rgba(218, 198, 255, 0.24) 56%,
+      transparent 78%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  transition: opacity 0.22s ease;
+}
+.rarity-UR:hover .ur-gem-caustic { opacity: 0.98; }
+.ur-gem-caustic.theme-crimson {
+  background:
+    radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 248, 238, 0.8) 0%,
+      rgba(255, 134, 146, 0.44) 32%,
+      rgba(255, 204, 168, 0.24) 56%,
+      transparent 78%);
+}
+.ur-gem-caustic.theme-glacial {
+  background:
+    radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(154, 224, 246, 0.44) 32%,
+      rgba(196, 190, 246, 0.26) 56%,
+      transparent 78%);
+}
+.ur-gem-caustic.theme-gilded {
+  background:
+    radial-gradient(circle 130px at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 250, 228, 0.82) 0%,
+      rgba(240, 196, 102, 0.44) 32%,
+      rgba(138, 220, 178, 0.26) 56%,
+      transparent 78%);
+}
+
 .ur-prism-facets {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none; z-index: 8;
@@ -1189,6 +1230,79 @@ html, body {
     rgba(168, 228, 246, 0.22) 47%,
     rgba(250, 254, 255, 0.48) 50%,
     rgba(196, 190, 244, 0.22) 53%,
+    transparent 60%
+  );
+}
+
+/* === GILDED EMERALD & ANTIQUE GOLD UR THEME (世界树幼苗 · 祖母绿鎏金) === */
+.rarity-pill.UR.theme-gilded {
+  color: #1c1808;
+  background: linear-gradient(125deg, #fff5d6 0%, #e8c068 38%, #7ecfa6 74%, #f8e4a8 100%);
+  border: 1px solid rgba(255, 244, 210, 0.92);
+  box-shadow: 0 3px 14px -4px rgba(226, 184, 88, 0.65), 0 0 10px -2px rgba(122, 206, 162, 0.48);
+}
+.tarot-codex-card.rarity-UR.theme-gilded,
+.tilt-tarot.rarity-UR.theme-gilded {
+  border-color: rgba(232, 196, 114, 0.86);
+  animation: urAuraGilded 5.4s ease-in-out infinite;
+}
+@keyframes urAuraGilded {
+  0%, 100% {
+    border-color: rgba(232, 196, 114, 0.86);
+    box-shadow: 0 18px 44px -16px rgba(212, 172, 76, 0.48), 0 0 24px -8px rgba(120, 204, 160, 0.36);
+  }
+  50% {
+    border-color: rgba(146, 220, 182, 0.88);
+    box-shadow: 0 20px 50px -14px rgba(122, 206, 162, 0.5), 0 0 28px -8px rgba(240, 206, 122, 0.42);
+  }
+}
+.tarot-codex-card.rarity-UR.theme-gilded::after,
+.tilt-tarot.rarity-UR.theme-gilded::after,
+.draw-front.rarity-UR.theme-gilded::after {
+  background: linear-gradient(125deg, #fff4d2, #e2b458, #4ea87e, #f6dfa0, #88d6ae, #fff4d2);
+  background-size: 280% 280%;
+}
+.ur-aurora-veil.theme-gilded {
+  background:
+    radial-gradient(ellipse 64% 48% at 52% 36%, rgba(236, 194, 98, 0.18), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 64% 48%, rgba(118, 206, 162, 0.16), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 36% 44%, rgba(250, 236, 190, 0.15), transparent 70%);
+}
+.ur-astro-backdrop.theme-gilded .ur-astro-svg {
+  filter: drop-shadow(0 0 5px rgba(236, 198, 108, 0.4));
+}
+.ur-emboss-bevel.theme-gilded {
+  box-shadow:
+    inset 1.4px 1.4px 1px rgba(255, 246, 214, 0.36),
+    inset -1.6px -1.8px 1.8px rgba(14, 22, 16, 0.74),
+    inset 0 0 0 2.5px rgba(232, 196, 114, 0.1);
+}
+.ur-glitter-dust.theme-gilded {
+  background-image:
+    radial-gradient(circle, rgba(255, 250, 230, 0.94) 0.85px, transparent 1.5px),
+    radial-gradient(circle, rgba(242, 202, 108, 0.9) 0.9px, transparent 1.6px),
+    radial-gradient(circle, rgba(138, 222, 178, 0.86) 0.85px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 240, 186, 0.86) 0.8px, transparent 1.45px);
+}
+.foil-ur.theme-gilded {
+  background:
+    radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), rgba(255, 248, 222, 0.48), transparent 62%),
+    linear-gradient(
+      122deg,
+      rgba(236, 196, 102, 0.24) 12%,
+      rgba(126, 210, 166, 0.22) 38%,
+      rgba(250, 234, 184, 0.26) 64%,
+      rgba(196, 160, 78, 0.22) 86%,
+      rgba(146, 218, 180, 0.22) 96%
+    );
+}
+.holo-prism-beam.theme-gilded {
+  background: linear-gradient(
+    118deg,
+    transparent 40%,
+    rgba(242, 204, 114, 0.22) 47%,
+    rgba(255, 250, 232, 0.48) 50%,
+    rgba(146, 220, 182, 0.22) 53%,
     transparent 60%
   );
 }

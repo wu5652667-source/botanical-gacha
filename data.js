@@ -339,7 +339,7 @@ window.BOTANICAL_DATA = (function () {
     },
     {
       id: 'world_tree', no: '020', roman: 'XX', arcana: '万木之始',
-      name: '世界树幼苗', en: 'World Tree Sapling', rarity: 'UR', artRaster: true, habitat: '林冠', season: '四季',
+      name: '世界树幼苗', en: 'World Tree Sapling', rarity: 'UR', urTheme: 'gilded', artRaster: true, habitat: '林冠', season: '四季',
       image: 'assets/plants/020.jpg',
       flowerLanguage: '所有森林与命运的起点',
       description: '枝梢环绕着微缩的金色星环，每一片新叶都在低语着整个森屿花契的古老预言。',
