@@ -328,62 +328,172 @@ window.BotanicalArt = (function () {
     `;
   }
 
-  // Exclusive to Red Spider Lily (彼岸花): Exquisite Gongbi-Painted Dancing Crimson Silk Petals (精美花瓣飘舞)
+  // Exclusive Bespoke Living Effects for each of the 4 UR Cards:
+  // 1. 彼岸花 (spider_lily): Dancing Crimson Silk Petals (绯红花瓣飘舞)
+  // 2. 雪莲 (snow_lotus): Drifting Crystalline Snowflakes (冰晶雪花飘落)
+  // 3. 月下昙 (moon_epiphyllum): Rising Moonlit Golden Pollen & Fireflies (月华金粉与萤火浮升)
+  // 4. 世界树幼苗 (world_tree): Swirling Gilded Antique-Gold Leaves (鎏金神叶回旋飘舞)
   function renderURPetalsHTML(plant) {
-    if (!plant || plant.id !== 'spider_lily') return '';
-    // 3 anatomically distinct ruffled Lycoris silk petal silhouettes
-    const shapes = [
-      {
-        body: 'M2 13 C 8 5, 16 2, 26 4 C 31 5, 34 8, 36 6 C 32 12, 24 16, 15 15 C 9 14.5, 5 15, 2 13 Z',
-        vein: 'M4 12.2 C 12 7.5, 22 6.5, 33 7.2',
-        hi:   'M4 11.4 C 10 5.6, 18 3.6, 28 4.8'
-      },
-      {
-        body: 'M3 8 C 9 2, 20 1, 29 7 C 33 9.5, 35 12, 33 14 C 26 11, 18 14, 10 13 C 6 12.5, 3 10.5, 3 8 Z',
-        vein: 'M5 8.8 C 14 5.5, 23 6.5, 32 11.5',
-        hi:   'M5 7.4 C 11 3, 21 2.4, 29 7.2'
-      },
-      {
-        body: 'M2 11 C 7 6, 14 7, 21 3 C 26 0.5, 32 2, 35 6 C 29 11, 22 15, 13 14 C 7 13.5, 4 13, 2 11 Z',
-        vein: 'M4 10.6 C 12 8.2, 22 6.5, 32 5.6',
-        hi:   'M5 9.5 C 12 6.4, 20 3.2, 31 3.8'
-      }
-    ];
-    const petals = [
-      { l: 10, s: 22, d: 0.4, dur: 7.6, sway: 3.1, rot: -20, sh: 0, depth: 'fg' },
-      { l: 26, s: 15, d: 3.2, dur: 9.4, sway: 3.8, rot: 26,  sh: 1, depth: 'mid' },
-      { l: 44, s: 20, d: 1.7, dur: 8.2, sway: 3.3, rot: -14, sh: 2, depth: 'fg' },
-      { l: 62, s: 13, d: 5.1, dur: 10.2, sway: 4.1, rot: 34, sh: 0, depth: 'far' },
-      { l: 76, s: 23, d: 2.3, dur: 7.2, sway: 2.9, rot: -26, sh: 1, depth: 'fg' },
-      { l: 88, s: 16, d: 6.2, dur: 8.8, sway: 3.5, rot: 18,  sh: 2, depth: 'mid' },
-      { l: 34, s: 12, d: 4.5, dur: 10.6, sway: 4.3, rot: -8, sh: 0, depth: 'far' },
-      { l: 55, s: 17, d: 1.0, dur: 8.5, sway: 3.4, rot: 22,  sh: 1, depth: 'mid' }
-    ];
-    const pUid = ++svgUid;
-    return `
-      <div class="ur-falling-petals" aria-hidden="true">
-        ${petals.map((pt, idx) => {
-          const sp = shapes[pt.sh];
-          const pid = `upetC_${pUid}_${idx}`;
-          return `
-          <span class="ur-petal-wrap depth-${pt.depth}" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
-            <svg viewBox="0 0 38 18" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
-              <defs>
-                <linearGradient id="${pid}" x1="0" y1="0" x2="1" y2="0.8">
-                  <stop offset="0%" stop-color="#ff9a92"/>
-                  <stop offset="28%" stop-color="#eb384a"/>
-                  <stop offset="72%" stop-color="#b8162c"/>
-                  <stop offset="100%" stop-color="#5e0715"/>
-                </linearGradient>
-              </defs>
-              <path d="${sp.body}" fill="url(#${pid})" stroke="#ffdcd2" stroke-opacity="0.56" stroke-width="0.55"/>
-              <path d="${sp.vein}" fill="none" stroke="#ffd4c8" stroke-opacity="0.48" stroke-width="0.6" stroke-linecap="round"/>
-              <path d="${sp.hi}" fill="none" stroke="#fff4ec" stroke-opacity="0.42" stroke-width="0.5" stroke-linecap="round"/>
-            </svg>
-          </span>`;
-        }).join('')}
-      </div>
-    `;
+    if (!plant || plant.rarity !== 'UR') return '';
+
+    if (plant.id === 'spider_lily') {
+      const shapes = [
+        {
+          body: 'M2 13 C 8 5, 16 2, 26 4 C 31 5, 34 8, 36 6 C 32 12, 24 16, 15 15 C 9 14.5, 5 15, 2 13 Z',
+          vein: 'M4 12.2 C 12 7.5, 22 6.5, 33 7.2',
+          hi:   'M4 11.4 C 10 5.6, 18 3.6, 28 4.8'
+        },
+        {
+          body: 'M3 8 C 9 2, 20 1, 29 7 C 33 9.5, 35 12, 33 14 C 26 11, 18 14, 10 13 C 6 12.5, 3 10.5, 3 8 Z',
+          vein: 'M5 8.8 C 14 5.5, 23 6.5, 32 11.5',
+          hi:   'M5 7.4 C 11 3, 21 2.4, 29 7.2'
+        },
+        {
+          body: 'M2 11 C 7 6, 14 7, 21 3 C 26 0.5, 32 2, 35 6 C 29 11, 22 15, 13 14 C 7 13.5, 4 13, 2 11 Z',
+          vein: 'M4 10.6 C 12 8.2, 22 6.5, 32 5.6',
+          hi:   'M5 9.5 C 12 6.4, 20 3.2, 31 3.8'
+        }
+      ];
+      const petals = [
+        { l: 10, s: 22, d: 0.4, dur: 7.6, sway: 3.1, rot: -20, sh: 0, depth: 'fg' },
+        { l: 26, s: 15, d: 3.2, dur: 9.4, sway: 3.8, rot: 26,  sh: 1, depth: 'mid' },
+        { l: 44, s: 20, d: 1.7, dur: 8.2, sway: 3.3, rot: -14, sh: 2, depth: 'fg' },
+        { l: 62, s: 13, d: 5.1, dur: 10.2, sway: 4.1, rot: 34, sh: 0, depth: 'far' },
+        { l: 76, s: 23, d: 2.3, dur: 7.2, sway: 2.9, rot: -26, sh: 1, depth: 'fg' },
+        { l: 88, s: 16, d: 6.2, dur: 8.8, sway: 3.5, rot: 18,  sh: 2, depth: 'mid' },
+        { l: 34, s: 12, d: 4.5, dur: 10.6, sway: 4.3, rot: -8, sh: 0, depth: 'far' },
+        { l: 55, s: 17, d: 1.0, dur: 8.5, sway: 3.4, rot: 22,  sh: 1, depth: 'mid' }
+      ];
+      const pUid = ++svgUid;
+      return `
+        <div class="ur-falling-petals" aria-hidden="true">
+          ${petals.map((pt, idx) => {
+            const sp = shapes[pt.sh];
+            const pid = `upetC_${pUid}_${idx}`;
+            return `
+            <span class="ur-petal-wrap depth-${pt.depth}" style="left:${pt.l}%;animation-duration:${pt.dur}s;animation-delay:-${pt.d}s;">
+              <svg viewBox="0 0 38 18" class="ur-petal-svg" style="width:${pt.s}px;animation-duration:${pt.sway}s;animation-delay:-${(pt.d * 0.7).toFixed(1)}s;--p-rot:${pt.rot}deg;">
+                <defs>
+                  <linearGradient id="${pid}" x1="0" y1="0" x2="1" y2="0.8">
+                    <stop offset="0%" stop-color="#ff9a92"/>
+                    <stop offset="28%" stop-color="#eb384a"/>
+                    <stop offset="72%" stop-color="#b8162c"/>
+                    <stop offset="100%" stop-color="#5e0715"/>
+                  </linearGradient>
+                </defs>
+                <path d="${sp.body}" fill="url(#${pid})" stroke="#ffdcd2" stroke-opacity="0.56" stroke-width="0.55"/>
+                <path d="${sp.vein}" fill="none" stroke="#ffd4c8" stroke-opacity="0.48" stroke-width="0.6" stroke-linecap="round"/>
+                <path d="${sp.hi}" fill="none" stroke="#fff4ec" stroke-opacity="0.42" stroke-width="0.5" stroke-linecap="round"/>
+              </svg>
+            </span>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    if (plant.id === 'snow_lotus') {
+      // 2. 雪莲 · 冰晶雪花轻盈飘落 (6-point crystalline snowflakes + tiny frost diamonds)
+      const flakes = [
+        { l: 12, s: 15, d: 0.6, dur: 9.2,  sway: 3.8, kind: 'hex',  depth: 'fg' },
+        { l: 28, s: 10, d: 4.1, dur: 11.4, sway: 4.6, kind: 'star', depth: 'mid' },
+        { l: 46, s: 14, d: 2.0, dur: 9.8,  sway: 4.1, kind: 'hex',  depth: 'fg' },
+        { l: 64, s: 8,  d: 6.2, dur: 12.6, sway: 5.0, kind: 'dot',  depth: 'far' },
+        { l: 78, s: 16, d: 1.4, dur: 8.8,  sway: 3.6, kind: 'hex',  depth: 'fg' },
+        { l: 88, s: 11, d: 5.3, dur: 10.6, sway: 4.3, kind: 'star', depth: 'mid' },
+        { l: 36, s: 8,  d: 7.4, dur: 13.0, sway: 5.2, kind: 'dot',  depth: 'far' },
+        { l: 56, s: 12, d: 3.1, dur: 10.2, sway: 4.0, kind: 'star', depth: 'mid' }
+      ];
+      return `
+        <div class="ur-falling-petals ur-snow-layer" aria-hidden="true">
+          ${flakes.map((fl) => `
+            <span class="ur-petal-wrap depth-${fl.depth}" style="left:${fl.l}%;animation-duration:${fl.dur}s;animation-delay:-${fl.d}s;">
+              <svg viewBox="0 0 24 24" class="ur-snow-svg" style="width:${fl.s}px;animation-duration:${fl.sway}s;animation-delay:-${(fl.d * 0.6).toFixed(1)}s;">
+                ${fl.kind === 'hex' ? `
+                  <g stroke="#eefaff" stroke-width="1.25" stroke-linecap="round" fill="none" opacity="0.92">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <line x1="3.3" y1="7" x2="20.7" y2="17"/>
+                    <line x1="3.3" y1="17" x2="20.7" y2="7"/>
+                    <polyline points="9.5,4.8 12,7 14.5,4.8"/>
+                    <polyline points="9.5,19.2 12,17 14.5,19.2"/>
+                    <polyline points="5.2,10.5 7.5,9.5 6.8,6.8"/>
+                    <polyline points="18.8,13.5 16.5,14.5 17.2,17.2"/>
+                    <polyline points="5.2,13.5 7.5,14.5 6.8,17.2"/>
+                    <polyline points="18.8,10.5 16.5,9.5 17.2,6.8"/>
+                  </g>
+                  <circle cx="12" cy="12" r="2" fill="#ffffff" opacity="0.95"/>
+                ` : fl.kind === 'star' ? `
+                  <path d="M12 2 L13.8 9.2 L21 12 L13.8 14.8 L12 22 L10.2 14.8 L3 12 L10.2 9.2 Z" fill="#e6f8ff" stroke="#ffffff" stroke-width="0.6" opacity="0.9"/>
+                  <circle cx="12" cy="12" r="2.2" fill="#ffffff"/>
+                ` : `
+                  <polygon points="12,4 18,12 12,20 6,12" fill="#d8f4ff" opacity="0.82"/>
+                `}
+              </svg>
+            </span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (plant.id === 'moon_epiphyllum') {
+      // 3. 月下昙 · 月华金粉与萤火浮升 (Rising luminous golden pollen & moonlit fireflies)
+      const motes = [
+        { l: 18, s: 5.5, d: 0.3, dur: 6.8, c: '#fff8dc', glow: 'rgba(255,244,196,0.9)',  kind: 'orb' },
+        { l: 30, s: 8.0, d: 2.4, dur: 8.2, c: '#fae298', glow: 'rgba(250,224,148,0.85)', kind: 'star' },
+        { l: 44, s: 4.5, d: 1.2, dur: 7.4, c: '#d2faf4', glow: 'rgba(184,244,236,0.88)', kind: 'orb' },
+        { l: 54, s: 6.0, d: 4.1, dur: 6.5, c: '#fff9e6', glow: 'rgba(255,248,214,0.92)', kind: 'orb' },
+        { l: 66, s: 7.5, d: 2.9, dur: 8.6, c: '#fce6a6', glow: 'rgba(252,230,166,0.85)', kind: 'star' },
+        { l: 76, s: 4.0, d: 5.0, dur: 7.9, c: '#ffffff', glow: 'rgba(255,255,255,0.9)',  kind: 'orb' },
+        { l: 24, s: 3.5, d: 3.7, dur: 9.0, c: '#b8f4ec', glow: 'rgba(184,244,236,0.8)',  kind: 'orb' },
+        { l: 60, s: 3.8, d: 0.9, dur: 8.4, c: '#ffe8a8', glow: 'rgba(255,232,168,0.85)', kind: 'orb' },
+        { l: 82, s: 6.5, d: 1.8, dur: 7.6, c: '#fff5d4', glow: 'rgba(255,245,212,0.88)', kind: 'star' },
+        { l: 40, s: 4.8, d: 4.8, dur: 7.1, c: '#fffdf2', glow: 'rgba(255,250,224,0.92)', kind: 'orb' }
+      ];
+      return `
+        <div class="ur-falling-petals ur-moon-layer" aria-hidden="true">
+          ${motes.map((m) => `
+            <span class="ur-moon-mote ${m.kind === 'star' ? 'is-star' : ''}" style="left:${m.l}%;${m.kind === 'star' ? `font-size:${m.s}px;color:${m.c};text-shadow:0 0 8px ${m.glow};` : `width:${m.s}px;height:${m.s}px;background:${m.c};box-shadow:0 0 ${m.s * 2.4}px ${m.glow};`}animation-duration:${m.dur}s;animation-delay:-${m.d}s;">${m.kind === 'star' ? '✦' : ''}</span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (plant.id === 'world_tree') {
+      // 4. 世界树幼苗 · 鎏金神叶回旋飘舞 (Swirling gilded antique-gold & emerald leaves)
+      const leaves = [
+        { l: 14, s: 18, d: 0.5, dur: 8.4,  sway: 3.4, rot: -18, tone: 'gold',    depth: 'fg' },
+        { l: 30, s: 13, d: 3.6, dur: 10.2, sway: 4.2, rot: 28,  tone: 'emerald', depth: 'mid' },
+        { l: 48, s: 17, d: 1.9, dur: 8.8,  sway: 3.6, rot: -12, tone: 'gold',    depth: 'fg' },
+        { l: 64, s: 12, d: 5.4, dur: 11.0, sway: 4.5, rot: 34,  tone: 'gold',    depth: 'far' },
+        { l: 78, s: 19, d: 2.6, dur: 8.0,  sway: 3.2, rot: -24, tone: 'gold',    depth: 'fg' },
+        { l: 86, s: 14, d: 6.5, dur: 9.6,  sway: 3.9, rot: 16,  tone: 'emerald', depth: 'mid' },
+        { l: 38, s: 11, d: 4.8, dur: 11.4, sway: 4.7, rot: -8,  tone: 'gold',    depth: 'far' }
+      ];
+      const lUid = ++svgUid;
+      return `
+        <div class="ur-falling-petals ur-gilded-layer" aria-hidden="true">
+          ${leaves.map((lf, idx) => {
+            const lid = `uleafG_${lUid}_${idx}`;
+            const isGold = lf.tone === 'gold';
+            return `
+            <span class="ur-petal-wrap depth-${lf.depth}" style="left:${lf.l}%;animation-duration:${lf.dur}s;animation-delay:-${lf.d}s;">
+              <svg viewBox="0 0 32 18" class="ur-petal-svg" style="width:${lf.s}px;animation-duration:${lf.sway}s;animation-delay:-${(lf.d * 0.7).toFixed(1)}s;--p-rot:${lf.rot}deg;">
+                <defs>
+                  <linearGradient id="${lid}" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="${isGold ? '#fff5cc' : '#c4f2d4'}"/>
+                    <stop offset="48%" stop-color="${isGold ? '#e4b24e' : '#58a87c'}"/>
+                    <stop offset="100%" stop-color="${isGold ? '#784e14' : '#1e4a38'}"/>
+                  </linearGradient>
+                </defs>
+                <path d="M2 10 C 8 2, 20 1, 30 8 C 22 16, 10 17, 2 10 Z" fill="url(#${lid})" stroke="${isGold ? '#fff4cc' : '#d8f8e4'}" stroke-opacity="0.55" stroke-width="0.55"/>
+                <path d="M3 10 Q 16 7.5 28 8.2" fill="none" stroke="${isGold ? '#fff7d8' : '#e4fff0'}" stroke-opacity="0.5" stroke-width="0.6" stroke-linecap="round"/>
+              </svg>
+            </span>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    return '';
   }
 
   // Multi-layer parallax Tarot card window with distinct SR / SSR / UR dynamic flash & etched foil effects
